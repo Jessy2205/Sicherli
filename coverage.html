@@ -50,6 +50,7 @@
         <strong>Possible saving: CHF 159 / year</strong>
         <p class="subtitle">This is the Alpenschutz annual premium. Check Mastercard Gold's terms before changing your cover.</p>
         <p><a href="ask.html">Ask Sicherli about your cover →</a></p>
+        <button class="button secondary small" type="button" data-open-letter>Help me cancel</button>
       </article>
     </main>
   </div>
@@ -61,6 +62,47 @@
     <div class="confidence" data-clause-confidence></div>
     <p class="clause-disclaimer">Illustrative demo summaries, not verbatim policy wording. Check the original documents before relying on cover.</p>
     <div class="clause-sources" data-clause-sources></div>
+    <button class="button clause-action" type="button" data-clause-action data-open-letter hidden>Help me cancel</button>
   </aside>
+  <div class="backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="modal">
+      <div class="modal-heading">
+        <div><h2 id="letter-title">Cancellation letter</h2><p>Review and complete the placeholders before sending.</p></div>
+        <button class="close" type="button" data-letter-close aria-label="Close">×</button>
+      </div>
+      <span class="draft-badge">DRAFT</span>
+      <div class="field">
+        <label for="letter">German cancellation letter · three-month notice</label>
+        <textarea id="letter" rows="14">ENTWURF – NICHT VERSENDEN
+
+Anna [Nachname]
+[Strasse und Hausnummer]
+[PLZ Ort]
+
+Alpenschutz Reiseversicherung
+Kundenservice
+[Adresse des Versicherers]
+[PLZ Ort]
+
+[Ort], [Datum]
+
+Betreff: Kündigung der Alpenschutz Reiseversicherung Jahresschutz Plus
+Policennummer: [Policennummer]
+
+Sehr geehrte Damen und Herren
+
+Hiermit kündige ich meine Alpenschutz Reiseversicherung Jahresschutz Plus unter Einhaltung der vertraglichen Kündigungsfrist von drei Monaten auf den nächstmöglichen vertraglich zulässigen Termin. Bitte bestätigen Sie mir schriftlich den Kündigungstermin.
+
+Freundliche Grüsse
+
+Anna [Nachname]</textarea>
+      </div>
+      <p class="letter-status" data-letter-status role="status" aria-live="polite"></p>
+      <div class="modal-footer">
+        <button class="button secondary" type="button" data-copy-letter>Copy draft</button>
+        <button class="button" type="button" data-letter-close>Done</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

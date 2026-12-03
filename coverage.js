@@ -86,12 +86,14 @@
 
   const panel = document.querySelector("[data-clause-panel]");
   const overlay = document.querySelector("[data-clause-overlay]");
+  const letterModal = document.getElementById("letter-modal");
   const closeButton = document.querySelector("[data-clause-close]");
   const title = document.querySelector("[data-clause-title]");
   const confidence = document.querySelector("[data-clause-confidence]");
   const sources = document.querySelector("[data-clause-sources]");
+  const clauseAction = document.querySelector("[data-clause-action]");
 
-  if (!panel || !overlay || !closeButton || !title || !confidence || !sources) {
+  if (!panel || !overlay || !letterModal || !closeButton || !title || !confidence || !sources || !clauseAction) {
     console.error("Coverage clause panel is missing required elements.");
     return;
   }
@@ -117,6 +119,7 @@
     title.textContent = detail.title;
     confidence.textContent = detail.confidence;
     confidence.className = `confidence confidence-${detail.confidence.toLowerCase().replace(/\s+/g, "-")}`;
+    clauseAction.hidden = risk !== "trip-cancellation" && risk !== "luggage";
 
     const sourceCards = detail.sources.map(source => {
       const card = document.createElement("section");
@@ -143,11 +146,83 @@
   overlay.addEventListener("click", closePanel);
   document.addEventListener("keydown", event => {
     if (panel.hidden) return;
+    if (letterModal.classList.contains("open")) return;
     if (event.key === "Escape") {
       closePanel();
     } else if (event.key === "Tab") {
       event.preventDefault();
       closeButton.focus();
+    }
+  });
+
+  const letter = document.getElementById("letter");
+  const letterStatus = document.querySelector("[data-letter-status]");
+  const copyDraftButton = document.querySelector("[data-copy-letter]");
+  const letterTriggers = document.querySelectorAll("[data-open-letter]");
+
+  if (!letterModal || !letter || !letterStatus || !copyDraftButton) {
+    console.error("Cancellation letter modal is missing required elements.");
+    return;
+  }
+
+  let letterTrigger = null;
+  const letterCloseButtons = letterModal.querySelectorAll("[data-letter-close]");
+
+  function closeLetter() {
+    letterModal.classList.remove("open");
+    document.body.classList.remove("letter-open");
+    letterTrigger?.focus();
+    letterTrigger = null;
+  }
+
+  function openLetter(trigger) {
+    letterTrigger = trigger;
+    letterStatus.textContent = "";
+    letterModal.classList.add("open");
+    document.body.classList.add("letter-open");
+    letterCloseButtons[0]?.focus();
+  }
+
+  letterTriggers.forEach(trigger => {
+    trigger.addEventListener("click", () => openLetter(trigger));
+  });
+  letterCloseButtons.forEach(button => button.addEventListener("click", closeLetter));
+  letterModal.addEventListener("click", event => {
+    if (event.target === letterModal) closeLetter();
+  });
+  copyDraftButton.addEventListener("click", async () => {
+    if (!navigator.clipboard?.writeText) {
+      letter.focus();
+      letter.select();
+      letterStatus.textContent = "Clipboard access is unavailable. The draft is selected so you can copy it manually.";
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(letter.value);
+      letterStatus.textContent = "Draft copied. Review and complete all placeholders before sending.";
+    } catch (error) {
+      console.error("Could not copy the cancellation draft:", error);
+      letter.focus();
+      letter.select();
+      letterStatus.textContent = "Could not copy automatically. The draft is selected so you can copy it manually.";
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (!letterModal.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      closeLetter();
+    } else if (event.key === "Tab") {
+      const focusableElements = Array.from(letterModal.querySelectorAll("button:not([disabled]), textarea"));
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 })();
