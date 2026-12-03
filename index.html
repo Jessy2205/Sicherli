@@ -53,6 +53,7 @@
     }
     .brand-mark svg { width: 23px; }
     .nav-label { margin: 0 10px 9px; color: #98a7b8; font-size: 9px; font-weight: 750; letter-spacing: 1px; }
+    .nav-row { display: block; }
     .nav { display: grid; gap: 5px; }
     .nav a {
       display: flex;
@@ -70,11 +71,17 @@
     .nav a:hover { background: #f5f8fc; }
     .nav a.active { color: var(--blue); background: var(--blue-soft); font-weight: 680; }
     .nav svg { width: 17px; height: 17px; }
+    .logout-button { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 7px; color: var(--muted); background: transparent; text-decoration: none; transition: color .15s, background-color .15s; }
+    .logout-button svg { width: 16px; height: 16px; }
+    .logout-button:hover, .logout-button:focus-visible { color: var(--blue); background: var(--blue-soft); }
+    .logout-button:focus-visible { outline: 2px solid #b7d2f6; outline-offset: 2px; }
+    .logout-mobile { display: none; }
     .side-spacer { flex: 1; }
     .privacy { margin: 0 2px 17px; padding: 12px; border: 1px solid #eaf0f7; border-radius: 9px; background: #f7f9fc; }
     .privacy strong { font-size: 10px; }
     .privacy p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
     .profile { display: flex; align-items: center; gap: 9px; padding: 13px 5px 0; border-top: 1px solid var(--line); font-size: 10px; font-weight: 650; }
+    .profile-details { min-width: 0; flex: 1; }
     .avatar { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; color: #315d99; background: #e2edff; }
     .profile small { display: block; color: var(--muted); font-weight: 400; }
 
@@ -204,9 +211,11 @@
       .app { display: block; }
       .sidebar { width: 100%; padding: 9px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
       .brand { margin: 0 3px 7px; font-size: 18px; }
-      .nav { display: flex; gap: 2px; overflow-x: auto; }
+      .nav-row { display: flex; align-items: center; gap: 4px; }
+      .nav { display: flex; min-width: 0; flex: 1; gap: 2px; overflow-x: auto; }
       .nav a { flex: 0 0 auto; padding: 7px; font-size: 9px; }
       .nav svg { width: 14px; }
+      .logout-mobile { display: grid; }
       .nav-label, .side-spacer, .privacy, .profile { display: none; }
       main { width: 100%; padding: 15px 12px 28px; }
       .topbar { margin-bottom: 16px; }
@@ -237,16 +246,20 @@
         <div class="brand-word">sicher<span>li</span></div>
       </div>
       <div class="nav-label">YOUR OVERVIEW</div>
-      <nav class="nav" aria-label="Main navigation">
-        <a class="active" href="index.html" aria-current="page">▦ &nbsp;Dashboard</a>
-        <a href="coverage.html">◇ &nbsp;Coverage map</a>
-        <a href="policies.html">▤ &nbsp;My policies</a>
-        <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
-        <a href="login.html" data-logout>Log out</a>
-      </nav>
+      <div class="nav-row">
+        <nav class="nav" aria-label="Main navigation">
+          <a class="active" href="index.html" aria-current="page">▦ &nbsp;Dashboard</a>
+          <a href="coverage.html">◇ &nbsp;Coverage map</a>
+          <a href="policies.html">▤ &nbsp;My policies</a>
+          <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
+        </nav>
+        <a class="logout-button logout-mobile" href="login.html" data-logout title="Log out" aria-label="Log out">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
       <div class="side-spacer"></div>
       <div class="privacy"><strong>Your data stays yours</strong><p>This prototype keeps your entries in this page only.</p></div>
-      <div class="profile"><div class="avatar" data-auth-initials></div><div><span data-auth-username></span><small>Personal account</small></div></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </aside>
 
     <main>
@@ -254,7 +267,7 @@
 
       <section id="dashboard" class="view active">
         <div class="welcome">
-          <div><div class="eyebrow">YOUR COVER, MADE CLEAR</div><h1>Good morning, <span data-auth-greeting></span></h1><p>Here's the simple picture of what you're covered for.</p></div>
+          <div><div class="eyebrow">YOUR COVER, MADE CLEAR</div><h1><span data-time-greeting>Good morning</span>, <span data-auth-username></span></h1><p>Here's the simple picture of what you're covered for.</p></div>
           <button class="button" data-open-add>＋ Add a policy</button>
         </div>
         <div class="stats">
@@ -336,7 +349,7 @@
         <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p>Explore a real-life question and see what details to verify.</p></div></div>
         <div class="card chat">
           <div class="chat-heading"><div class="brand-mark">✦</div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
-          <div class="messages" id="messages"><div class="message">Hi <span data-auth-greeting></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div><div class="suggestions"><button class="suggestion">I'm renting a car in Italy. Am I covered?</button><button class="suggestion">Am I covered for a cancelled trip?</button><button class="suggestion">Is my luggage already insured?</button></div></div>
+          <div class="messages" id="messages"><div class="message">Hi <span data-auth-username></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div><div class="suggestions"><button class="suggestion">I'm renting a car in Italy. Am I covered?</button><button class="suggestion">Am I covered for a cancelled trip?</button><button class="suggestion">Is my luggage already insured?</button></div></div>
           <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="e.g. I'm renting a car in Italy. Am I covered?"><button class="button">Ask →</button></form>
           <div class="disclaimer">Demo only: no policy documents are analysed and this is not insurance advice. Check your exact policy wording.</div>
         </div>

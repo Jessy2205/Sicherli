@@ -121,15 +121,24 @@
     return Array.from(username.trim())[0]?.toUpperCase() || "?";
   }
 
+  function displayUsername(username) {
+    const characters = Array.from(username);
+    if (characters.length === 0) return username;
+    return characters[0].toUpperCase() + characters.slice(1).join("");
+  }
+
   function displayAccount(account) {
+    const username = displayUsername(account.username);
     document.querySelectorAll("[data-auth-username]").forEach(element => {
-      element.textContent = account.username;
+      element.textContent = username;
     });
     document.querySelectorAll("[data-auth-initials]").forEach(element => {
       element.textContent = initialsFor(account.username);
     });
-    document.querySelectorAll("[data-auth-greeting]").forEach(element => {
-      element.textContent = account.username;
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    document.querySelectorAll("[data-time-greeting]").forEach(element => {
+      element.textContent = greeting;
     });
   }
 

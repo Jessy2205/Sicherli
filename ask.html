@@ -12,16 +12,20 @@
     <aside class="sidebar">
       <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-word">sicher<span>li</span></div></div>
       <div class="nav-label">YOUR OVERVIEW</div>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="index.html">▦ &nbsp;Dashboard</a>
-        <a href="coverage.html">◇ &nbsp;Coverage map</a>
-        <a href="policies.html">▤ &nbsp;My policies</a>
-        <a class="active" href="ask.html" aria-current="page">◌ &nbsp;Ask Sicherli</a>
-        <a href="login.html" data-logout>Log out</a>
-      </nav>
+      <div class="nav-row">
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">▦ &nbsp;Dashboard</a>
+          <a href="coverage.html">◇ &nbsp;Coverage map</a>
+          <a href="policies.html">▤ &nbsp;My policies</a>
+          <a class="active" href="ask.html" aria-current="page">◌ &nbsp;Ask Sicherli</a>
+        </nav>
+        <a class="logout-button logout-mobile" href="login.html" data-logout title="Log out" aria-label="Log out">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
       <div class="side-spacer"></div>
       <div class="privacy"><strong>Your data stays yours</strong><p>Sample answers only. No policy documents are analysed.</p></div>
-      <div class="profile"><div class="avatar" data-auth-initials></div><div><span data-auth-username></span><small>Personal account</small></div></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </aside>
     <main>
       <header class="topbar"><span>My insurance / <strong>Ask Sicherli</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
@@ -29,7 +33,7 @@
       <div class="card chat">
         <div class="chat-heading"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
         <div class="messages" id="messages">
-          <div class="message">Hi <span data-auth-greeting></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div>
+          <div class="message">Hi <span data-auth-username></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div>
           <div class="suggestions">
             <button class="suggestion" type="button" data-question="I'm renting a car in Italy. Am I covered?">Rental car in Italy</button>
             <button class="suggestion" type="button" data-question="Am I covered for a cancelled trip?">Cancelled trip</button>

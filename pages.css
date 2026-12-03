@@ -19,15 +19,22 @@ body { min-width: 320px; margin: 0; }
 .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; color: #fff; background: linear-gradient(140deg, #3487f2, #1257bd); }
 .brand-mark svg { width: 23px; }
 .nav-label { margin: 0 10px 9px; color: #98a7b8; font-size: 9px; font-weight: 750; letter-spacing: 1px; }
+.nav-row { display: block; }
 .nav { display: grid; gap: 5px; }
 .nav a { display: flex; align-items: center; gap: 10px; padding: 10px 11px; border-radius: 8px; color: #657990; font-size: 12px; text-decoration: none; }
 .nav a:hover { background: #f5f8fc; }
 .nav a.active { color: var(--blue); background: #edf4ff; font-weight: 680; }
+.logout-button { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 7px; color: var(--muted); background: transparent; text-decoration: none; transition: color .15s, background-color .15s; }
+.logout-button svg { width: 16px; height: 16px; }
+.logout-button:hover, .logout-button:focus-visible { color: var(--blue); background: #edf4ff; }
+.logout-button:focus-visible { outline: 2px solid #b7d2f6; outline-offset: 2px; }
+.logout-mobile { display: none; }
 .side-spacer { flex: 1; }
 .privacy { margin: 0 2px 17px; padding: 12px; border: 1px solid #eaf0f7; border-radius: 9px; background: #f7f9fc; }
 .privacy strong { font-size: 10px; }
 .privacy p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .profile { display: flex; align-items: center; gap: 9px; padding: 13px 5px 0; border-top: 1px solid var(--line); font-size: 10px; font-weight: 650; }
+.profile-details { min-width: 0; flex: 1; }
 .avatar { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; color: #315d99; background: #e2edff; }
 .profile small { display: block; color: var(--muted); font-weight: 400; }
 main { width: min(1200px, calc(100% - 230px)); margin: 0 auto; padding: 24px 36px 48px; }
@@ -82,8 +89,10 @@ tbody tr:last-child td { border-bottom: 0; }
   .app { display: block; }
   .sidebar { width: 100%; padding: 9px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
   .brand { margin: 0 3px 7px; font-size: 18px; }
-  .nav { display: flex; gap: 2px; overflow-x: auto; }
+  .nav-row { display: flex; align-items: center; gap: 4px; }
+  .nav { display: flex; min-width: 0; flex: 1; gap: 2px; overflow-x: auto; }
   .nav a { flex: 0 0 auto; padding: 7px; font-size: 9px; }
+  .logout-mobile { display: grid; }
   .nav-label, .side-spacer, .privacy, .profile { display: none; }
   main { width: 100%; padding: 16px 13px 32px; }
   h1 { font-size: 24px; }
