@@ -25,4 +25,4 @@ Prototype for the pitch: a web app with 10–15 real terms documents (5 credit c
 
 ## Run the prototype
 
-Open `index.html` in a browser. It is a dependency-free demo with sample coverage, policy entry, coverage filters, example chat answers and an editable cancellation-letter mock-up. Policy documents are not uploaded or analysed, and the sample answers are not insurance advice.
+Open `index.html` in a browser and keep `coverage.html`, `policies.html`, `ask.html` and `pages.css` in the same folder. The sidebar links open these separate pages. It is a dependency-free demo with sample coverage, policy entry, example chat answers and an editable cancellation-letter mock-up. Policy documents are not uploaded or analysed, and the sample answers are not insurance advice.

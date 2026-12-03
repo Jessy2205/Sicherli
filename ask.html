@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sicherli — Ask Sicherli</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-word">sicher<span>li</span></div></div>
+      <div class="nav-label">YOUR OVERVIEW</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">▦ &nbsp;Dashboard</a>
+        <a href="coverage.html">◇ &nbsp;Coverage map</a>
+        <a href="policies.html">▤ &nbsp;My policies</a>
+        <a class="active" href="ask.html" aria-current="page">◌ &nbsp;Ask Sicherli</a>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="privacy"><strong>Your data stays yours</strong><p>Sample answers only. No policy documents are analysed.</p></div>
+      <div class="profile"><div class="avatar">JM</div><div>Jessy Meier<small>Personal account</small></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><span>My insurance / <strong>Ask Sicherli</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
+      <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p class="subtitle">Explore a real-life question and see what details to verify.</p></div></div>
+      <div class="card chat">
+        <div class="chat-heading"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
+        <div class="messages" id="messages">
+          <div class="message">Hi Jessy! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-question="I'm renting a car in Italy. Am I covered?">Rental car in Italy</button>
+            <button class="suggestion" type="button" data-question="Am I covered for a cancelled trip?">Cancelled trip</button>
+            <button class="suggestion" type="button" data-question="Is my luggage already insured?">Luggage cover</button>
+          </div>
+        </div>
+        <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="Ask a coverage question"><button class="button">Ask →</button></form>
+        <div class="disclaimer">Demo only: these sample answers are not insurance advice. Check your exact policy wording.</div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const messages = document.getElementById("messages");
+    const input = document.getElementById("question");
+
+    function ask(question) {
+      const userMessage = document.createElement("div");
+      userMessage.className = "message user";
+      userMessage.textContent = question;
+      messages.append(userMessage);
+
+      const text = /car|rental|italy/i.test(question)
+        ? "Your demo overview lists rental-car benefits on the UBS Gold Visa. The terms may require you to pay for the rental with that card. Check the excess and exclusions before deciding whether to buy extra cover."
+        : /luggage|bag|belong/i.test(question)
+          ? "The demo shows luggage cover through both Helvetia Travel and UBS Gold Visa. Compare limits, exclusions and any card-payment requirement."
+          : /cancel|trip|travel/i.test(question)
+            ? "The demo lists trip-cancellation cover through Helvetia Travel and UBS Gold Visa. Check the reason, exclusions, limits and how you paid before relying on this cover."
+            : /home|contents|house/i.test(question)
+              ? "The demo lists AXA home-contents cover but flags the insured sum for review. Check that the amount reflects your belongings and household size."
+              : "Try asking about rental cars, luggage, trip cancellation or home contents. This demo uses sample information only.";
+
+      const answer = document.createElement("div");
+      answer.className = "message";
+      answer.textContent = text;
+      const source = document.createElement("small");
+      source.className = "source-note";
+      source.textContent = "Sample answer — no policy clause was searched.";
+      answer.append(source);
+      messages.append(answer);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      ask(question);
+      input.value = "";
+    });
+
+    document.querySelectorAll("[data-question]").forEach(button => {
+      button.addEventListener("click", () => ask(button.dataset.question));
+    });
+  </script>
+</body>
+</html>

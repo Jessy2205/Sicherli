@@ -54,7 +54,7 @@
     .brand-mark svg { width: 23px; }
     .nav-label { margin: 0 10px 9px; color: #98a7b8; font-size: 9px; font-weight: 750; letter-spacing: 1px; }
     .nav { display: grid; gap: 5px; }
-    .nav button {
+    .nav a {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -65,9 +65,10 @@
       background: transparent;
       text-align: left;
       font-size: 12px;
+      text-decoration: none;
     }
-    .nav button:hover { background: #f5f8fc; }
-    .nav button.active { color: var(--blue); background: var(--blue-soft); font-weight: 680; }
+    .nav a:hover { background: #f5f8fc; }
+    .nav a.active { color: var(--blue); background: var(--blue-soft); font-weight: 680; }
     .nav svg { width: 17px; height: 17px; }
     .side-spacer { flex: 1; }
     .privacy { margin: 0 2px 17px; padding: 12px; border: 1px solid #eaf0f7; border-radius: 9px; background: #f7f9fc; }
@@ -122,7 +123,7 @@
     .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; margin-bottom: 12px; }
     .panel-heading h2 { margin: 0; font-size: 13px; }
     .panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 9px; }
-    .text-button { padding: 2px 0; border: 0; color: var(--blue); background: transparent; font-size: 9px; font-weight: 680; }
+    .text-button { display: inline-flex; padding: 2px 0; border: 0; color: var(--blue); background: transparent; font-size: 9px; font-weight: 680; text-decoration: none; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; white-space: nowrap; }
     th { padding: 8px 6px; border-bottom: 1px solid #edf1f6; color: #98a7b7; text-align: left; font-size: 8px; letter-spacing: .6px; }
@@ -204,7 +205,7 @@
       .sidebar { width: 100%; padding: 9px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
       .brand { margin: 0 3px 7px; font-size: 18px; }
       .nav { display: flex; gap: 2px; overflow-x: auto; }
-      .nav button { flex: 0 0 auto; padding: 7px; font-size: 9px; }
+      .nav a { flex: 0 0 auto; padding: 7px; font-size: 9px; }
       .nav svg { width: 14px; }
       .nav-label, .side-spacer, .privacy, .profile { display: none; }
       main { width: 100%; padding: 15px 12px 28px; }
@@ -235,10 +236,10 @@
       </div>
       <div class="nav-label">YOUR OVERVIEW</div>
       <nav class="nav" aria-label="Main navigation">
-        <button class="active" data-view="dashboard">▦ &nbsp;Dashboard</button>
-        <button data-view="coverage">◇ &nbsp;Coverage map</button>
-        <button data-view="policies">▤ &nbsp;My policies</button>
-        <button data-view="chat">◌ &nbsp;Ask Sicherli</button>
+        <a class="active" href="index.html" aria-current="page">▦ &nbsp;Dashboard</a>
+        <a href="coverage.html">◇ &nbsp;Coverage map</a>
+        <a href="policies.html">▤ &nbsp;My policies</a>
+        <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
       </nav>
       <div class="side-spacer"></div>
       <div class="privacy"><strong>Your data stays yours</strong><p>This prototype keeps your entries in this page only.</p></div>
@@ -261,7 +262,7 @@
         </div>
         <div class="columns">
           <article class="card panel">
-            <div class="panel-heading"><div><h2>Your coverage at a glance</h2><p>Know who covers what — and where to take a closer look.</p></div><button class="text-button" data-go="coverage">Full map →</button></div>
+            <div class="panel-heading"><div><h2>Your coverage at a glance</h2><p>Know who covers what — and where to take a closer look.</p></div><a class="text-button" href="coverage.html">Full map →</a></div>
             <div class="table-wrap"><table>
               <thead><tr><th>RISK</th><th>WHO COVERS IT</th><th>STATUS</th><th class="annual">YEARLY</th></tr></thead>
               <tbody>
@@ -278,7 +279,7 @@
               <div class="risk-item"><i class="risk-icon">✈</i><div class="risk-copy"><strong>Travel cancellation</strong><small>Helvetia + UBS Gold card</small></div><span class="amount">~CHF 96</span></div>
               <div class="risk-item"><i class="risk-icon">▱</i><div class="risk-copy"><strong>Luggage &amp; belongings</strong><small>Two policies may include cover</small></div><span class="amount">~CHF 88</span></div>
             </div>
-            <div class="callout"><strong>Before you cancel anything</strong><p>Some card benefits only apply when you paid for the trip with that card. Check the terms first.</p><button class="text-button" data-go="chat">Ask about your cover →</button></div>
+            <div class="callout"><strong>Before you cancel anything</strong><p>Some card benefits only apply when you paid for the trip with that card. Check the terms first.</p><a class="text-button" href="ask.html">Ask about your cover →</a></div>
           </article>
         </div>
         <div class="bottom">
@@ -364,9 +365,6 @@ Kind regards,
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const views = [...document.querySelectorAll(".view")];
-    const navButtons = [...document.querySelectorAll("[data-view]")];
-    const breadcrumb = document.getElementById("breadcrumb");
     const toast = document.getElementById("toast");
     let toastTimer;
 
@@ -376,18 +374,6 @@ Kind regards,
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
     }
-
-    function navigate(viewId) {
-      const target = document.getElementById(viewId);
-      if (!target) return;
-      views.forEach(view => view.classList.toggle("active", view === target));
-      navButtons.forEach(button => button.classList.toggle("active", button.dataset.view === viewId));
-      breadcrumb.textContent = navButtons.find(button => button.dataset.view === viewId)?.textContent.trim() || "Dashboard";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    navButtons.forEach(button => button.addEventListener("click", () => navigate(button.dataset.view)));
-    document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.go)));
 
     function openModal(id) {
       document.getElementById(id).classList.add("open");
@@ -439,7 +425,6 @@ Kind regards,
       document.getElementById("policy-summary").textContent = `${count} policies and cards · sample demo information`;
       form.reset();
       closeModal(form);
-      navigate("policies");
       showToast("Added to this demo overview. The file was not uploaded or analysed.");
     });
 
