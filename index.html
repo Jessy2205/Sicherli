@@ -137,6 +137,8 @@
     td { padding: 10px 6px; border-bottom: 1px solid #f0f3f7; font-size: 9px; }
     tbody tr:last-child td { border-bottom: 0; }
     .risk-name { display: flex; align-items: center; gap: 6px; font-weight: 640; }
+    .risk-trigger { width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; font: inherit; cursor: pointer; }
+    .risk-trigger:focus-visible { outline: 2px solid #b7d2f6; outline-offset: 3px; border-radius: 4px; }
     .risk-icon { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; border-radius: 7px; color: #6580a3; background: #f1f5fb; font-style: normal; }
     .source { color: #667c95; }
     .badge { display: inline-flex; padding: 4px 6px; border-radius: 14px; font-size: 8px; font-weight: 700; }
@@ -201,6 +203,21 @@
     .toast { position: fixed; right: 18px; bottom: 18px; z-index: 10; padding: 10px 13px; border-radius: 8px; color: #fff; background: #19314f; font-size: 9px; opacity: 0; pointer-events: none; transition: opacity .2s; }
     .toast.show { opacity: 1; }
     [hidden] { display: none !important; }
+    .clause-open { overflow: hidden; }
+    .clause-overlay { position: fixed; inset: 0; z-index: 20; background: #12284780; }
+    .clause-panel { position: fixed; inset: 0 0 0 auto; z-index: 21; width: min(460px, 100%); height: 100vh; height: 100dvh; overflow-y: auto; padding: 28px 24px; background: #fff; box-shadow: -12px 0 40px #10274430; }
+    .clause-panel h2 { margin: 8px 40px 12px 0; font-size: 20px; letter-spacing: -.4px; }
+    .clause-close { position: absolute; top: 16px; right: 16px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 7px; color: var(--muted); background: transparent; font-size: 22px; cursor: pointer; }
+    .clause-close:hover, .clause-close:focus-visible { color: var(--blue); background: var(--blue-soft); }
+    .confidence { display: inline-flex; padding: 5px 9px; border-radius: 14px; font-size: 10px; font-weight: 700; }
+    .confidence-high { color: var(--green); background: var(--green-soft); }
+    .confidence-medium { color: var(--orange); background: var(--orange-soft); }
+    .confidence-needs-review { color: var(--red); background: var(--red-soft); }
+    .clause-disclaimer { margin: 14px 0 18px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .clause-sources { display: grid; gap: 10px; }
+    .clause-source { padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcfe; }
+    .clause-source strong { display: block; color: #1c304e; font-size: 11px; }
+    .clause-source p { margin: 7px 0 0; color: #536981; font-size: 10px; line-height: 1.65; }
 
     @media (max-width: 850px) {
       .sidebar { width: 190px; flex-basis: 190px; }
@@ -233,6 +250,7 @@
     .auth-pending { visibility: hidden; }
   </style>
   <script src="auth.js" defer></script>
+  <script src="coverage.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -283,13 +301,13 @@
             <div class="table-wrap"><table>
               <thead><tr><th>RISK</th><th>WHO COVERS IT</th><th>STATUS</th><th class="annual">LIMIT</th></tr></thead>
               <tbody>
-                <tr><td><div class="risk-name"><i class="risk-icon">✈</i>Trip cancellation</div></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td class="annual">CHF 10,000</td></tr>
-                <tr><td><div class="risk-name"><i class="risk-icon">▱</i>Luggage</div></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td class="annual">CHF 1,000</td></tr>
-                <tr><td><div class="risk-name"><i class="risk-icon">◷</i>Delayed luggage</div></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td class="annual">CHF 500</td></tr>
-                <tr><td><div class="risk-name"><i class="risk-icon">⌖</i>Search &amp; rescue</div></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td class="annual">CHF 20,000</td></tr>
-                <tr><td><div class="risk-name"><i class="risk-icon">⌕</i>Personal liability</div></td><td class="source">AXA household &amp; liability</td><td><span class="badge covered">Covered</span></td><td class="annual">Limit to verify</td></tr>
-                <tr><td><div class="risk-name"><i class="risk-icon">⌂</i>Home contents</div></td><td class="source">AXA household</td><td><span class="badge covered">Covered</span></td><td class="annual">Limit to verify</td></tr>
-                <tr><td><div class="risk-name"><i class="risk-icon">▣</i>Rental car excess</div></td><td class="source">Not covered by Alpenschutz; check Mastercard Gold</td><td><span class="badge gap">Needs a check</span></td><td class="annual">Not covered</td></tr>
+                <tr><td><button class="risk-name risk-trigger" type="button" data-risk="trip-cancellation"><i class="risk-icon">✈</i>Trip cancellation</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td class="annual">CHF 10,000</td></tr>
+                <tr><td><button class="risk-name risk-trigger" type="button" data-risk="luggage"><i class="risk-icon">▱</i>Luggage</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td class="annual">CHF 1,000</td></tr>
+                <tr><td><button class="risk-name risk-trigger" type="button" data-risk="delayed-luggage"><i class="risk-icon">◷</i>Delayed luggage</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td class="annual">CHF 500</td></tr>
+                <tr><td><button class="risk-name risk-trigger" type="button" data-risk="search-rescue"><i class="risk-icon">⌖</i>Search &amp; rescue</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td class="annual">CHF 20,000</td></tr>
+                <tr><td><button class="risk-name risk-trigger" type="button" data-risk="personal-liability"><i class="risk-icon">⌕</i>Personal liability</button></td><td class="source">AXA household &amp; liability</td><td><span class="badge covered">Covered</span></td><td class="annual">Limit to verify</td></tr>
+                <tr><td><button class="risk-name risk-trigger" type="button" data-risk="home-contents"><i class="risk-icon">⌂</i>Home contents</button></td><td class="source">AXA household</td><td><span class="badge covered">Covered</span></td><td class="annual">Limit to verify</td></tr>
+                <tr><td><button class="risk-name risk-trigger" type="button" data-risk="rental-car-excess"><i class="risk-icon">▣</i>Rental car excess</button></td><td class="source">Not covered by Alpenschutz; check Mastercard Gold</td><td><span class="badge gap">Needs a check</span></td><td class="annual">Not covered</td></tr>
               </tbody>
             </table></div>
           </article>
@@ -316,13 +334,13 @@
           <div class="table-wrap"><table>
             <thead><tr><th>RISK</th><th>WHO MAY COVER IT</th><th>STATUS</th><th>BENEFIT LIMIT</th></tr></thead>
             <tbody id="coverage-rows">
-              <tr data-status="overlap"><td><div class="risk-name"><i class="risk-icon">✈</i>Trip cancellation</div></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 10,000</td></tr>
-              <tr data-status="overlap"><td><div class="risk-name"><i class="risk-icon">▱</i>Luggage</div></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 1,000</td></tr>
-              <tr data-status="covered"><td><div class="risk-name"><i class="risk-icon">◷</i>Delayed luggage</div></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 500</td></tr>
-              <tr data-status="covered"><td><div class="risk-name"><i class="risk-icon">⌖</i>Search &amp; rescue</div></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 20,000</td></tr>
-              <tr data-status="covered"><td><div class="risk-name"><i class="risk-icon">⌕</i>Personal liability</div></td><td class="source">AXA household &amp; liability</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
-              <tr data-status="covered"><td><div class="risk-name"><i class="risk-icon">⌂</i>Home contents</div></td><td class="source">AXA household</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
-              <tr data-status="gap"><td><div class="risk-name"><i class="risk-icon">▣</i>Rental car excess</div></td><td class="source">Not covered by Alpenschutz; check Mastercard Gold</td><td><span class="badge gap">Needs a check</span></td><td>Not covered by Alpenschutz</td></tr>
+              <tr data-status="overlap"><td><button class="risk-name risk-trigger" type="button" data-risk="trip-cancellation"><i class="risk-icon">✈</i>Trip cancellation</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 10,000</td></tr>
+              <tr data-status="overlap"><td><button class="risk-name risk-trigger" type="button" data-risk="luggage"><i class="risk-icon">▱</i>Luggage</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 1,000</td></tr>
+              <tr data-status="covered"><td><button class="risk-name risk-trigger" type="button" data-risk="delayed-luggage"><i class="risk-icon">◷</i>Delayed luggage</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 500</td></tr>
+              <tr data-status="covered"><td><button class="risk-name risk-trigger" type="button" data-risk="search-rescue"><i class="risk-icon">⌖</i>Search &amp; rescue</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 20,000</td></tr>
+              <tr data-status="covered"><td><button class="risk-name risk-trigger" type="button" data-risk="personal-liability"><i class="risk-icon">⌕</i>Personal liability</button></td><td class="source">AXA household &amp; liability</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
+              <tr data-status="covered"><td><button class="risk-name risk-trigger" type="button" data-risk="home-contents"><i class="risk-icon">⌂</i>Home contents</button></td><td class="source">AXA household</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
+              <tr data-status="gap"><td><button class="risk-name risk-trigger" type="button" data-risk="rental-car-excess"><i class="risk-icon">▣</i>Rental car excess</button></td><td class="source">Not covered by Alpenschutz; check Mastercard Gold</td><td><span class="badge gap">Needs a check</span></td><td>Not covered by Alpenschutz</td></tr>
             </tbody>
           </table></div>
         </article>
@@ -359,6 +377,16 @@
       </section>
     </main>
   </div>
+
+  <div class="clause-overlay" data-clause-overlay hidden></div>
+  <aside class="clause-panel" data-clause-panel role="dialog" aria-modal="true" aria-labelledby="clause-title" hidden>
+    <button class="clause-close" type="button" data-clause-close aria-label="Close policy details">×</button>
+    <div class="eyebrow">COVERAGE DETAIL</div>
+    <h2 id="clause-title" data-clause-title></h2>
+    <div class="confidence" data-clause-confidence></div>
+    <p class="clause-disclaimer">Illustrative demo summaries, not verbatim policy wording. Check the original documents before relying on cover.</p>
+    <div class="clause-sources" data-clause-sources></div>
+  </aside>
 
   <div class="backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
     <form class="modal" id="add-form">

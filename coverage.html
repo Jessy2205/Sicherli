@@ -6,6 +6,7 @@
   <title>Sicherli — Coverage map</title>
   <link rel="stylesheet" href="pages.css">
   <script src="auth.js" defer></script>
+  <script src="coverage.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -35,22 +36,31 @@
         <div class="table-wrap"><table>
           <thead><tr><th>RISK</th><th>WHO MAY COVER IT</th><th>STATUS</th><th>BENEFIT LIMIT</th></tr></thead>
           <tbody>
-            <tr><td><div class="risk"><i class="risk-icon">✈</i>Trip cancellation</div></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 10,000</td></tr>
-            <tr><td><div class="risk"><i class="risk-icon">▱</i>Luggage</div></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 1,000</td></tr>
-            <tr><td><div class="risk"><i class="risk-icon">◷</i>Delayed luggage</div></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 500</td></tr>
-            <tr><td><div class="risk"><i class="risk-icon">⌖</i>Search &amp; rescue</div></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 20,000</td></tr>
-            <tr><td><div class="risk"><i class="risk-icon">⌕</i>Personal liability</div></td><td class="source">AXA household &amp; liability</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
-            <tr><td><div class="risk"><i class="risk-icon">⌂</i>Home contents</div></td><td class="source">AXA household</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
-            <tr><td><div class="risk"><i class="risk-icon">▣</i>Rental car excess</div></td><td class="source">Not covered by Alpenschutz; check Mastercard Gold</td><td><span class="badge gap">Needs a check</span></td><td>Not covered by Alpenschutz</td></tr>
+            <tr><td><button class="risk risk-trigger" type="button" data-risk="trip-cancellation"><i class="risk-icon">✈</i>Trip cancellation</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 10,000</td></tr>
+            <tr><td><button class="risk risk-trigger" type="button" data-risk="luggage"><i class="risk-icon">▱</i>Luggage</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 1,000</td></tr>
+            <tr><td><button class="risk risk-trigger" type="button" data-risk="delayed-luggage"><i class="risk-icon">◷</i>Delayed luggage</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 500</td></tr>
+            <tr><td><button class="risk risk-trigger" type="button" data-risk="search-rescue"><i class="risk-icon">⌖</i>Search &amp; rescue</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 20,000</td></tr>
+            <tr><td><button class="risk risk-trigger" type="button" data-risk="personal-liability"><i class="risk-icon">⌕</i>Personal liability</button></td><td class="source">AXA household &amp; liability</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
+            <tr><td><button class="risk risk-trigger" type="button" data-risk="home-contents"><i class="risk-icon">⌂</i>Home contents</button></td><td class="source">AXA household</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
+            <tr><td><button class="risk risk-trigger" type="button" data-risk="rental-car-excess"><i class="risk-icon">▣</i>Rental car excess</button></td><td class="source">Not covered by Alpenschutz; check Mastercard Gold</td><td><span class="badge gap">Needs a check</span></td><td>Not covered by Alpenschutz</td></tr>
           </tbody>
         </table></div>
       </article>
       <article class="card panel" style="margin-top:14px">
-      <strong>Possible saving: CHF 159 / year</strong>
-      <p class="subtitle">This is the Alpenschutz annual premium. Check Mastercard Gold's terms before changing your cover.</p>
+        <strong>Possible saving: CHF 159 / year</strong>
+        <p class="subtitle">This is the Alpenschutz annual premium. Check Mastercard Gold's terms before changing your cover.</p>
         <p><a href="ask.html">Ask Sicherli about your cover →</a></p>
       </article>
     </main>
   </div>
+  <div class="clause-overlay" data-clause-overlay hidden></div>
+  <aside class="clause-panel" data-clause-panel role="dialog" aria-modal="true" aria-labelledby="clause-title" hidden>
+    <button class="clause-close" type="button" data-clause-close aria-label="Close policy details">×</button>
+    <div class="eyebrow">COVERAGE DETAIL</div>
+    <h2 id="clause-title" data-clause-title></h2>
+    <div class="confidence" data-clause-confidence></div>
+    <p class="clause-disclaimer">Illustrative demo summaries, not verbatim policy wording. Check the original documents before relying on cover.</p>
+    <div class="clause-sources" data-clause-sources></div>
+  </aside>
 </body>
 </html>
