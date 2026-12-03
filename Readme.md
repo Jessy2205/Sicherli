@@ -1,0 +1,24 @@
+# Description
+This should be a brief description of your project, what it does, and any important information that users or contributors should know. You can also include installation instructions, usage examples, and links to relevant resources.
+## Idea and problem
+Sicherli is a B2C app that shows people in Switzerland which risks they pay for twice, and answers "Am I covered?" in seconds across all their insurance policies and payment cards.
+### The problem in four points:
+•	Switzerland spends a lot on insurance. Residents spend over CHF 1,000 a month per person on insurance on average, including compulsory cover. Only Hong Kong and the USA spend more (SRF, 2023). The Swiss consumer protection foundation calls the Swiss the "best-insured" people in the world and calls overlapping travel or theft cover an unnecessary cost.
+
+•	Double insurance is common and invisible. Typical overlaps include travel and luggage cover in household insurance, in travel insurance and in Gold or Platinum credit cards. Others are breakdown help through car insurance, TCS and travel insurance, and accident cover in both health insurance and the employer's accident insurance (moneyland).
+
+•	Nobody knows what they actually have. Cover is spread over many 40-page terms and conditions, card benefit PDFs and insurer apps. Card benefits usually apply only if the trip was paid with that card, which almost nobody remembers.
+
+•	The opposite also happens. People believe they are covered and aren't, for example because their household insurance sum is too low. So the app should show gaps as well as overlaps.
+Open point: we found no reliable Swiss figure for how much money is lost to double insurance. A short survey of 50–100 people would give us our own number for the pitch.
+
+## The product
+The app works in three steps: add what you have, see your overlaps and gaps, and ask any "Am I covered?" question.
+1. 	Add your cover (2 minutes): pick your cards from a list (e.g. UBS, ZKB, Swisscard, Cembra, Revolut, PostFinance) and upload policy PDFs or photos of household, liability, travel, supplementary health, TCS or Rega cover. The AI reads them and extracts insurer, cover, sums, deductibles and renewal dates.
+
+2.	Coverage map: one screen shows every risk (travel cancellation, luggage, rental car, phone theft, legal protection, breakdown help) and who covers it. Overlaps are marked in orange with the yearly premium you could save. Gaps are marked in red.
+3.	"Am I covered?" chat: ask in plain language, for example "I'm renting a car in Italy. Do I need the extra insurance at the counter?" The answer gives yes, no or partly, the deductible, the conditions ("only if you paid with the card") and the exact clause it relied on.
+
+4.	Act: a cancellation letter for the duplicate policy, pre-filled, with a reminder before the cancellation deadline. Before a trip, a short checklist shows which card to pay with.
+How the AI works: the terms and conditions of the main Swiss cards and policies are stored in a database. The AI searches the right clauses first and then answers from them. This is called retrieval-augmented generation (RAG), and it is what lets us show the source for every answer.
+Prototype for the pitch: a web app with 10–15 real terms documents (5 credit cards, 5 household insurers, 3 travel insurers), the coverage map and the chat. The cancellation letter can be a clickable mock-up.
