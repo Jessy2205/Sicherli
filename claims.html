@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sicherli — Claims</title>
+  <link rel="stylesheet" href="pages.css">
+  <script src="auth.js" defer></script>
+</head>
+<body data-auth-required class="auth-pending">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-word">sicher<span>li</span></div></div>
+      <div class="nav-label">YOUR OVERVIEW</div>
+      <div class="nav-row">
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">▦ &nbsp;Dashboard</a>
+          <a href="coverage.html">◇ &nbsp;Coverage map</a>
+          <a href="policies.html">▤ &nbsp;My policies</a>
+          <a class="active" href="claims.html" aria-current="page">✓ &nbsp;Claims</a>
+          <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
+        </nav>
+        <a class="logout-button logout-mobile" href="login.html" data-logout title="Log out" aria-label="Log out">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="side-spacer"></div>
+      <div class="privacy"><strong>Your data stays yours</strong><p>This is a sample claim flow. Nothing is submitted.</p></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </aside>
+    <main>
+      <header class="topbar"><span>My insurance / <strong>Claims</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
+      <div class="welcome"><div><div class="eyebrow">SUPPORT WHEN YOU NEED IT</div><h1>Claims</h1><p class="subtitle">See what you may need and prepare a sample claim.</p></div></div>
+      <article class="card panel claim-card">
+        <div class="heading"><div><h2>Delayed luggage</h2><p>Example claim · Mastercard Gold</p></div></div>
+        <div class="claim-summary">
+          <strong>Zurich–Lisbon</strong>
+          <span class="claim-route">Delayed baggage on your trip</span>
+        </div>
+        <p class="claim-benefit">Your Mastercard Gold covers up to CHF 1,000</p>
+        <h3>Checklist</h3>
+        <ul class="claim-checklist">
+          <li><label><input type="checkbox"> Boarding pass</label></li>
+          <li><label><input type="checkbox"> Property Irregularity Report (PIR)</label></li>
+          <li><label><input type="checkbox"> Receipts for essential purchases</label></li>
+        </ul>
+        <button class="button" type="button" id="file-claim">File claim</button>
+        <div class="claim-success" id="claim-success" role="status" aria-live="polite" hidden>
+          <strong>Claim prepared – we'll handle it for a 15–20% success fee</strong>
+          <span>Demo only: this does not submit a real claim.</span>
+        </div>
+        <p class="claim-note">Coverage limits and eligibility depend on your card terms and trip conditions. Keep your original documents and verify the requirements with the provider.</p>
+      </article>
+    </main>
+  </div>
+  <script>
+    const fileClaimButton = document.getElementById("file-claim");
+    const claimSuccess = document.getElementById("claim-success");
+
+    fileClaimButton.addEventListener("click", () => {
+      claimSuccess.hidden = false;
+      fileClaimButton.disabled = true;
+      fileClaimButton.textContent = "Claim prepared";
+    });
+  </script>
+</body>
+</html>
