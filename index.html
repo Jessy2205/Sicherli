@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Sicherli — Your cover, made clear</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1c304e;
+      background: #f5f8fc;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --blue: #1769d2;
+      --blue-soft: #edf4ff;
+      --muted: #78899e;
+      --line: #e7edf4;
+      --green: #168259;
+      --green-soft: #e9f7f0;
+      --orange: #a96811;
+      --orange-soft: #fff4e3;
+      --red: #bd4750;
+      --red-soft: #fff0f0;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      display: flex;
+      width: 230px;
+      flex: 0 0 230px;
+      flex-direction: column;
+      padding: 24px 16px;
+      border-right: 1px solid var(--line);
+      background: #fff;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin: 0 8px 38px; font-size: 20px; font-weight: 760; letter-spacing: -.7px; }
+    .brand-word span { color: var(--blue); }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(140deg, #3487f2, #1257bd);
+      box-shadow: 0 4px 12px #1769d233;
+    }
+    .brand-mark svg { width: 23px; }
+    .nav-label { margin: 0 10px 9px; color: #98a7b8; font-size: 9px; font-weight: 750; letter-spacing: 1px; }
+    .nav { display: grid; gap: 5px; }
+    .nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border: 0;
+      border-radius: 8px;
+      color: #657990;
+      background: transparent;
+      text-align: left;
+      font-size: 12px;
+    }
+    .nav button:hover { background: #f5f8fc; }
+    .nav button.active { color: var(--blue); background: var(--blue-soft); font-weight: 680; }
+    .nav svg { width: 17px; height: 17px; }
+    .side-spacer { flex: 1; }
+    .privacy { margin: 0 2px 17px; padding: 12px; border: 1px solid #eaf0f7; border-radius: 9px; background: #f7f9fc; }
+    .privacy strong { font-size: 10px; }
+    .privacy p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .profile { display: flex; align-items: center; gap: 9px; padding: 13px 5px 0; border-top: 1px solid var(--line); font-size: 10px; font-weight: 650; }
+    .avatar { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; color: #315d99; background: #e2edff; }
+    .profile small { display: block; color: var(--muted); font-weight: 400; }
+
+    main { width: min(1200px, calc(100% - 230px)); margin: 0 auto; padding: 24px 36px 48px; }
+    .topbar { display: flex; justify-content: space-between; margin-bottom: 25px; color: var(--muted); font-size: 10px; }
+    .topbar strong { color: #1c304e; font-weight: 600; }
+    .secure { color: var(--green); }
+    .view { display: none; }
+    .view.active { display: block; }
+    .welcome { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+    .eyebrow { color: var(--blue); font-size: 9px; font-weight: 750; letter-spacing: 1px; }
+    h1 { margin: 5px 0; font-size: 28px; letter-spacing: -.9px; line-height: 1.2; }
+    .welcome p { margin: 0; color: var(--muted); font-size: 11px; }
+    .button {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 13px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 10px;
+      font-weight: 650;
+    }
+    .button:hover { background: #1255b3; }
+    .button.secondary { border-color: var(--line); color: #536981; background: #fff; }
+    .button.secondary:hover { background: #f8fafd; }
+    .button.small { min-height: 29px; padding: 0 9px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px; }
+    .card { border: 1px solid var(--line); border-radius: 11px; background: #fff; box-shadow: 0 2px 8px #18355306; }
+    .stat { min-height: 105px; padding: 14px; }
+    .stat-label { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 9px; }
+    .stat-icon { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 8px; color: var(--blue); background: var(--blue-soft); }
+    .stat-icon.orange { color: var(--orange); background: var(--orange-soft); }
+    .stat-icon.green { color: var(--green); background: var(--green-soft); }
+    .stat-icon.red { color: var(--red); background: var(--red-soft); }
+    .stat-value { margin-top: 7px; font-size: 22px; font-weight: 740; letter-spacing: -.6px; }
+    .stat-note { color: #94a2b1; font-size: 9px; }
+
+    .columns { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(270px, 1fr); gap: 13px; align-items: start; }
+    .panel { padding: 16px; }
+    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; margin-bottom: 12px; }
+    .panel-heading h2 { margin: 0; font-size: 13px; }
+    .panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 9px; }
+    .text-button { padding: 2px 0; border: 0; color: var(--blue); background: transparent; font-size: 9px; font-weight: 680; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th { padding: 8px 6px; border-bottom: 1px solid #edf1f6; color: #98a7b7; text-align: left; font-size: 8px; letter-spacing: .6px; }
+    td { padding: 10px 6px; border-bottom: 1px solid #f0f3f7; font-size: 9px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .risk-name { display: flex; align-items: center; gap: 6px; font-weight: 640; }
+    .risk-icon { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; border-radius: 7px; color: #6580a3; background: #f1f5fb; font-style: normal; }
+    .source { color: #667c95; }
+    .badge { display: inline-flex; padding: 4px 6px; border-radius: 14px; font-size: 8px; font-weight: 700; }
+    .badge.covered { color: var(--green); background: var(--green-soft); }
+    .badge.overlap { color: var(--orange); background: var(--orange-soft); }
+    .badge.gap { color: var(--red); background: var(--red-soft); }
+    .risk-list { display: grid; gap: 7px; }
+    .risk-item { display: flex; align-items: center; gap: 8px; padding: 9px; border: 1px solid #edf1f6; border-radius: 8px; }
+    .risk-item .risk-icon { width: 29px; height: 29px; }
+    .risk-copy { flex: 1; }
+    .risk-copy strong { display: block; font-size: 9px; }
+    .risk-copy small { display: block; color: var(--muted); font-size: 8px; }
+    .amount { color: var(--orange); font-size: 9px; font-weight: 700; }
+    .callout { margin-top: 11px; padding: 11px; border: 1px solid #dfebfb; border-radius: 8px; background: #f4f8ff; }
+    .callout strong { font-size: 9px; }
+    .callout p { margin: 4px 0; color: #6c8099; font-size: 8px; }
+    .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .bottom .panel { display: flex; align-items: center; gap: 10px; }
+    .progress { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #1c304e; background: conic-gradient(var(--blue) 80%, #e9eff7 0); font-size: 9px; font-weight: 700; }
+    .bottom strong { font-size: 9px; }
+    .bottom p { margin: 4px 0 0; color: var(--muted); font-size: 8px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+    .filter { padding: 6px 9px; border: 1px solid var(--line); border-radius: 17px; color: #62768e; background: #fff; font-size: 9px; }
+    .filter.active { border-color: #c8ddfb; color: var(--blue); background: var(--blue-soft); }
+    .policy-list { display: grid; }
+    .policy { display: flex; align-items: center; gap: 9px; padding: 11px 0; border-bottom: 1px solid #f0f3f7; }
+    .policy:last-child { border-bottom: 0; }
+    .provider { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 8px; color: #315f9e; background: var(--blue-soft); font-size: 9px; font-weight: 750; }
+    .policy-copy { flex: 1; min-width: 0; }
+    .policy-copy strong { display: block; font-size: 9px; }
+    .policy-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; }
+    .price { color: #536981; font-size: 9px; font-weight: 650; white-space: nowrap; }
+
+    .chat { max-width: 740px; margin: 0 auto; overflow: hidden; }
+    .chat-heading { display: flex; align-items: center; gap: 9px; padding: 13px; border-bottom: 1px solid var(--line); }
+    .chat-heading strong { display: block; font-size: 10px; }
+    .chat-heading small { color: var(--muted); font-size: 8px; }
+    .messages { min-height: 270px; max-height: 52vh; overflow-y: auto; padding: 16px; background: #fbfcfe; }
+    .message { max-width: 86%; margin: 0 0 9px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 4px 10px 10px; background: #fff; font-size: 9px; line-height: 1.65; }
+    .message.user { margin-left: auto; border: 0; border-radius: 10px 4px 10px 10px; color: #fff; background: var(--blue); }
+    .source-note { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid #edf1f6; color: #788da5; font-size: 8px; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .suggestion { padding: 6px 8px; border: 1px solid #e0e9f4; border-radius: 16px; color: #536982; background: #fff; font-size: 8px; }
+    .chat-form { display: flex; gap: 7px; padding: 10px; border-top: 1px solid var(--line); }
+    .chat-form input { min-width: 0; flex: 1; padding: 0 10px; border: 1px solid #dfe6ef; border-radius: 7px; font-size: 9px; }
+    .disclaimer { padding: 8px 12px; color: #8998a9; font-size: 8px; }
+
+    .backdrop { position: fixed; inset: 0; z-index: 5; display: none; align-items: center; justify-content: center; padding: 16px; background: #12284780; }
+    .backdrop.open { display: flex; }
+    .modal { width: min(420px, 100%); max-height: 90vh; overflow: auto; padding: 18px; border-radius: 12px; background: #fff; box-shadow: 0 15px 55px #10274430; }
+    .modal-heading { display: flex; justify-content: space-between; gap: 10px; }
+    .modal h2 { margin: 0; font-size: 15px; }
+    .modal p { margin: 5px 0 12px; color: var(--muted); font-size: 9px; }
+    .close { border: 0; color: var(--muted); background: transparent; font-size: 20px; }
+    .field { display: grid; gap: 5px; margin: 9px 0; }
+    .field label { font-size: 9px; font-weight: 650; }
+    .field input, .field select, .field textarea { width: 100%; padding: 8px; border: 1px solid #dfe6ef; border-radius: 7px; background: #fff; font-size: 9px; }
+    .field textarea { min-height: 150px; resize: vertical; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 7px; margin-top: 13px; }
+    .toast { position: fixed; right: 18px; bottom: 18px; z-index: 10; padding: 10px 13px; border-radius: 8px; color: #fff; background: #19314f; font-size: 9px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: 1; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 850px) {
+      .sidebar { width: 190px; flex-basis: 190px; }
+      main { width: calc(100% - 190px); padding: 20px; }
+      .columns { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .app { display: block; }
+      .sidebar { width: 100%; padding: 9px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { margin: 0 3px 7px; font-size: 18px; }
+      .nav { display: flex; gap: 2px; overflow-x: auto; }
+      .nav button { flex: 0 0 auto; padding: 7px; font-size: 9px; }
+      .nav svg { width: 14px; }
+      .nav-label, .side-spacer, .privacy, .profile { display: none; }
+      main { width: 100%; padding: 15px 12px 28px; }
+      .topbar { margin-bottom: 16px; }
+      .welcome h1 { font-size: 23px; }
+      .welcome p { font-size: 9px; }
+      .welcome .button { padding: 0 8px; font-size: 8px; white-space: nowrap; }
+      .stats { gap: 7px; }
+      .stat { min-height: 96px; padding: 11px; }
+      .stat-value { font-size: 19px; }
+      .bottom { grid-template-columns: 1fr; }
+      .panel { padding: 12px; }
+      .annual { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-word">sicher<span>li</span></div>
+      </div>
+      <div class="nav-label">YOUR OVERVIEW</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-view="dashboard">▦ &nbsp;Dashboard</button>
+        <button data-view="coverage">◇ &nbsp;Coverage map</button>
+        <button data-view="policies">▤ &nbsp;My policies</button>
+        <button data-view="chat">◌ &nbsp;Ask Sicherli</button>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="privacy"><strong>Your data stays yours</strong><p>This prototype keeps your entries in this page only.</p></div>
+      <div class="profile"><div class="avatar">JM</div><div>Jessy Meier<small>Personal account</small></div></div>
+    </aside>
+
+    <main>
+      <header class="topbar"><span>My insurance / <strong id="breadcrumb">Dashboard</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
+
+      <section id="dashboard" class="view active">
+        <div class="welcome">
+          <div><div class="eyebrow">YOUR COVER, MADE CLEAR</div><h1>Good morning, Jessy</h1><p>Here's the simple picture of what you're covered for.</p></div>
+          <button class="button" data-open-add>＋ Add a policy</button>
+        </div>
+        <div class="stats">
+          <article class="card stat"><div class="stat-label">Policies &amp; cards <i class="stat-icon">▤</i></div><div class="stat-value" id="policy-count">5</div><div class="stat-note">Across 4 providers</div></article>
+          <article class="card stat"><div class="stat-label">Possible duplicate cover <i class="stat-icon orange">△</i></div><div class="stat-value">2 areas</div><div class="stat-note">Worth reviewing together</div></article>
+          <article class="card stat"><div class="stat-label">Potential yearly saving <i class="stat-icon green">↗</i></div><div class="stat-value">CHF 184</div><div class="stat-note">Illustrative estimate only</div></article>
+          <article class="card stat"><div class="stat-label">Coverage gaps to check <i class="stat-icon red">!</i></div><div class="stat-value">1 item</div><div class="stat-note">A quick check could help</div></article>
+        </div>
+        <div class="columns">
+          <article class="card panel">
+            <div class="panel-heading"><div><h2>Your coverage at a glance</h2><p>Know who covers what — and where to take a closer look.</p></div><button class="text-button" data-go="coverage">Full map →</button></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>RISK</th><th>WHO COVERS IT</th><th>STATUS</th><th class="annual">YEARLY</th></tr></thead>
+              <tbody>
+                <tr><td><div class="risk-name"><i class="risk-icon">✈</i>Trip cancellation</div></td><td class="source">Helvetia · UBS Gold</td><td><span class="badge overlap">Possible overlap</span></td><td class="annual">CHF 96</td></tr>
+                <tr><td><div class="risk-name"><i class="risk-icon">▱</i>Luggage</div></td><td class="source">Helvetia · UBS Gold</td><td><span class="badge overlap">Possible overlap</span></td><td class="annual">CHF 88</td></tr>
+                <tr><td><div class="risk-name"><i class="risk-icon">⌕</i>Personal liability</div></td><td class="source">AXA</td><td><span class="badge covered">Covered</span></td><td class="annual">CHF 142</td></tr>
+                <tr><td><div class="risk-name"><i class="risk-icon">⌂</i>Home contents</div></td><td class="source">AXA</td><td><span class="badge gap">Check your sum</span></td><td class="annual">CHF 238</td></tr>
+              </tbody>
+            </table></div>
+          </article>
+          <article class="card panel">
+            <div class="panel-heading"><div><h2>Worth a second look</h2><p>Questions to explore, not automatic changes.</p></div></div>
+            <div class="risk-list">
+              <div class="risk-item"><i class="risk-icon">✈</i><div class="risk-copy"><strong>Travel cancellation</strong><small>Helvetia + UBS Gold card</small></div><span class="amount">~CHF 96</span></div>
+              <div class="risk-item"><i class="risk-icon">▱</i><div class="risk-copy"><strong>Luggage &amp; belongings</strong><small>Two policies may include cover</small></div><span class="amount">~CHF 88</span></div>
+            </div>
+            <div class="callout"><strong>Before you cancel anything</strong><p>Some card benefits only apply when you paid for the trip with that card. Check the terms first.</p><button class="text-button" data-go="chat">Ask about your cover →</button></div>
+          </article>
+        </div>
+        <div class="bottom">
+          <article class="card panel"><div class="progress">4/5</div><div><strong>Almost there — your cover picture is 80% complete</strong><p>Add your health or accident cover to get a fuller overview.</p></div><button class="button secondary small" data-open-add>Add cover</button></article>
+          <article class="card panel"><div class="stat-icon orange">✦</div><div><strong>A useful travel reminder</strong><p>Card benefits may depend on which card paid for the trip.</p></div></article>
+        </div>
+      </section>
+
+      <section id="coverage" class="view">
+        <div class="welcome"><div><div class="eyebrow">YOUR COVER, IN ONE PLACE</div><h1>Coverage map</h1><p>See which policies may apply to each risk. Example demo information.</p></div><button class="button" data-open-add>＋ Add a policy</button></div>
+        <div class="filters"><button class="filter active" data-filter="all">All risks</button><button class="filter" data-filter="overlap">Possible overlaps</button><button class="filter" data-filter="gap">Needs a check</button><button class="filter" data-filter="covered">Covered</button></div>
+        <article class="card panel">
+          <div class="panel-heading"><div><h2>Coverage by risk</h2><p>A possible overlap isn't necessarily unnecessary cover. Check your policy wording before making changes.</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>RISK</th><th>WHO MAY COVER IT</th><th>STATUS</th><th>PREMIUM</th></tr></thead>
+            <tbody id="coverage-rows">
+              <tr data-status="overlap"><td><div class="risk-name"><i class="risk-icon">✈</i>Trip cancellation</div></td><td class="source">Helvetia Travel · UBS Gold Visa</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 96 / yr</td></tr>
+              <tr data-status="overlap"><td><div class="risk-name"><i class="risk-icon">▱</i>Luggage &amp; belongings</div></td><td class="source">Helvetia Travel · UBS Gold Visa</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 88 / yr</td></tr>
+              <tr data-status="covered"><td><div class="risk-name"><i class="risk-icon">⌕</i>Personal liability</div></td><td class="source">AXA Household &amp; Liability</td><td><span class="badge covered">Covered</span></td><td>CHF 142 / yr</td></tr>
+              <tr data-status="gap"><td><div class="risk-name"><i class="risk-icon">⌂</i>Home contents</div></td><td class="source">AXA Household — sum to verify</td><td><span class="badge gap">Needs a check</span></td><td>CHF 238 / yr</td></tr>
+              <tr data-status="covered"><td><div class="risk-name"><i class="risk-icon">↗</i>Roadside assistance</div></td><td class="source">TCS membership</td><td><span class="badge covered">Covered</span></td><td>CHF 139 / yr</td></tr>
+              <tr data-status="gap"><td><div class="risk-name"><i class="risk-icon">▣</i>Rental car excess</div></td><td class="source">UBS Gold Visa — conditions apply</td><td><span class="badge gap">Check conditions</span></td><td>Included*</td></tr>
+            </tbody>
+          </table></div>
+        </article>
+        <div class="bottom">
+          <article class="card panel"><div><strong>Potential duplicate premiums: CHF 184 / year</strong><p>Illustrative estimate; actual savings depend on your policies and needs.</p></div></article>
+          <article class="card panel"><div><strong>Thinking about cancelling?</strong><p>Check your terms and cancellation window first.</p></div><button class="button secondary small" data-open-letter>Preview a cancellation letter</button></article>
+        </div>
+      </section>
+
+      <section id="policies" class="view">
+        <div class="welcome"><div><div class="eyebrow">YOUR POLICIES &amp; CARDS</div><h1>My policies</h1><p>Your cover, collected in one simple place.</p></div><button class="button" data-open-add>＋ Add a policy</button></div>
+        <article class="card panel">
+          <div class="panel-heading"><div><h2>Your cover collection</h2><p id="policy-summary">5 policies and cards · sample demo information</p></div></div>
+          <div class="policy-list" id="policy-list">
+            <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; personal liability</strong><small>Home contents, personal liability · Renews 1 April 2027</small></div><span class="price">CHF 380 / yr</span></div>
+            <div class="policy"><i class="provider">HEL</i><div class="policy-copy"><strong>Travel insurance</strong><small>Cancellation, luggage · Renews 15 September 2027</small></div><span class="price">CHF 184 / yr</span></div>
+            <div class="policy"><i class="provider">UBS</i><div class="policy-copy"><strong>Gold Visa card</strong><small>Travel benefits may require card payment</small></div><span class="price">Included*</span></div>
+            <div class="policy"><i class="provider">TCS</i><div class="policy-copy"><strong>Roadside assistance</strong><small>Assistance in Switzerland and abroad · Renews 1 June 2027</small></div><span class="price">CHF 139 / yr</span></div>
+            <div class="policy"><i class="provider">CSS</i><div class="policy-copy"><strong>Basic health insurance</strong><small>Compulsory health cover · Renews 1 January 2027</small></div><span class="price">CHF 390 / mo</span></div>
+          </div>
+        </article>
+        <div class="bottom">
+          <article class="card panel"><div><strong>Have a document?</strong><p>Add a PDF or photo. Document analysis isn't enabled in this prototype.</p></div><button class="button secondary small" data-open-add>Add a document</button></article>
+          <article class="card panel"><div><strong>Before changing your cover</strong><p>Check notice periods, renewal dates, limits and exclusions with your insurer.</p></div></article>
+        </div>
+      </section>
+
+      <section id="chat" class="view">
+        <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p>Explore a real-life question and see what details to verify.</p></div></div>
+        <div class="card chat">
+          <div class="chat-heading"><div class="brand-mark">✦</div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
+          <div class="messages" id="messages"><div class="message">Hi Jessy! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div><div class="suggestions"><button class="suggestion">I'm renting a car in Italy. Am I covered?</button><button class="suggestion">Am I covered for a cancelled trip?</button><button class="suggestion">Is my luggage already insured?</button></div></div>
+          <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="e.g. I'm renting a car in Italy. Am I covered?"><button class="button">Ask →</button></form>
+          <div class="disclaimer">Demo only: no policy documents are analysed and this is not insurance advice. Check your exact policy wording.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <form class="modal" id="add-form">
+      <div class="modal-heading"><div><h2 id="add-title">Add a policy or card</h2><p>Details are kept in this page only. Uploaded documents are not analysed.</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
+      <div class="field"><label for="provider">Insurer or card provider</label><input id="provider" name="provider" required placeholder="e.g. Swisscard, AXA, CSS"></div>
+      <div class="field"><label for="cover-type">Type of cover</label><select id="cover-type" name="type" required><option value="">Choose a type</option><option>Household insurance</option><option>Personal liability</option><option>Travel insurance</option><option>Health insurance</option><option>Credit card benefits</option><option>Roadside assistance</option><option>Other</option></select></div>
+      <div class="field"><label for="premium">Annual premium in CHF (optional)</label><input id="premium" name="premium" type="number" min="0" step="1" placeholder="e.g. 240"></div>
+      <div class="field"><label for="document">Policy PDF or photo (optional)</label><input id="document" name="document" type="file" accept=".pdf,.png,.jpg,.jpeg,image/*"></div>
+      <div class="modal-footer"><button class="button secondary" type="button" data-close>Not now</button><button class="button">Add to overview</button></div>
+    </form>
+  </div>
+  <div class="backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="modal"><div class="modal-heading"><div><h2 id="letter-title">Cancellation letter preview</h2><p>Example only. Confirm your policy and deadline before sending.</p></div><button class="close" data-close aria-label="Close">×</button></div>
+      <div class="field"><label for="letter">Editable draft</label><textarea id="letter">Dear Sir or Madam,
+
+I would like to cancel my insurance policy [policy number] at the earliest permitted date. Please confirm the cancellation date in writing.
+
+Kind regards,
+[Your name]</textarea></div>
+      <div class="modal-footer"><button class="button secondary" id="copy-letter">Copy draft</button><button class="button" data-close>Done</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const views = [...document.querySelectorAll(".view")];
+    const navButtons = [...document.querySelectorAll("[data-view]")];
+    const breadcrumb = document.getElementById("breadcrumb");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function navigate(viewId) {
+      const target = document.getElementById(viewId);
+      if (!target) return;
+      views.forEach(view => view.classList.toggle("active", view === target));
+      navButtons.forEach(button => button.classList.toggle("active", button.dataset.view === viewId));
+      breadcrumb.textContent = navButtons.find(button => button.dataset.view === viewId)?.textContent.trim() || "Dashboard";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach(button => button.addEventListener("click", () => navigate(button.dataset.view)));
+    document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.go)));
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(element) {
+      element.closest(".backdrop").classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-open-add]").forEach(button => button.addEventListener("click", () => openModal("add-modal")));
+    document.querySelectorAll("[data-open-letter]").forEach(button => button.addEventListener("click", () => openModal("letter-modal")));
+    document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeModal(button)));
+    document.querySelectorAll(".backdrop").forEach(backdrop => backdrop.addEventListener("click", event => {
+      if (event.target === backdrop) backdrop.classList.remove("open");
+    }));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") document.querySelectorAll(".backdrop").forEach(backdrop => backdrop.classList.remove("open"));
+    });
+
+    document.getElementById("add-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const provider = form.elements.provider.value.trim();
+      const type = form.elements.type.value;
+      const premium = Number(form.elements.premium.value);
+      const file = form.elements.document.files[0];
+      if (!provider || !type) return;
+
+      const row = document.createElement("div");
+      row.className = "policy";
+      const mark = document.createElement("i");
+      mark.className = "provider";
+      mark.textContent = provider.slice(0, 3).toUpperCase();
+      const details = document.createElement("div");
+      details.className = "policy-copy";
+      const name = document.createElement("strong");
+      name.textContent = type;
+      const note = document.createElement("small");
+      note.textContent = `${provider} · Added just now${file ? ` · ${file.name} selected` : ""}`;
+      details.append(name, note);
+      const cost = document.createElement("span");
+      cost.className = "price";
+      cost.textContent = premium > 0 ? `CHF ${premium.toLocaleString("en-CH")} / yr` : "Premium not added";
+      row.append(mark, details, cost);
+      document.getElementById("policy-list").prepend(row);
+
+      const count = document.querySelectorAll("#policy-list .policy").length;
+      document.getElementById("policy-count").textContent = String(count);
+      document.getElementById("policy-summary").textContent = `${count} policies and cards · sample demo information`;
+      form.reset();
+      closeModal(form);
+      navigate("policies");
+      showToast("Added to this demo overview. The file was not uploaded or analysed.");
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll("[data-filter]").forEach(filter => filter.classList.toggle("active", filter === button));
+      document.querySelectorAll("#coverage-rows tr").forEach(row => {
+        row.hidden = button.dataset.filter !== "all" && row.dataset.status !== button.dataset.filter;
+      });
+    }));
+
+    document.getElementById("copy-letter").addEventListener("click", async event => {
+      const letter = document.getElementById("letter");
+      try {
+        await navigator.clipboard.writeText(letter.value);
+        showToast("Draft copied. Review and complete it before sending.");
+      } catch {
+        letter.select();
+        showToast("Select and copy the draft manually.");
+      }
+      event.preventDefault();
+    });
+
+    const messages = document.getElementById("messages");
+    const questionInput = document.getElementById("question");
+
+    function addMessage(text, isUser) {
+      const message = document.createElement("div");
+      message.className = `message${isUser ? " user" : ""}`;
+      message.textContent = text;
+      messages.append(message);
+      messages.scrollTop = messages.scrollHeight;
+      return message;
+    }
+
+    function answerQuestion(question) {
+      const normalized = question.toLowerCase();
+      let answer;
+      let source;
+      if (/car|rental|italy/.test(normalized)) {
+        answer = "Your demo overview lists rental-car benefits on the UBS Gold Visa. The card terms may require you to pay for the rental with that card. Check the excess, exclusions and who may drive before deciding whether to buy extra cover.";
+        source = "Demo source: UBS Gold Visa benefits. Verify the current wording.";
+      } else if (/luggage|bag|belong/.test(normalized)) {
+        answer = "The demo shows luggage cover through both Helvetia Travel and UBS Gold Visa, so there may be an overlap. Compare limits, exclusions and card-payment requirements; two policies do not necessarily mean you can claim twice.";
+        source = "Demo sources: Helvetia Travel and UBS Gold Visa. Sample data only.";
+      } else if (/cancel|trip|travel/.test(normalized)) {
+        answer = "The demo lists trip-cancellation cover through Helvetia Travel and UBS Gold Visa. Applicability depends on the reason, exclusions, limits and— for card benefits—how you paid. Check the policy wording before relying on this cover.";
+        source = "Demo sources: Helvetia Travel and UBS Gold Visa. Sample data only.";
+      } else if (/home|contents|house/.test(normalized)) {
+        answer = "Your demo overview lists AXA home-contents cover but flags the insured sum for review. Check that the amount reflects your belongings and household size. This demo cannot assess your actual needs.";
+        source = "Demo source: AXA Household. Sum needs verification.";
+      } else {
+        answer = "I can explore the sample cover in this demo. Try asking about trip cancellation, luggage, a rental car in Italy or home contents. For a real answer, check your exact policy wording and circumstances.";
+        source = "No policy clause was searched in this demo.";
+      }
+      const message = addMessage(answer, false);
+      const sourceNote = document.createElement("small");
+      sourceNote.className = "source-note";
+      sourceNote.textContent = source;
+      message.append(sourceNote);
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const question = questionInput.value.trim();
+      if (!question) {
+        questionInput.focus();
+        return;
+      }
+      document.querySelector(".suggestions")?.remove();
+      addMessage(question, true);
+      questionInput.value = "";
+      answerQuestion(question);
+    });
+
+    document.querySelectorAll(".suggestion").forEach(button => button.addEventListener("click", () => {
+      questionInput.value = button.textContent;
+      document.getElementById("chat-form").requestSubmit();
+    }));
+  </script>
+</body>
+</html>

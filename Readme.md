@@ -22,3 +22,7 @@ The app works in three steps: add what you have, see your overlaps and gaps, and
 4.	Act: a cancellation letter for the duplicate policy, pre-filled, with a reminder before the cancellation deadline. Before a trip, a short checklist shows which card to pay with.
 How the AI works: the terms and conditions of the main Swiss cards and policies are stored in a database. The AI searches the right clauses first and then answers from them. This is called retrieval-augmented generation (RAG), and it is what lets us show the source for every answer.
 Prototype for the pitch: a web app with 10–15 real terms documents (5 credit cards, 5 household insurers, 3 travel insurers), the coverage map and the chat. The cancellation letter can be a clickable mock-up.
+
+## Run the prototype
+
+Open `index.html` in a browser. It is a dependency-free demo with sample coverage, policy entry, coverage filters, example chat answers and an editable cancellation-letter mock-up. Policy documents are not uploaded or analysed, and the sample answers are not insurance advice.
