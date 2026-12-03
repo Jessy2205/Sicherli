@@ -88,3 +88,22 @@ tbody tr:last-child td { border-bottom: 0; }
   main { width: 100%; padding: 16px 13px 32px; }
   h1 { font-size: 24px; }
 }
+.upload-section { margin-bottom: 14px; }
+.upload-section h3 { margin: 18px 0 12px; font-size: 12px; }
+.local-note { max-width: 780px; margin: 0 0 14px; color: #647990; font-size: 9px; line-height: 1.6; }
+.field { display: grid; gap: 5px; }
+.field label { color: #51677f; font-size: 9px; font-weight: 650; }
+.field input, .field select, .field textarea { width: 100%; min-height: 36px; padding: 8px 9px; border: 1px solid #dfe6ef; border-radius: 7px; color: #1c304e; background: #fff; font: inherit; font-size: 10px; }
+.field input[type="file"] { padding: 6px; }
+.field textarea { resize: vertical; }
+.upload-status { margin: 9px 0 14px; color: #5d7087; font-size: 9px; line-height: 1.5; }
+.upload-status[data-state="success"] { color: var(--green); }
+.upload-status[data-state="error"] { color: var(--red); }
+.review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.review-grid .full { grid-column: 1 / -1; }
+.upload-section .button { margin-top: 2px; }
+.upload-section button:disabled, .upload-section input:disabled { opacity: .6; }
+@media (max-width: 560px) {
+  .review-grid { grid-template-columns: 1fr; }
+  .review-grid .full { grid-column: auto; }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sicherli — My policies</title>
-  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="../pages.css">
 </head>
 <body>
   <div class="app">
@@ -18,15 +18,50 @@
         <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
       </nav>
       <div class="side-spacer"></div>
-      <div class="privacy"><strong>Your data stays yours</strong><p>This prototype keeps its sample information in this page only.</p></div>
+      <div class="privacy"><strong>Your data stays yours</strong><p>PDFs are read in this browser and are not uploaded or saved.</p></div>
       <div class="profile"><div class="avatar">JM</div><div>Jessy Meier<small>Personal account</small></div></div>
     </aside>
     <main>
       <header class="topbar"><span>My insurance / <strong>My policies</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
       <div class="welcome"><div><div class="eyebrow">YOUR POLICIES &amp; CARDS</div><h1>My policies</h1><p class="subtitle">Your cover, collected in one simple place.</p></div></div>
-      <article class="card panel">
-        <div class="heading"><div><h2>Your cover collection</h2><p>Sample demo information · 5 policies and cards</p></div></div>
-        <div class="policy-list">
+
+      <section class="card panel upload-section" aria-labelledby="upload-title">
+        <div class="heading"><div><h2 id="upload-title">Add a policy from PDF</h2><p>Read on this device, review the suggested details, then add them to your list.</p></div></div>
+        <p class="local-note">This is local text extraction and keyword matching, not AI. The PDF and its text are not uploaded or stored. Scanned PDFs that contain only images are not supported.</p>
+        <div class="field">
+          <label for="policy-pdf">Choose a policy PDF (max 20 MB)</label>
+          <input id="policy-pdf" type="file" accept=".pdf,application/pdf">
+        </div>
+        <div id="upload-status" class="upload-status" role="status" aria-live="polite">Choose a PDF to read it in your browser.</div>
+        <form id="review-form" hidden>
+          <h3>Review the suggested details</h3>
+          <div class="review-grid">
+            <div class="field"><label for="provider">Insurer or card provider</label><input id="provider" name="provider" required maxlength="80"></div>
+            <div class="field"><label for="cover-type">Policy type</label>
+              <select id="cover-type" name="type" required>
+                <option>Household insurance</option>
+                <option>Personal liability</option>
+                <option>Travel insurance</option>
+                <option>Health insurance</option>
+                <option>Motor insurance</option>
+                <option>Legal protection</option>
+                <option>Life insurance</option>
+                <option>Credit card benefits</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="premium">Annual premium (CHF, optional)</label><input id="premium" name="premium" type="number" min="0" step="0.01" placeholder="Review and enter if known"></div>
+            <div class="field"><label for="renewal">Renewal date (optional)</label><input id="renewal" name="renewal" type="date"></div>
+            <div class="field full"><label for="cover-summary">Coverage keywords found (review and edit)</label><textarea id="cover-summary" name="coverage" rows="3" maxlength="500"></textarea></div>
+          </div>
+          <p class="local-note">Check every field against your document. Keyword matches do not confirm that a risk is covered.</p>
+          <button class="button" type="submit">Add reviewed policy</button>
+        </form>
+      </section>
+
+      <article class="card panel" style="margin-top:14px">
+        <div class="heading"><div><h2>Your cover collection</h2><p><span id="policy-count">5 sample policies</span> · Your confirmed additions are saved in this browser only.</p></div></div>
+        <div class="policy-list" id="policy-list">
           <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; personal liability</strong><small>Home contents, personal liability · Renews 1 April 2027</small></div><span class="price">CHF 380 / yr</span></div>
           <div class="policy"><i class="provider">HEL</i><div class="policy-copy"><strong>Travel insurance</strong><small>Cancellation, luggage · Renews 15 September 2027</small></div><span class="price">CHF 184 / yr</span></div>
           <div class="policy"><i class="provider">UBS</i><div class="policy-copy"><strong>Gold Visa card</strong><small>Travel benefits may require card payment</small></div><span class="price">Included*</span></div>
@@ -36,9 +71,215 @@
       </article>
       <article class="card panel" style="margin-top:14px">
         <strong>Before changing your cover</strong>
-        <p class="subtitle">Document upload and analysis are not enabled in this prototype. Check renewal dates, notice periods, limits and exclusions with your insurer.</p>
+        <p class="subtitle">Check renewal dates, notice periods, limits and exclusions with your insurer before making changes.</p>
       </article>
     </main>
   </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    const pdfInput = document.getElementById("policy-pdf");
+    const uploadStatus = document.getElementById("upload-status");
+    const reviewForm = document.getElementById("review-form");
+    const policyList = document.getElementById("policy-list");
+    const policyCount = document.getElementById("policy-count");
+    const storageKey = "sicherli-local-policies-v1";
+    const maxFileSize = 20 * 1024 * 1024;
+    const maxPages = 80;
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    function setStatus(message, state = "") {
+      uploadStatus.textContent = message;
+      uploadStatus.dataset.state = state;
+    }
+
+    function parseAnnualPremium(text) {
+      const match = text.match(/(?:annual premium|yearly premium|premium per year|annual contribution|jahresprämie|jahresbeitrag)[^0-9]{0,40}(?:CHF|SFr\.?|Fr\.?)?\s*([\d][\d'’., ]{0,16})/i);
+      if (!match) return "";
+      let amount = match[1].replace(/[’'\s]/g, "");
+      if (amount.includes(",") && amount.includes(".")) {
+        amount = amount.lastIndexOf(",") > amount.lastIndexOf(".")
+          ? amount.replace(/\./g, "").replace(",", ".")
+          : amount.replace(/,/g, "");
+      } else if (amount.includes(",")) {
+        amount = /,\d{1,2}$/.test(amount) ? amount.replace(",", ".") : amount.replace(/,/g, "");
+      }
+      const value = Number(amount);
+      return Number.isFinite(value) && value >= 0 ? String(value) : "";
+    }
+
+    function parseRenewalDate(text) {
+      const match = text.match(/(?:renewal date|renew(?:s|al)?|expires?|expiry|valid until|ablaufdatum|vertragsablauf|gültig bis|laufzeit bis)[^\d]{0,45}(\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]\d{2,4})/i);
+      if (!match) return "";
+      if (/^\d{4}-/.test(match[1])) return match[1];
+      const [day, month, rawYear] = match[1].split(/[./]/).map(Number);
+      const year = rawYear < 100 ? 2000 + rawYear : rawYear;
+      const date = new Date(Date.UTC(year, month - 1, day));
+      if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return "";
+      return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function suggestPolicyDetails(text) {
+      const providers = ["AXA", "Allianz", "Helvetia", "Zurich", "Zürich", "CSS", "Helsana", "Mobiliar", "Baloise", "Generali", "Vaudoise", "TCS", "Rega", "UBS", "Swisscard", "Cembra", "PostFinance"];
+      const provider = providers.find(name => new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(text)) || "";
+      const types = [
+        [/hausrat|household|home contents/i, "Household insurance"],
+        [/privathaftpflicht|personal liability/i, "Personal liability"],
+        [/reiseversicherung|travel insurance|voyage/i, "Travel insurance"],
+        [/krankenversicherung|health insurance|assurance maladie/i, "Health insurance"],
+        [/motorfahrzeug|car insurance|vehicle insurance/i, "Motor insurance"],
+        [/rechtsschutz|legal protection/i, "Legal protection"],
+        [/lebensversicherung|life insurance/i, "Life insurance"],
+        [/kreditkarte|credit card|card benefits/i, "Credit card benefits"]
+      ];
+      const type = types.find(([pattern]) => pattern.test(text))?.[1] || "Other";
+      const coverTypes = [
+        ["Trip cancellation", /trip cancellation|cancellation cover|annullation|annullierung/i],
+        ["Luggage", /luggage|baggage|gepäck|bagages/i],
+        ["Personal liability", /personal liability|privathaftpflicht|responsabilité civile/i],
+        ["Home contents", /home contents|household contents|hausrat|ménage/i],
+        ["Travel medical", /travel medical|medical expenses abroad|reiseheilkosten/i],
+        ["Roadside assistance", /roadside assistance|breakdown assistance|pannenhilfe/i],
+        ["Legal protection", /legal protection|rechtsschutz|protection juridique/i],
+        ["Accident", /accident cover|unfallversicherung|assurance accident/i]
+      ];
+      const detectedCovers = coverTypes.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
+
+      return {
+        provider,
+        type,
+        premium: parseAnnualPremium(text),
+        renewal: parseRenewalDate(text),
+        coverage: detectedCovers.join(", ") || "No common coverage keywords found — review the document manually."
+      };
+    }
+
+    async function readPdf(file) {
+      if (!window.pdfjsLib) throw new Error("The PDF reader could not load. Check your internet connection and try again.");
+      if (!file || !/\.pdf$/i.test(file.name)) throw new Error("Choose a PDF file.");
+      if (file.size > maxFileSize) throw new Error("This PDF is larger than 20 MB.");
+      if (file.size === 0) throw new Error("This file is empty.");
+      const header = new TextDecoder().decode(await file.slice(0, 1024).arrayBuffer());
+      if (!header.includes("%PDF-")) throw new Error("This file does not look like a valid PDF.");
+
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      try {
+        if (pdf.numPages > maxPages) throw new Error(`This PDF has ${pdf.numPages} pages. This demo can read up to ${maxPages} pages.`);
+        const pageText = [];
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+          const page = await pdf.getPage(pageNumber);
+          const content = await page.getTextContent();
+          pageText.push(content.items.map(item => typeof item.str === "string" ? item.str : "").join(" "));
+        }
+        const text = pageText.join("\n").replace(/\s+/g, " ").trim();
+        if (!text) throw new Error("No selectable text was found. Scanned or image-only PDFs are not supported.");
+        return text;
+      } finally {
+        await pdf.destroy();
+      }
+    }
+
+    function renderPolicy(policy) {
+      const row = document.createElement("div");
+      row.className = "policy";
+      const mark = document.createElement("i");
+      mark.className = "provider";
+      mark.textContent = policy.provider.slice(0, 3).toUpperCase();
+      const details = document.createElement("div");
+      details.className = "policy-copy";
+      const name = document.createElement("strong");
+      name.textContent = policy.type;
+      const note = document.createElement("small");
+      const info = [policy.coverage, policy.renewal ? `Renews ${policy.renewal}` : ""].filter(Boolean);
+      note.textContent = `${policy.provider}${info.length ? ` · ${info.join(" · ")}` : ""}`;
+      details.append(name, note);
+      const price = document.createElement("span");
+      price.className = "price";
+      price.textContent = policy.premium !== null && policy.premium !== ""
+        ? `CHF ${Number(policy.premium).toLocaleString("en-CH")} / yr`
+        : "Premium not added";
+      row.append(mark, details, price);
+      policyList.append(row);
+    }
+
+    function readSavedPolicies() {
+      try {
+        const stored = localStorage.getItem(storageKey);
+        if (!stored) return [];
+        const policies = JSON.parse(stored);
+        if (!Array.isArray(policies)) throw new Error("Saved policy data is not a list.");
+        return policies.filter(policy =>
+          policy &&
+          typeof policy.provider === "string" &&
+          typeof policy.type === "string" &&
+          typeof policy.coverage === "string" &&
+          typeof policy.renewal === "string" &&
+          (policy.premium === null || typeof policy.premium === "number")
+        );
+      } catch (error) {
+        console.error("Could not read locally saved policies:", error);
+        setStatus("Could not read saved policies from this browser. You can still add a policy in this session.", "error");
+        return [];
+      }
+    }
+
+    const savedPolicies = readSavedPolicies();
+    savedPolicies.forEach(renderPolicy);
+    policyCount.textContent = `${5 + savedPolicies.length} policies and cards`;
+
+    pdfInput.addEventListener("change", async () => {
+      reviewForm.hidden = true;
+      const file = pdfInput.files[0];
+      if (!file) return;
+      pdfInput.disabled = true;
+      setStatus(`Reading ${file.name} in this browser…`);
+      try {
+        const text = await readPdf(file);
+        const details = suggestPolicyDetails(text);
+        document.getElementById("provider").value = details.provider;
+        document.getElementById("cover-type").value = details.type;
+        document.getElementById("premium").value = details.premium;
+        document.getElementById("renewal").value = details.renewal;
+        document.getElementById("cover-summary").value = details.coverage;
+        reviewForm.hidden = false;
+        setStatus("Text extracted. Review and correct the suggested details before adding.", "success");
+      } catch (error) {
+        console.error("Could not analyze the selected policy PDF:", error);
+        setStatus(error instanceof Error ? error.message : "Could not read this PDF.", "error");
+      } finally {
+        pdfInput.disabled = false;
+      }
+    });
+
+    reviewForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const policy = {
+        provider: document.getElementById("provider").value.trim(),
+        type: document.getElementById("cover-type").value,
+        premium: document.getElementById("premium").value === "" ? null : Number(document.getElementById("premium").value),
+        renewal: document.getElementById("renewal").value,
+        coverage: document.getElementById("cover-summary").value.trim()
+      };
+      if (!policy.provider) {
+        setStatus("Enter the insurer or card provider before adding this policy.", "error");
+        return;
+      }
+      savedPolicies.push(policy);
+      renderPolicy(policy);
+      policyCount.textContent = `${5 + savedPolicies.length} policies and cards`;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(savedPolicies));
+        setStatus("Policy added. Only the details you confirmed were saved in this browser; the PDF was not saved.", "success");
+      } catch (error) {
+        console.error("Could not save policy details in this browser:", error);
+        setStatus("Policy added for this session, but this browser could not save it for next time.", "error");
+      }
+      reviewForm.reset();
+      reviewForm.hidden = true;
+      pdfInput.value = "";
+    });
+  </script>
 </body>
 </html>

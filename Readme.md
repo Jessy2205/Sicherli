@@ -25,4 +25,4 @@ Prototype for the pitch: a web app with 10–15 real terms documents (5 credit c
 
 ## Run the prototype
 
-Open `index.html` in a browser and keep `coverage.html`, `policies.html`, `ask.html` and `pages.css` in the same folder. The sidebar links open these separate pages. It is a dependency-free demo with sample coverage, policy entry, example chat answers and an editable cancellation-letter mock-up. Policy documents are not uploaded or analysed, and the sample answers are not insurance advice.
+Open `html/index.html` using VS Code Live Preview or Live Server. Keep the four HTML pages together in `html/`; `pages.css` is in the project root. The sidebar links open separate pages. The policy page can read selectable PDF text in your browser and suggest details for you to review; it does not upload or save the PDF, and it does not use AI. The PDF.js reader is loaded from a CDN, but the document itself stays in the browser. Confirmed policy details are stored in this browser only. Sample answers and coverage are illustrative, not insurance advice.
