@@ -142,6 +142,9 @@
       ];
       const type = types.find(([pattern]) => pattern.test(text))?.[1] || "Other";
       const coverTypes = [
+        ["Delayed luggage", /delayed luggage|delayed baggage|luggage delay|baggage delay|verspätetes gepäck/i],
+        ["Search & rescue", /search and rescue|search & rescue|rescue costs|search costs|such- und rettungskosten|bergungskosten/i],
+        ["Rental car excess", /rental car excess|rental excess|car hire excess|collision damage excess|selbstbehalt.*mietwagen/i],
         ["Trip cancellation", /trip cancellation|cancellation cover|annullation|annullierung/i],
         ["Luggage", /luggage|baggage|gepäck|bagages/i],
         ["Personal liability", /personal liability|privathaftpflicht|responsabilité civile/i],
@@ -151,7 +154,17 @@
         ["Legal protection", /legal protection|rechtsschutz|protection juridique/i],
         ["Accident", /accident cover|unfallversicherung|assurance accident/i]
       ];
-      const detectedCovers = coverTypes.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
+      const positiveCoverageText = text
+        .split(/[;,\n.]/)
+        .filter(segment => !/\b(?:not covered|not insured|excluded|not included|no cover)\b/i.test(segment))
+        .join(" ");
+      const generalLuggageText = positiveCoverageText.replace(
+        /\b(?:delayed|late|verspätet(?:e|es|en)?)\s+(?:luggage|baggage|gepäck)\b|\b(?:luggage|baggage)\s+delay\b/gi,
+        ""
+      );
+      const detectedCovers = coverTypes
+        .filter(([label, pattern]) => pattern.test(label === "Luggage" ? generalLuggageText : positiveCoverageText))
+        .map(([label]) => label);
 
       return {
         provider,

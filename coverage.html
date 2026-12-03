@@ -31,25 +31,18 @@
     </aside>
     <main>
       <header class="topbar"><span>My insurance / <strong>Coverage map</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
-      <div class="welcome"><div><div class="eyebrow">YOUR COVER, IN ONE PLACE</div><h1>Coverage map</h1><p class="subtitle">See which policies may apply to each risk. Example demo information.</p></div></div>
+      <div class="welcome"><div><div class="eyebrow">YOUR COVER, IN ONE PLACE</div><h1>Coverage map</h1><p class="subtitle">Coverage is shown from the demo policies and the details you saved in this browser.</p></div></div>
       <article class="card panel">
-        <div class="heading"><div><h2>Coverage by risk</h2><p>A possible overlap isn't necessarily unnecessary cover. Check your policy wording before making changes.</p></div></div>
+        <div class="heading"><div><h2>Coverage by risk</h2><p>Demo policies and your saved coverage keywords. Check policy wording before changing cover.</p></div></div>
+        <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
         <div class="table-wrap"><table>
           <thead><tr><th>RISK</th><th>WHO MAY COVER IT</th><th>STATUS</th><th>BENEFIT LIMIT</th></tr></thead>
-          <tbody>
-            <tr><td><button class="risk risk-trigger" type="button" data-risk="trip-cancellation"><i class="risk-icon">✈</i>Trip cancellation</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 10,000</td></tr>
-            <tr><td><button class="risk risk-trigger" type="button" data-risk="luggage"><i class="risk-icon">▱</i>Luggage</button></td><td class="source">Alpenschutz · Mastercard Gold</td><td><span class="badge overlap">Possible overlap</span></td><td>CHF 1,000</td></tr>
-            <tr><td><button class="risk risk-trigger" type="button" data-risk="delayed-luggage"><i class="risk-icon">◷</i>Delayed luggage</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 500</td></tr>
-            <tr><td><button class="risk risk-trigger" type="button" data-risk="search-rescue"><i class="risk-icon">⌖</i>Search &amp; rescue</button></td><td class="source">Alpenschutz</td><td><span class="badge covered">Covered</span></td><td>CHF 20,000</td></tr>
-            <tr><td><button class="risk risk-trigger" type="button" data-risk="personal-liability"><i class="risk-icon">⌕</i>Personal liability</button></td><td class="source">AXA household &amp; liability</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
-            <tr><td><button class="risk risk-trigger" type="button" data-risk="home-contents"><i class="risk-icon">⌂</i>Home contents</button></td><td class="source">AXA household</td><td><span class="badge covered">Covered</span></td><td>Limit to verify</td></tr>
-            <tr><td><button class="risk risk-trigger" type="button" data-risk="rental-car-excess"><i class="risk-icon">▣</i>Rental car excess</button></td><td class="source">Not covered by Alpenschutz; check Mastercard Gold</td><td><span class="badge gap">Needs a check</span></td><td>Not covered by Alpenschutz</td></tr>
-          </tbody>
+          <tbody id="coverage-rows"></tbody>
         </table></div>
       </article>
       <article class="card panel" style="margin-top:14px">
-        <strong>Possible saving: CHF 159 / year</strong>
-        <p class="subtitle">This is the Alpenschutz annual premium. Check Mastercard Gold's terms before changing your cover.</p>
+        <strong data-potential-saving-prefix="Possible saving: " data-potential-saving-suffix=" / year">Possible saving: CHF 159 / year</strong>
+        <p class="subtitle">Includes annual premiums for policies with overlapping cover. Check Mastercard Gold's terms before changing your cover.</p>
         <p><a href="ask.html">Ask Sicherli about your cover →</a></p>
         <button class="button secondary small" type="button" data-open-letter>Help me cancel</button>
       </article>
@@ -61,7 +54,7 @@
     <div class="eyebrow">COVERAGE DETAIL</div>
     <h2 id="clause-title" data-clause-title></h2>
     <div class="confidence" data-clause-confidence></div>
-    <p class="clause-disclaimer">Illustrative demo summaries, not verbatim policy wording. Check the original documents before relying on cover.</p>
+    <p class="clause-disclaimer">Demo summaries and saved coverage keywords are not policy wording. Check original documents before relying on cover.</p>
     <div class="clause-sources" data-clause-sources></div>
     <button class="button clause-action" type="button" data-clause-action data-open-letter hidden>Help me cancel</button>
   </aside>
