@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sicherli — Ask Sicherli</title>
   <link rel="stylesheet" href="pages.css">
+  <script src="auth.js" defer></script>
 </head>
-<body>
+<body data-auth-required class="auth-pending">
   <div class="app">
     <aside class="sidebar">
       <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-word">sicher<span>li</span></div></div>
@@ -16,10 +17,11 @@
         <a href="coverage.html">◇ &nbsp;Coverage map</a>
         <a href="policies.html">▤ &nbsp;My policies</a>
         <a class="active" href="ask.html" aria-current="page">◌ &nbsp;Ask Sicherli</a>
+        <a href="login.html" data-logout>Log out</a>
       </nav>
       <div class="side-spacer"></div>
       <div class="privacy"><strong>Your data stays yours</strong><p>Sample answers only. No policy documents are analysed.</p></div>
-      <div class="profile"><div class="avatar">A</div><div>Anna<small>Personal account</small></div></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div><span data-auth-username></span><small>Personal account</small></div></div>
     </aside>
     <main>
       <header class="topbar"><span>My insurance / <strong>Ask Sicherli</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
@@ -27,7 +29,7 @@
       <div class="card chat">
         <div class="chat-heading"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
         <div class="messages" id="messages">
-          <div class="message">Hi Anna! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div>
+          <div class="message">Hi <span data-auth-greeting></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div>
           <div class="suggestions">
             <button class="suggestion" type="button" data-question="I'm renting a car in Italy. Am I covered?">Rental car in Italy</button>
             <button class="suggestion" type="button" data-question="Am I covered for a cancelled trip?">Cancelled trip</button>

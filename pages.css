@@ -107,3 +107,27 @@ tbody tr:last-child td { border-bottom: 0; }
   .review-grid { grid-template-columns: 1fr; }
   .review-grid .full { grid-column: auto; }
 }
+[hidden] { display: none !important; }
+.auth-pending { visibility: hidden; }
+.login-main { display: grid; width: 100%; min-height: 100vh; place-items: center; padding: 24px; }
+.login-wrap { width: min(420px, 100%); }
+.login-brand { justify-content: center; margin: 0 0 20px; }
+.login-card { padding: 24px; }
+.login-card h1 { margin: 0 0 5px; font-size: 22px; }
+.login-intro { margin: 0 0 18px; color: var(--muted); font-size: 11px; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 15px; padding: 4px; border-radius: 8px; background: #f1f5fa; }
+.auth-tab { min-height: 34px; border: 0; border-radius: 6px; color: #647990; background: transparent; font: inherit; font-size: 11px; }
+.auth-tab.active { color: var(--blue); background: #fff; box-shadow: 0 1px 3px #18355312; font-weight: 650; }
+.auth-form { display: grid; gap: 12px; }
+.auth-form .field input { font-size: 12px; }
+.auth-form .button { width: 100%; font-size: 11px; }
+.auth-form .button:disabled { opacity: .6; cursor: wait; }
+.auth-message { margin: 0 0 12px; color: var(--red); font-size: 10px; line-height: 1.5; }
+.auth-message[data-state="success"] { color: var(--green); }
+.login-note, .demo-hint { margin: 14px 0 0; text-align: center; font-size: 9px; line-height: 1.5; }
+.login-note { color: var(--muted); }
+.demo-hint { color: #536981; }
+@media (max-width: 480px) {
+  .login-main { padding: 16px; }
+  .login-card { padding: 18px; }
+}

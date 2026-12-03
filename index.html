@@ -220,9 +220,11 @@
       .panel { padding: 12px; }
       .annual { display: none; }
     }
+    .auth-pending { visibility: hidden; }
   </style>
+  <script src="auth.js" defer></script>
 </head>
-<body>
+<body data-auth-required class="auth-pending">
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
@@ -240,10 +242,11 @@
         <a href="coverage.html">◇ &nbsp;Coverage map</a>
         <a href="policies.html">▤ &nbsp;My policies</a>
         <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
+        <a href="login.html" data-logout>Log out</a>
       </nav>
       <div class="side-spacer"></div>
       <div class="privacy"><strong>Your data stays yours</strong><p>This prototype keeps your entries in this page only.</p></div>
-      <div class="profile"><div class="avatar">A</div><div>Anna<small>Personal account</small></div></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div><span data-auth-username></span><small>Personal account</small></div></div>
     </aside>
 
     <main>
@@ -251,7 +254,7 @@
 
       <section id="dashboard" class="view active">
         <div class="welcome">
-          <div><div class="eyebrow">YOUR COVER, MADE CLEAR</div><h1>Good morning, Anna</h1><p>Here's the simple picture of what you're covered for.</p></div>
+          <div><div class="eyebrow">YOUR COVER, MADE CLEAR</div><h1>Good morning, <span data-auth-greeting></span></h1><p>Here's the simple picture of what you're covered for.</p></div>
           <button class="button" data-open-add>＋ Add a policy</button>
         </div>
         <div class="stats">
@@ -333,7 +336,7 @@
         <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p>Explore a real-life question and see what details to verify.</p></div></div>
         <div class="card chat">
           <div class="chat-heading"><div class="brand-mark">✦</div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
-          <div class="messages" id="messages"><div class="message">Hi Anna! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div><div class="suggestions"><button class="suggestion">I'm renting a car in Italy. Am I covered?</button><button class="suggestion">Am I covered for a cancelled trip?</button><button class="suggestion">Is my luggage already insured?</button></div></div>
+          <div class="messages" id="messages"><div class="message">Hi <span data-auth-greeting></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div><div class="suggestions"><button class="suggestion">I'm renting a car in Italy. Am I covered?</button><button class="suggestion">Am I covered for a cancelled trip?</button><button class="suggestion">Is my luggage already insured?</button></div></div>
           <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="e.g. I'm renting a car in Italy. Am I covered?"><button class="button">Ask →</button></form>
           <div class="disclaimer">Demo only: no policy documents are analysed and this is not insurance advice. Check your exact policy wording.</div>
         </div>
