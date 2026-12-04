@@ -151,6 +151,31 @@
     ["legal-protection", /legal protection|rechtsschutz|protection juridique/i],
     ["accident", /accident cover|unfallversicherung|assurance accident/i]
   ];
+  const termTypeRisks = {
+    "Credit card": ["trip-cancellation", "luggage", "delayed-luggage", "rental-car-excess"],
+    Travel: ["trip-cancellation", "luggage", "delayed-luggage", "search-rescue", "travel-medical"],
+    Household: ["home-contents"],
+    Liability: ["personal-liability"],
+    Health: ["travel-medical"]
+  };
+  let termSourcesByRisk = new Map();
+
+  function normalizeProductName(value) {
+    return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function findLibrarySources(risk, terms) {
+    return terms.filter(term =>
+      risk.policies.some(policy =>
+        normalizeProductName(term.product) === normalizeProductName(policy.provider) ||
+        normalizeProductName(term.product) === normalizeProductName(policy.type) ||
+        normalizeProductName(term.provider) === normalizeProductName(policy.provider)
+      ) &&
+      (term.covers.length
+        ? term.covers.includes(risk.key)
+        : termTypeRisks[term.type].includes(risk.key))
+    );
+  }
 
   function getUploadedCoverages(coverage) {
     const positiveSegments = coverage
@@ -240,8 +265,7 @@
     policyList.append(row);
   }
 
-  function renderCoverageData() {
-    const savedPolicies = readSavedPolicies();
+  function renderCoverageData(savedPolicies, terms) {
     const policies = [...demoPolicies, ...savedPolicies];
     const coverageByRisk = riskDefinitions
       .map(risk => ({
@@ -255,6 +279,10 @@
     const possibleSaving = policies
       .filter(policy => overlappingPolicyIds.has(policy.id) && typeof policy.premium === "number")
       .reduce((total, policy) => total + policy.premium, 0);
+    termSourcesByRisk = new Map(coverageByRisk.map(risk => [
+      risk.key,
+      findLibrarySources(risk, terms)
+    ]));
 
     document.querySelectorAll("#dashboard-coverage-rows, #coverage-rows").forEach(tableBody => {
       const rows = coverageByRisk.map(risk => {
@@ -279,9 +307,19 @@
 
         const sourceCell = document.createElement("td");
         sourceCell.className = "source";
-        sourceCell.textContent = risk.policies.length
+        sourceCell.append(document.createTextNode(risk.policies.length
           ? [...new Set(risk.policies.map(policy => policy.provider))].join(" · ")
-          : risk.gapSource || "No matching cover found";
+          : risk.gapSource || "No matching cover found"));
+        const librarySources = termSourcesByRisk.get(risk.key) || [];
+        librarySources.forEach(term => {
+          const link = document.createElement("a");
+          link.className = "term-source-link";
+          link.href = term.pdf_url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = `Source: ${term.product}, edition ${term.edition}`;
+          sourceCell.append(document.createElement("br"), link);
+        });
 
         const statusCell = document.createElement("td");
         const badge = document.createElement("span");
@@ -371,7 +409,8 @@
     return;
   }
 
-  renderCoverageData();
+  const savedPolicies = readSavedPolicies();
+  renderCoverageData(savedPolicies, []);
 
   let previouslyFocused = null;
 
@@ -404,6 +443,11 @@
       ...savedSources.map(source => ({
         document: `${source.provider} — saved ${source.type}`,
         text: `Your saved policy details list ${riskDefinition.label} as covered. The benefit limit and policy conditions have not been independently verified.`
+      })),
+      ...(termSourcesByRisk.get(risk) || []).map(source => ({
+        document: `${source.product}, edition ${source.edition}`,
+        text: `${source.provider} public terms · ${source.status.label}`,
+        pdf_url: source.pdf_url
       }))
     ];
     const sourceCards = panelSources.map(source => {
@@ -414,6 +458,14 @@
       const clauseText = document.createElement("p");
       clauseText.textContent = source.text;
       card.append(documentName, clauseText);
+      if (source.pdf_url) {
+        const link = document.createElement("a");
+        link.href = source.pdf_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open PDF";
+        card.append(link);
+      }
       return card;
     });
     sources.replaceChildren(...sourceCards);
@@ -424,9 +476,21 @@
     closeButton.focus();
   }
 
-  document.querySelectorAll("[data-risk]").forEach(trigger => {
-    trigger.addEventListener("click", () => openPanel(trigger.dataset.risk, trigger));
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    const trigger = event.target.closest("[data-risk]");
+    if (trigger) openPanel(trigger.dataset.risk, trigger);
   });
+
+  void window.SicherliTerms.load()
+    .then(terms => renderCoverageData(savedPolicies, terms))
+    .catch(error => {
+      console.error("Could not load terms for the coverage map:", error);
+      document.querySelectorAll("[data-terms-map-status]").forEach(status => {
+        status.textContent = error instanceof Error ? error.message : "Could not load terms.json.";
+        status.hidden = false;
+      });
+    });
   closeButton.addEventListener("click", closePanel);
   overlay.addEventListener("click", closePanel);
   document.addEventListener("keydown", event => {

@@ -6,6 +6,7 @@
   <title>Sicherli — Coverage map</title>
   <link rel="stylesheet" href="pages.css">
   <script src="auth.js" defer></script>
+  <script src="terms.js" defer></script>
   <script src="coverage.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
@@ -18,6 +19,7 @@
           <a href="index.html">▦ &nbsp;Dashboard</a>
           <a class="active" href="coverage.html" aria-current="page">◇ &nbsp;Coverage map</a>
           <a href="policies.html">▤ &nbsp;My policies</a>
+          <a href="library.html">▧ &nbsp;Terms library</a>
           <a href="claims.html">✓ &nbsp;Claims</a>
           <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
         </nav>
@@ -35,6 +37,7 @@
       <article class="card panel">
         <div class="heading"><div><h2>Coverage by risk</h2><p>Demo policies and your saved coverage keywords. Check policy wording before changing cover.</p></div></div>
         <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
+        <p class="terms-map-status" data-terms-map-status role="status" hidden></p>
         <div class="table-wrap"><table>
           <thead><tr><th>RISK</th><th>WHO MAY COVER IT</th><th>STATUS</th><th>BENEFIT LIMIT</th></tr></thead>
           <tbody id="coverage-rows"></tbody>

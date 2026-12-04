@@ -1,0 +1,54 @@
+name: Check provider terms
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: check-terms
+  cancel-in-progress: false
+
+jobs:
+  check-terms:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check provider terms
+        id: check
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/check_terms.py
+
+      - name: Commit updated terms
+        if: always() && steps.check.outcome != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- terms.json
+          if [ -d terms ]; then
+            git add -A -- terms/
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update checked provider terms"
+            git push
+          else
+            echo "No terms changes to commit."
+          fi
+
+      - name: Report terms check failure
+        if: steps.check.outcome == 'failure'
+        run: exit 1
