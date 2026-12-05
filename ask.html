@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sicherli — Ask Sicherli</title>
   <link rel="stylesheet" href="pages.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
   <script src="auth.js" defer></script>
+  <script src="icons.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -14,26 +16,22 @@
       <div class="nav-label">YOUR OVERVIEW</div>
       <div class="nav-row">
         <nav class="nav" aria-label="Main navigation">
-          <a href="index.html">▦ &nbsp;Dashboard</a>
-          <a href="coverage.html">◇ &nbsp;Coverage map</a>
-          <a href="policies.html">▤ &nbsp;My policies</a>
-          <a href="library.html">▧ &nbsp;Terms library</a>
-          <a href="claims.html">✓ &nbsp;Claims</a>
-          <a class="active" href="ask.html" aria-current="page">◌ &nbsp;Ask Sicherli</a>
+          <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="coverage.html"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage map</span></a>
+          <a href="policies.html"><i data-lucide="files" aria-hidden="true"></i><span>My policies</span></a>
+          <a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a>
+          <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
+          <a class="active" href="ask.html" aria-current="page"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask Sicherli</span></a>
         </nav>
-        <a class="logout-button logout-mobile" href="login.html" data-logout title="Log out" aria-label="Log out">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
       </div>
       <div class="side-spacer"></div>
-      <div class="privacy"><strong>Your data stays yours</strong><p>Sample answers only. No policy documents are analysed.</p></div>
-      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>
     <main>
-      <header class="topbar"><span>My insurance / <strong>Ask Sicherli</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
+      <header class="topbar"><span>My insurance / <strong>Ask Sicherli</strong></span><div class="topbar-actions"><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
       <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p class="subtitle">Explore a real-life question and see what details to verify.</p></div></div>
       <div class="card chat">
-        <div class="chat-heading"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
+        <div class="chat-heading"><div class="brand-mark" aria-hidden="true"><i data-lucide="sparkles"></i></div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
         <div class="messages" id="messages">
           <div class="message">Hi <span data-auth-username></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div>
           <div class="suggestions">
@@ -44,11 +42,17 @@
             <button class="suggestion" type="button" data-question="Does my insurance cover search and rescue?">Search &amp; rescue</button>
           </div>
         </div>
-        <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="Ask a coverage question"><button class="button">Ask →</button></form>
-        <div class="disclaimer">Demo only: these sample answers are not insurance advice. Check your exact policy wording.</div>
+        <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="Ask a coverage question"><button class="button">Ask <i data-lucide="arrow-right" aria-hidden="true"></i></button></form>
       </div>
     </main>
   </div>
+  <nav class="mobile-tabs" aria-label="Primary navigation">
+    <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Home</span></a>
+    <a href="coverage.html"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage</span></a>
+    <a href="policies.html"><i data-lucide="files" aria-hidden="true"></i><span>Policies</span></a>
+    <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
+    <a class="active" href="ask.html" aria-current="page"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask</span></a>
+  </nav>
   <script>
     const messages = document.getElementById("messages");
     const input = document.getElementById("question");

@@ -125,17 +125,17 @@
   ];
 
   const riskDefinitions = [
-    { key: "trip-cancellation", label: "Trip cancellation", icon: "✈", alwaysVisible: true },
-    { key: "luggage", label: "Luggage", icon: "▱", alwaysVisible: true },
-    { key: "delayed-luggage", label: "Delayed luggage", icon: "◷", alwaysVisible: true },
-    { key: "search-rescue", label: "Search & rescue", icon: "⌖", alwaysVisible: true },
-    { key: "personal-liability", label: "Personal liability", icon: "⌕", alwaysVisible: true },
-    { key: "home-contents", label: "Home contents", icon: "⌂", alwaysVisible: true },
-    { key: "rental-car-excess", label: "Rental car excess", icon: "▣", alwaysVisible: true, gapSource: "Not covered by Alpenschutz; check Mastercard Gold" },
-    { key: "travel-medical", label: "Travel medical", icon: "+" },
-    { key: "roadside-assistance", label: "Roadside assistance", icon: "↗" },
-    { key: "legal-protection", label: "Legal protection", icon: "§" },
-    { key: "accident", label: "Accident", icon: "!" }
+    { key: "trip-cancellation", label: "Trip cancellation", icon: "plane", alwaysVisible: true },
+    { key: "luggage", label: "Luggage", icon: "luggage", alwaysVisible: true },
+    { key: "delayed-luggage", label: "Delayed luggage", icon: "clock-3", alwaysVisible: true },
+    { key: "search-rescue", label: "Search & rescue", icon: "crosshair", alwaysVisible: true },
+    { key: "personal-liability", label: "Personal liability", icon: "user-round", alwaysVisible: true },
+    { key: "home-contents", label: "Home contents", icon: "house", alwaysVisible: true },
+    { key: "rental-car-excess", label: "Rental car excess", icon: "car", alwaysVisible: true, gapSource: "Not covered by Alpenschutz; check Mastercard Gold" },
+    { key: "travel-medical", label: "Travel medical", icon: "heart-pulse" },
+    { key: "roadside-assistance", label: "Roadside assistance", icon: "wrench" },
+    { key: "legal-protection", label: "Legal protection", icon: "scale" },
+    { key: "accident", label: "Accident", icon: "triangle-alert" }
   ];
 
   const uploadedCoveragePatterns = [
@@ -301,7 +301,8 @@
         })));
         const icon = document.createElement("i");
         icon.className = "risk-icon";
-        icon.textContent = risk.icon;
+        icon.dataset.lucide = risk.icon;
+        icon.setAttribute("aria-hidden", "true");
         trigger.append(icon, document.createTextNode(risk.label));
         nameCell.append(trigger);
 
@@ -345,7 +346,8 @@
         item.className = "risk-item";
         const icon = document.createElement("i");
         icon.className = "risk-icon";
-        icon.textContent = risk.icon;
+        icon.dataset.lucide = risk.icon;
+        icon.setAttribute("aria-hidden", "true");
         const copy = document.createElement("div");
         copy.className = "risk-copy";
         const name = document.createElement("strong");
@@ -392,6 +394,7 @@
     if (policySummary) policySummary.textContent = `${policies.length} policies and cards · demo plus your saved details`;
     if (policyProgress) policyProgress.textContent = `${policies.length}/${policies.length}`;
     savedPolicies.forEach(renderSavedPolicy);
+    window.lucide?.createIcons();
 
   }
 
@@ -463,6 +466,7 @@
         link.href = source.pdf_url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
+        link.className = "button secondary small clause-source-link";
         link.textContent = "Open PDF";
         card.append(link);
       }

@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sicherli — Coverage map</title>
   <link rel="stylesheet" href="pages.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
   <script src="auth.js" defer></script>
   <script src="terms.js" defer></script>
   <script src="coverage.js" defer></script>
+  <script src="icons.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -16,26 +18,22 @@
       <div class="nav-label">YOUR OVERVIEW</div>
       <div class="nav-row">
         <nav class="nav" aria-label="Main navigation">
-          <a href="index.html">▦ &nbsp;Dashboard</a>
-          <a class="active" href="coverage.html" aria-current="page">◇ &nbsp;Coverage map</a>
-          <a href="policies.html">▤ &nbsp;My policies</a>
-          <a href="library.html">▧ &nbsp;Terms library</a>
-          <a href="claims.html">✓ &nbsp;Claims</a>
-          <a href="ask.html">◌ &nbsp;Ask Sicherli</a>
+          <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Dashboard</span></a>
+          <a class="active" href="coverage.html" aria-current="page"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage map</span></a>
+          <a href="policies.html"><i data-lucide="files" aria-hidden="true"></i><span>My policies</span></a>
+          <a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a>
+          <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
+          <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask Sicherli</span></a>
         </nav>
-        <a class="logout-button logout-mobile" href="login.html" data-logout title="Log out" aria-label="Log out">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
       </div>
       <div class="side-spacer"></div>
-      <div class="privacy"><strong>Your data stays yours</strong><p>Sample data only. Review policy wording before making changes.</p></div>
-      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>
     <main>
-      <header class="topbar"><span>My insurance / <strong>Coverage map</strong></span><span class="secure">◇ &nbsp;Private &amp; secure</span></header>
+      <header class="topbar"><span>My insurance / <strong>Coverage map</strong></span><div class="topbar-actions"><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
       <div class="welcome"><div><div class="eyebrow">YOUR COVER, IN ONE PLACE</div><h1>Coverage map</h1><p class="subtitle">Coverage is shown from the demo policies and the details you saved in this browser.</p></div></div>
       <article class="card panel">
-        <div class="heading"><div><h2>Coverage by risk</h2><p>Demo policies and your saved coverage keywords. Check policy wording before changing cover.</p></div></div>
+        <div class="heading"><div><h2>Coverage by risk</h2></div></div>
         <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
         <p class="terms-map-status" data-terms-map-status role="status" hidden></p>
         <div class="table-wrap"><table>
@@ -46,18 +44,24 @@
       <article class="card panel" style="margin-top:14px">
         <strong data-potential-saving-prefix="Possible saving: " data-potential-saving-suffix=" / year">Possible saving: CHF 159 / year</strong>
         <p class="subtitle">Includes annual premiums for policies with overlapping cover. Check Mastercard Gold's terms before changing your cover.</p>
-        <p><a href="ask.html">Ask Sicherli about your cover →</a></p>
+        <p><a class="button secondary" href="ask.html">Ask Sicherli about your cover <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
         <button class="button secondary small" type="button" data-open-letter>Help me cancel</button>
       </article>
     </main>
   </div>
+  <nav class="mobile-tabs" aria-label="Primary navigation">
+    <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Home</span></a>
+    <a class="active" href="coverage.html" aria-current="page"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage</span></a>
+    <a href="policies.html"><i data-lucide="files" aria-hidden="true"></i><span>Policies</span></a>
+    <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
+    <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask</span></a>
+  </nav>
   <div class="clause-overlay" data-clause-overlay hidden></div>
   <aside class="clause-panel" data-clause-panel role="dialog" aria-modal="true" aria-labelledby="clause-title" hidden>
-    <button class="clause-close" type="button" data-clause-close aria-label="Close policy details">×</button>
+    <button class="clause-close" type="button" data-clause-close aria-label="Close policy details"><i data-lucide="x" aria-hidden="true"></i></button>
     <div class="eyebrow">COVERAGE DETAIL</div>
     <h2 id="clause-title" data-clause-title></h2>
     <div class="confidence" data-clause-confidence></div>
-    <p class="clause-disclaimer">Demo summaries and saved coverage keywords are not policy wording. Check original documents before relying on cover.</p>
     <div class="clause-sources" data-clause-sources></div>
     <button class="button clause-action" type="button" data-clause-action data-open-letter hidden>Help me cancel</button>
   </aside>
@@ -65,7 +69,7 @@
     <div class="modal">
       <div class="modal-heading">
         <div><h2 id="letter-title">Cancellation letter</h2><p>Review and complete the placeholders before sending.</p></div>
-        <button class="close" type="button" data-letter-close aria-label="Close">×</button>
+        <button class="close" type="button" data-letter-close aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>
       </div>
       <span class="draft-badge">DRAFT</span>
       <div class="field">
