@@ -78,12 +78,12 @@
         <div>Cover ends<strong>31 Mar 2027</strong></div>
       </div>
       <div class="letter">
-        <div class="l-from">Anna Muster · Musterstrasse 12 · 8001 Zürich</div>
-        <div class="l-to">Alpenschutz Versicherungen AG<br>Kundenservice<br>8000 Zürich</div>
-        <div class="l-subj">Kündigung Travel Plus · Police Nr. ALP-TP-48213</div>
-        Sehr geehrte Damen und Herren<br><br>
-        Hiermit kündige ich meine Reiseversicherung Travel Plus fristgerecht auf den 31. März 2027. Bitte bestätigen Sie mir die Kündigung schriftlich.<br><br>
-        Freundliche Grüsse
+        <div class="l-from">Anna Muster · Musterstrasse 12 · 8001 Zurich</div>
+        <div class="l-to">Alpenschutz Insurance Ltd<br>Customer Service<br>8000 Zurich</div>
+        <div class="l-subj">Cancellation of Travel Plus · Policy no. ALP-TP-48213</div>
+        Dear Sir or Madam,<br><br>
+        I hereby cancel my Travel Plus travel insurance with effect from 31 March 2027, in accordance with the notice period. Please confirm the cancellation in writing.<br><br>
+        Kind regards
         <div class="l-sign">Anna Muster</div>
       </div>
       <div class="sheet-actions">
@@ -117,7 +117,7 @@
         <div class="sheet-actions"><button class="sheet-btn green" type="button" data-finish>Back to home</button></div>
       </div>`);
     confetti();
-    sheet.querySelector("[data-finish]").addEventListener("click", () => { close(); applySaved(true); });
+    sheet.querySelector("[data-finish]").addEventListener("click", () => { close(); window.scrollTo({ top: 0, behavior: "smooth" }); applySaved(true); document.dispatchEvent(new CustomEvent("sicherli:saved")); });
   }
 
   function confetti() {
@@ -164,6 +164,9 @@
     if (animate) toast("CHF 159 a year saved");
   }
 
+  window.SicherliSheet = { open, close, render, icon, toast, isSaved };
+  window.SicherliFlow = { compare: stepCompare };
+
   function resetDemo() {
     setSaved(false);
     location.href = location.pathname;
@@ -171,8 +174,8 @@
 
   function init() {
     document.querySelectorAll('[data-flow="overlap"]').forEach(el => el.addEventListener("click", e => {
-      if (isSaved()) return; // after saving, links behave normally
       e.preventDefault();
+      if (isSaved()) { window.SicherliDetails && window.SicherliDetails.open("ALP"); return; }
       stepCompare();
     }));
     document.querySelectorAll(".profile-dropdown").forEach(menu => {

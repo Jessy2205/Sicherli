@@ -11,10 +11,12 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
   <link rel="stylesheet" href="pages.css">
   <link rel="stylesheet" href="app-shell.css">
+  <link rel="stylesheet" href="app-extras.css">
   <script src="vendor/lucide-0.468.0.min.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="icons.js" defer></script>
   <script src="pwa.js" defer></script>
+  <script src="app-extras.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -40,18 +42,14 @@
       <div class="card chat">
         <div class="chat-heading"><div class="brand-mark" aria-hidden="true"><i data-lucide="sparkles"></i></div><div><strong>Your coverage assistant</strong><small>Answers from your own policies</small></div></div>
         <div class="messages" id="messages">
-          <div class="message user">Am I covered if my ski trip is cancelled?</div>
-          <div class="message">
-            Your policies list trip-cancellation costs up to CHF 10,000 under the Alpenschutz travel policy and CHF 20,000 under Mastercard Gold. Check covered reasons, exclusions and any card-payment requirements before relying on cover.
-            <small class="source-note">Clause summary: “Eligible trip-cancellation costs are shown as covered up to CHF 10,000.”<br>Source: Alpenschutz Travel Plus. Mastercard Gold benefit · CHF 20,000 limit.</small>
-          </div>
-          <div class="suggestions">
-            <button class="suggestion" type="button" data-question="I'm renting a car in Italy. Am I covered?">Rental car in Italy</button>
-            <button class="suggestion" type="button" data-question="Am I covered for a cancelled trip?">Cancelled trip</button>
-            <button class="suggestion" type="button" data-question="Is my luggage already insured?">Luggage cover</button>
-            <button class="suggestion" type="button" data-question="My luggage was delayed. What does my policy cover?">Delayed luggage</button>
-            <button class="suggestion" type="button" data-question="Does my insurance cover search and rescue?">Search &amp; rescue</button>
-          </div>
+          <div class="message">Hi Anna 👋 I know your 3 policies and cards. Ask me about a trip, your home or a claim.</div>
+        </div>
+        <div class="suggestions" id="suggestions">
+          <button class="suggestion" type="button" data-question="I'm going skiing in Zermatt. Am I covered?">⛷️ Ski trip to Zermatt</button>
+          <button class="suggestion" type="button" data-question="I'm renting a car in Italy. Am I covered?">🚗 Rental car in Italy</button>
+          <button class="suggestion" type="button" data-question="Am I covered if I cancel a trip?">✈️ Cancelled trip</button>
+          <button class="suggestion" type="button" data-question="My luggage was delayed. What can I claim?">🧳 Delayed luggage</button>
+          <button class="suggestion" type="button" data-question="My laptop was stolen at home. Am I covered?">💻 Stolen laptop</button>
         </div>
         <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="Ask a coverage question"><button class="button">Ask <i data-lucide="arrow-right" aria-hidden="true"></i></button></form>
       </div>
@@ -67,49 +65,44 @@
   <script>
     const messages = document.getElementById("messages");
     const input = document.getElementById("question");
-
-    function ask(question) {
-      const userMessage = document.createElement("div");
-      userMessage.className = "message user";
-      userMessage.textContent = question;
-      messages.append(userMessage);
-
-      const text = /car|rental|italy/i.test(question)
-        ? "The Alpenschutz Travel Plus does not cover rental-car excess. Check the Mastercard Gold terms separately before renting."
-        : /delayed luggage|delayed baggage|luggage delay|delay/i.test(question)
-          ? "The Alpenschutz Travel Plus lists delayed-luggage cover up to CHF 500. Check the policy conditions and keep your receipts."
-          : /rescue|search|mountain/i.test(question)
-            ? "The Alpenschutz Travel Plus lists search-and-rescue cover up to CHF 20,000. Check the policy conditions for your trip."
-            : /luggage|bag|belong/i.test(question)
-              ? "Both Alpenschutz and Mastercard Gold are listed with luggage cover. Alpenschutz covers up to CHF 1,000; Mastercard Gold lists up to CHF 5,000. Check conditions before relying on cover. The possible saving from cancelling Alpenschutz is CHF 159 per year."
-              : /cancel|trip|travel/i.test(question)
-                ? "Both Alpenschutz and Mastercard Gold are listed with trip-cancellation cover. Alpenschutz covers up to CHF 10,000; Mastercard Gold lists up to CHF 20,000. Check conditions before relying on cover. The possible saving from cancelling Alpenschutz is CHF 159 per year."
-                : /home|contents|house|liability/i.test(question)
-                  ? "Your AXA policy lists home contents up to CHF 80,000 and personal liability up to CHF 5,000,000. Check the actual policy for exclusions and conditions."
-                  : "Try asking about trip cancellation, luggage, delayed luggage, search and rescue, rental-car excess or AXA household and liability cover.";
-
-      const answer = document.createElement("div");
-      answer.className = "message";
-      answer.textContent = text;
-      const source = document.createElement("small");
-      source.className = "source-note";
-      source.textContent = "General answer · ask about a specific trip or item for details.";
-      answer.append(source);
-      messages.append(answer);
+    const I = n => `<i data-lucide="${n}" aria-hidden="true"></i>`;
+    const V = { ok: ["v-ok", "circle-check", "Covered"], no: ["v-no", "x", "Not covered"], double: ["v-double", "copy", "Covered twice"] };
+    const ANSWERS = [
+      [/ski|zermatt|rescue|mountain|search/i, "ok", "Yes. Alpenschutz Travel Plus pays search & rescue up to <b>CHF 20,000</b>. Heads-up: your Mastercard Gold does not include rescue, so if you cancel Alpenschutz, this cover ends on 31 Mar 2027.", ["Alpenschutz Travel Plus · §5 Rescue"]],
+      [/car|rental|italy/i, "no", "Rental-car excess is <b>not covered</b> by Alpenschutz Travel Plus, and Mastercard Gold doesn't list it either. Take the rental company's excess waiver or a stand-alone excess cover.", ["Alpenschutz Travel Plus · §7 Exclusions", "Mastercard Gold · Benefits"]],
+      [/delay/i, "ok", "Yes. Mastercard Gold pays up to <b>CHF 1,000</b> for essentials while you wait. Keep receipts and the airline's delay report (PIR).", ["Mastercard Gold · Delayed luggage"], ["claims.html", "Start my claim"]],
+      [/luggage|bag|belong/i, "double", "Your luggage is covered twice: Alpenschutz up to <b>CHF 1,000</b> and Mastercard Gold up to <b>CHF 5,000</b>. You only need the card.", ["Alpenschutz Travel Plus · §3", "Mastercard Gold · Luggage"], ["index.html#overlap", "Save CHF 159 / year"]],
+      [/cancel|trip|travel/i, "double", "Alpenschutz pays up to <b>CHF 10,000</b> and Mastercard Gold up to <b>CHF 20,000</b> when you pay the trip with the card. You pay CHF 159 a year for cover you already have.", ["Alpenschutz Travel Plus · §2", "Mastercard Gold · Cancellation"], ["index.html#overlap", "Save CHF 159 / year"]],
+      [/laptop|stolen|theft|home|contents|house|liability/i, "ok", "Yes. Your AXA household insurance covers theft at home within your <b>CHF 80,000</b> contents sum. Report the theft to the police first and keep the receipt.", ["AXA Household · Theft"]]
+    ];
+    function bubble(html, cls) {
+      const m = document.createElement("div");
+      m.className = "message" + (cls ? " " + cls : "");
+      m.innerHTML = html;
+      messages.append(m);
       messages.scrollTop = messages.scrollHeight;
+      return m;
     }
-
-    document.getElementById("chat-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const question = input.value.trim();
-      if (!question) return;
-      ask(question);
-      input.value = "";
+    function ask(question) {
+      const u = bubble("", "user"); u.textContent = question;
+      const t = bubble("<i></i><i></i><i></i>", "typing");
+      const hit = ANSWERS.find(([re]) => re.test(question));
+      setTimeout(() => {
+        t.remove();
+        if (!hit) { bubble("I can answer questions about trips, luggage, rental cars, rescue and your home. Try one of the suggestions below."); return; }
+        const [, v, text, src, cta] = hit;
+        const [vc, vi, vl] = V[v];
+        bubble(`<span class="verdict ${vc}">${I(vi)} ${vl}</span><div>${text}</div><div class="ans-src">${src.map(x => `<span>${I("book-open")} ${x}</span>`).join("")}</div>${cta && !(cta[0].includes("overlap") && localStorage.getItem("sicherli-saved-alpenschutz") === "1") ? `<a class="ans-cta" href="${cta[0]}">${cta[1]} →</a>` : ""}`);
+        window.lucide?.createIcons();
+      }, 1100);
+    }
+    document.getElementById("chat-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      ask(q); input.value = "";
     });
-
-    document.querySelectorAll("[data-question]").forEach(button => {
-      button.addEventListener("click", () => ask(button.dataset.question));
-    });
+    document.querySelectorAll("[data-question]").forEach(b => b.addEventListener("click", () => ask(b.dataset.question)));
   </script>
 </body>
 </html>

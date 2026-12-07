@@ -13,7 +13,7 @@
   .sheet.open { transform: translate(-50%, 50%); opacity: 1; }
 }
 .sheet-grab { width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 99px; background: #DCE2EC; }
-.sheet-close { position: absolute; top: 14px; right: 14px; display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 50%; color: #5A6A86; background: #F1F4FA; }
+.sheet-close { position: absolute; z-index: 3; top: 14px; right: 14px; display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 50%; color: #5A6A86; background: #F1F4FA; }
 .sheet-close svg { width: 18px; height: 18px; }
 .sheet-step { animation: step-in .32s ease both; }
 @keyframes step-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }

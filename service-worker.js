@@ -1,4 +1,4 @@
-const CACHE_NAME = "sicherli-pwa-v4";
+const CACHE_NAME = "sicherli-pwa-v5";
 const APP_SHELL = [
   "index.html",
   "coverage.html",
@@ -16,6 +16,8 @@ const APP_SHELL = [
   "policy-cards.js",
   "demo-flow.css",
   "demo-flow.js",
+  "app-extras.css",
+  "app-extras.js",
   "auth.js",
   "terms.js",
   "coverage.js",
