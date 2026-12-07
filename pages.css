@@ -604,3 +604,33 @@ td { padding: 14px 10px; font-size: 14px; }
   .timeline-copy strong, .timeline-copy small { grid-column: 2; }
   .step-actions { flex-direction: column-reverse; }
 }
+
+.app > main { min-width: 0; }
+.topbar > span, .topbar-actions, .welcome > div, .policy-copy, .dashboard-alert-copy, .term-card-header h2 { min-width: 0; }
+.term-card-header h2 { overflow-wrap: anywhere; }
+.card { animation: card-fade-in .28s ease both; }
+.claim-success { animation: card-fade-in .28s ease both; }
+.backdrop.open { animation: overlay-fade-in .18s ease both; }
+.modal { animation: modal-enter .2s ease-out both; }
+.terms-empty { min-height: 120px; display: grid; place-items: center; padding: 20px; border: 1px dashed #D6DFEC; border-radius: 14px; background: #F8FAFD; text-align: center; }
+.upload-status, .terms-status { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #F8FAFD; }
+.upload-status[data-state="success"], .terms-status[data-state="success"] { border-color: #D4E9DC; color: var(--green); background: #F1FAF5; }
+.upload-status[data-state="error"], .terms-status[data-state="error"] { border-color: #F0D8D5; color: var(--red); background: #FFF6F5; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #91B8F2;
+  outline-offset: 3px;
+}
+.mobile-tabs a:focus-visible { outline-offset: -2px; }
+
+@keyframes card-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes overlay-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-enter { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
