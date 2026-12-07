@@ -1,4 +1,4 @@
-const CACHE_NAME = "sicherli-pwa-v5";
+const CACHE_NAME = "sicherli-pwa-v7";
 const APP_SHELL = [
   "index.html",
   "coverage.html",
@@ -29,12 +29,14 @@ const APP_SHELL = [
   "terms.json",
   "icons/icon-192.svg",
   "icons/icon-512.svg",
-  "icons/apple-touch-icon.svg"
+  "icons/apple-touch-icon.svg",
+  "vendor/pdf.min.js",
+  "vendor/pdf.worker.min.js",
+  "vendor/tesseract.min.js",
+  "vendor/tesseract/worker.min.js"
 ];
 const REMOTE_ASSETS = [
   ["https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js", "vendor/lucide-0.468.0.min.js"],
-  ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "vendor/pdf.min.js"],
-  ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", "vendor/pdf.worker.min.js"],
   ["https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf", "fonts/inter-400.ttf"],
   ["https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf", "fonts/inter-500.ttf"],
   ["https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf", "fonts/inter-600.ttf"],
