@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sicherli — My policies</title>
   <link rel="stylesheet" href="pages.css">
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0" defer></script>
   <script src="auth.js" defer></script>
   <script src="icons.js" defer></script>
 </head>
@@ -32,11 +32,15 @@
       <div class="welcome"><div><div class="eyebrow">YOUR POLICIES &amp; CARDS</div><h1>My policies</h1><p class="subtitle">Your cover, collected in one simple place.</p></div></div>
 
       <section class="card panel upload-section" aria-labelledby="upload-title">
-        <div class="heading"><div><h2 id="upload-title">Add a policy from PDF</h2><p>Read on this device, review the suggested details, then add them to your list.</p></div><a class="button secondary" href="onboarding.html">Guided setup</a></div>
-        <p class="local-note">This is local text extraction and keyword matching, not AI. The PDF and its text are not uploaded or stored. Scanned PDFs that contain only images are not supported.</p>
-        <div class="field">
-          <label for="policy-pdf">Choose a policy PDF (max 20 MB)</label>
-          <input id="policy-pdf" type="file" accept=".pdf,application/pdf">
+        <div class="heading"><div><h2 id="upload-title">Add a policy</h2><p>Read a text-based PDF on this device; nothing is uploaded.</p></div><a class="button secondary" href="onboarding.html">Guided setup</a></div>
+        <p class="local-note">PDF text is extracted locally; nothing is uploaded. Photos require manual entry.</p>
+        <div class="field policy-file-field">
+          <input class="policy-file-input" id="policy-pdf" type="file" accept=".pdf,application/pdf,image/*" capture="environment" aria-describedby="policy-file-hint">
+          <label class="policy-drop-zone" for="policy-pdf">
+            <i data-lucide="camera" aria-hidden="true"></i>
+            <strong>Tap to snap or upload a policy</strong>
+            <small id="policy-file-hint">PDF text extracts locally · Photos need manual entry · 20 MB max</small>
+          </label>
         </div>
         <div id="upload-status" class="upload-status" role="status" aria-live="polite">Choose a PDF to read it in your browser.</div>
         <form id="review-form" hidden>
@@ -68,9 +72,9 @@
       <article class="card panel" style="margin-top:14px">
         <div class="heading"><div><h2>Your cover collection</h2><p><span id="policy-count">3 sample policies and cards</span> · Your confirmed additions are saved in this browser only.</p></div></div>
         <div class="policy-list" id="policy-list">
-          <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; liability insurance</strong><small>Home contents and personal liability</small></div><span class="price">Premium not listed</span></div>
+          <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; liability insurance</strong><small>Home contents CHF 80,000 · Personal liability CHF 5,000,000</small></div><span class="price">CHF 320 / yr</span></div>
           <div class="policy"><i class="provider">ALP</i><div class="policy-copy"><strong>Alpenschutz Reiseversicherung Jahresschutz Plus</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000 · Delayed luggage CHF 500 · Search &amp; rescue CHF 20,000 · Rental car excess not covered</small></div><span class="price">CHF 159 / yr</span></div>
-          <div class="policy"><i class="provider">MC</i><div class="policy-copy"><strong>Mastercard Gold</strong><small>Credit card benefits include trip cancellation and luggage; limits and conditions to verify</small></div><span class="price">Included with card</span></div>
+          <div class="policy"><i class="provider">MC</i><div class="policy-copy"><strong>Mastercard Gold</strong><small>Trip cancellation CHF 20,000 · Luggage CHF 5,000 · Delayed luggage CHF 1,000</small></div><span class="price">Included with card</span></div>
         </div>
       </article>
       <article class="card panel" style="margin-top:14px">
@@ -89,6 +93,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     const pdfInput = document.getElementById("policy-pdf");
+    const policyDropZone = document.querySelector(".policy-drop-zone");
     const uploadStatus = document.getElementById("upload-status");
     const reviewForm = document.getElementById("review-form");
     const policyList = document.getElementById("policy-list");
@@ -261,6 +266,16 @@
       pdfInput.disabled = true;
       setStatus(`Reading ${file.name} in this browser…`);
       try {
+        if (file.type.startsWith("image/")) {
+          document.getElementById("provider").value = "";
+          document.getElementById("cover-type").value = "Other";
+          document.getElementById("premium").value = "";
+          document.getElementById("renewal").value = "";
+          document.getElementById("cover-summary").value = "";
+          reviewForm.hidden = false;
+          setStatus("Photo selected on this device. Enter the policy details manually; photo text recognition is not available in this demo.", "success");
+          return;
+        }
         const text = await readPdf(file);
         const details = suggestPolicyDetails(text);
         document.getElementById("provider").value = details.provider;
@@ -275,6 +290,20 @@
         setStatus(error instanceof Error ? error.message : "Could not read this PDF.", "error");
       } finally {
         pdfInput.disabled = false;
+      }
+    });
+
+    policyDropZone.addEventListener("dragover", event => {
+      event.preventDefault();
+      policyDropZone.classList.add("drag-over");
+    });
+    policyDropZone.addEventListener("dragleave", () => policyDropZone.classList.remove("drag-over"));
+    policyDropZone.addEventListener("drop", event => {
+      event.preventDefault();
+      policyDropZone.classList.remove("drag-over");
+      if (event.dataTransfer?.files.length) {
+        pdfInput.files = event.dataTransfer.files;
+        pdfInput.dispatchEvent(new Event("change", { bubbles: true }));
       }
     });
 

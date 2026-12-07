@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F7FB">
   <title>Sicherli — Your cover, made clear</title>
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0" defer></script>
   <style>
     :root {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -383,9 +383,9 @@
         <article class="card panel">
           <div class="panel-heading"><div><h2>Your cover collection</h2><p id="policy-summary">3 policies and cards · demo plus your saved details</p></div></div>
           <div class="policy-list" id="policy-list">
-            <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; liability insurance</strong><small>Home contents and personal liability</small></div><span class="price">Premium not listed</span></div>
+            <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; liability insurance</strong><small>Home contents CHF 80,000 · Personal liability CHF 5,000,000</small></div><span class="price">CHF 320 / yr</span></div>
             <div class="policy"><i class="provider">ALP</i><div class="policy-copy"><strong>Alpenschutz Reiseversicherung Jahresschutz Plus</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000 · Delayed luggage CHF 500 · Search &amp; rescue CHF 20,000 · Rental car excess not covered</small></div><span class="price">CHF 159 / yr</span></div>
-            <div class="policy"><i class="provider">MC</i><div class="policy-copy"><strong>Mastercard Gold</strong><small>Credit card benefits include trip cancellation and luggage; limits and conditions to verify</small></div><span class="price">Included with card</span></div>
+            <div class="policy"><i class="provider">MC</i><div class="policy-copy"><strong>Mastercard Gold</strong><small>Trip cancellation CHF 20,000 · Luggage CHF 5,000 · Delayed luggage CHF 1,000</small></div><span class="price">Included with card</span></div>
           </div>
         </article>
         <div class="bottom">
@@ -561,13 +561,13 @@ Anna [Nachname]</textarea></div>
         answer = "The Alpenschutz Reiseversicherung Jahresschutz Plus lists search-and-rescue cover up to CHF 20,000. Check the policy conditions for your trip.";
         source = "Demo source: Alpenschutz Reiseversicherung Jahresschutz Plus.";
       } else if (/luggage|bag|belong/.test(normalized)) {
-        answer = "Both Alpenschutz and Mastercard Gold are listed with luggage cover. Alpenschutz covers up to CHF 1,000; verify the Mastercard Gold limit and conditions. The possible saving from cancelling Alpenschutz is CHF 159 per year, subject to checking the card terms.";
+        answer = "Both Alpenschutz and Mastercard Gold are listed with luggage cover. Alpenschutz covers up to CHF 1,000; Mastercard Gold lists up to CHF 5,000. The possible saving from cancelling Alpenschutz is CHF 159 per year, subject to checking the card terms.";
         source = "Demo sources: Alpenschutz and Mastercard Gold; sample data only.";
       } else if (/cancel|trip|travel/.test(normalized)) {
-        answer = "Both Alpenschutz and Mastercard Gold are listed with trip-cancellation cover. Alpenschutz covers up to CHF 10,000; verify the Mastercard Gold limit and conditions. The possible saving from cancelling Alpenschutz is CHF 159 per year, subject to checking the card terms.";
+        answer = "Both Alpenschutz and Mastercard Gold are listed with trip-cancellation cover. Alpenschutz covers up to CHF 10,000; Mastercard Gold lists up to CHF 20,000. The possible saving from cancelling Alpenschutz is CHF 159 per year, subject to checking the card terms.";
         source = "Demo sources: Alpenschutz and Mastercard Gold; sample data only.";
       } else if (/home|contents|house/.test(normalized)) {
-        answer = "Anna's AXA household and liability policy is listed for home contents and personal liability. The demo does not specify the insured limits.";
+        answer = "Anna's AXA demo lists home contents up to CHF 80,000 and personal liability up to CHF 5,000,000. Check the actual policy for exclusions and conditions.";
         source = "Demo source: AXA household and liability insurance.";
       } else {
         answer = "I can explore the sample cover in this demo. Try asking about trip cancellation, luggage, delayed luggage, search and rescue, rental-car excess or AXA household and liability cover. Check your exact policy wording and circumstances.";

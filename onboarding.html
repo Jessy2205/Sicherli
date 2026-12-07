@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F5F7FB">
   <title>Sicherli — Add a policy</title>
   <link rel="stylesheet" href="pages.css">
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0" defer></script>
   <script src="auth.js" defer></script>
   <script src="icons.js" defer></script>
   <script src="onboarding.js" defer></script>
@@ -16,14 +16,16 @@
     <aside class="sidebar">
       <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-word">sicher<span>li</span></div></div>
       <div class="nav-label">YOUR OVERVIEW</div>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Dashboard</span></a>
-        <a href="coverage.html"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage map</span></a>
-        <a href="policies.html"><i data-lucide="files" aria-hidden="true"></i><span>My policies</span></a>
-        <a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a>
-        <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
-        <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask Sicherli</span></a>
-      </nav>
+      <div class="nav-row">
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="coverage.html"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage map</span></a>
+          <a href="policies.html"><i data-lucide="files" aria-hidden="true"></i><span>My policies</span></a>
+          <a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a>
+          <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
+          <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask Sicherli</span></a>
+        </nav>
+      </div>
       <div class="side-spacer"></div>
       <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>

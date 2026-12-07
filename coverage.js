@@ -10,7 +10,7 @@
         },
         {
           document: "Mastercard Gold credit card benefits — demo summary",
-          text: "Trip-cancellation benefits are listed as included. The benefit limit and any card-payment conditions were not supplied; verify the current card terms."
+          text: "The demo lists trip-cancellation benefits up to CHF 20,000. Check card-payment requirements, exclusions and claim conditions in the current card terms."
         }
       ]
     },
@@ -24,7 +24,7 @@
         },
         {
           document: "Mastercard Gold credit card benefits — demo summary",
-          text: "Luggage benefits are listed as included. The benefit limit and any card-payment conditions were not supplied; verify the current card terms."
+          text: "The demo lists luggage benefits up to CHF 5,000. Check card-payment requirements, exclusions and item limits in the current card terms."
         }
       ]
     },
@@ -58,7 +58,7 @@
       sources: [
         {
           document: "AXA household & liability insurance — demo record",
-          text: "The demo record lists personal-liability cover, but does not include the insured sum, exclusions or exact clause text. Review the AXA policy."
+          text: "The demo lists personal-liability cover up to CHF 5,000,000. Review the AXA policy for exclusions, deductibles and exact clause wording."
         }
       ]
     },
@@ -68,7 +68,7 @@
       sources: [
         {
           document: "AXA household & liability insurance — demo record",
-          text: "The demo record lists home-contents cover, but does not include the insured sum, exclusions or exact clause text. Review the AXA policy."
+          text: "The demo lists home-contents cover up to CHF 80,000. Review the AXA policy for exclusions, deductibles and exact clause wording."
         }
       ]
     },
@@ -93,10 +93,10 @@
       id: "demo-axa",
       provider: "AXA",
       type: "Household & liability insurance",
-      premium: null,
+      premium: 320,
       coverages: [
-        { risk: "personal-liability", limit: "Limit to verify" },
-        { risk: "home-contents", limit: "Limit to verify" }
+        { risk: "personal-liability", limit: "CHF 5,000,000" },
+        { risk: "home-contents", limit: "CHF 80,000" }
       ]
     },
     {
@@ -117,8 +117,8 @@
       type: "Credit card benefits",
       premium: null,
       coverages: [
-        { risk: "trip-cancellation", limit: "Limit to verify" },
-        { risk: "luggage", limit: "Limit to verify" },
+        { risk: "trip-cancellation", limit: "CHF 20,000" },
+        { risk: "luggage", limit: "CHF 5,000" },
         { risk: "delayed-luggage", limit: "CHF 1,000" }
       ]
     }
@@ -190,7 +190,7 @@
 
     return uploadedCoveragePatterns
       .filter(([risk, pattern]) => pattern.test(risk === "luggage" ? generalLuggageText : positiveSegments))
-      .map(([risk]) => ({ risk, limit: "Limit to verify" }));
+      .map(([risk]) => ({ risk, limit: "Not supplied in saved policy" }));
   }
 
   function readSavedPolicies() {
@@ -347,7 +347,7 @@
           limits.textContent = risk.policies.length
             ? risk.policies.map(policy => {
               const benefit = policy.coverages.find(coverage => coverage.risk === risk.key);
-              return `${policy.provider}: ${benefit?.limit || "Limit to verify"}`;
+              return `${policy.provider}: ${benefit?.limit || "Not supplied in saved policy"}`;
             }).join(" · ")
             : "No matching cover found";
           tile.append(icon, name, badge, providers, limits);
@@ -414,7 +414,7 @@
         const limits = [...new Set(risk.policies.flatMap(policy =>
           policy.coverages.filter(coverage => coverage.risk === risk.key).map(coverage => coverage.limit)
         ))];
-        limitCell.textContent = risk.policies.length ? limits.join(" · ") || "Limit to verify" : "Not covered";
+        limitCell.textContent = risk.policies.length ? limits.join(" · ") || "Not supplied in saved policy" : "Not covered";
         row.append(nameCell, sourceCell, statusCell, limitCell);
         return row;
       });
@@ -541,7 +541,7 @@
       provider.textContent = policy.provider;
       const benefit = policy.coverages.find(coverage => coverage.risk === risk);
       const amount = document.createElement("span");
-      amount.textContent = benefit?.limit || "Limit to verify";
+      amount.textContent = benefit?.limit || "Not supplied in saved policy";
       card.append(provider, amount);
       return card;
     });
