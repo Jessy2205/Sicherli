@@ -125,17 +125,17 @@
   ];
 
   const riskDefinitions = [
-    { key: "trip-cancellation", label: "Trip cancellation", icon: "plane", alwaysVisible: true },
-    { key: "luggage", label: "Luggage", icon: "luggage", alwaysVisible: true },
-    { key: "delayed-luggage", label: "Delayed luggage", icon: "clock-3", alwaysVisible: true },
-    { key: "search-rescue", label: "Search & rescue", icon: "crosshair", alwaysVisible: true },
-    { key: "personal-liability", label: "Personal liability", icon: "user-round", alwaysVisible: true },
-    { key: "home-contents", label: "Home contents", icon: "house", alwaysVisible: true },
-    { key: "rental-car-excess", label: "Rental car excess", icon: "car", alwaysVisible: true, gapSource: "Not covered by Alpenschutz; check Mastercard Gold" },
-    { key: "travel-medical", label: "Travel medical", icon: "heart-pulse" },
-    { key: "roadside-assistance", label: "Roadside assistance", icon: "wrench" },
-    { key: "legal-protection", label: "Legal protection", icon: "scale" },
-    { key: "accident", label: "Accident", icon: "triangle-alert" }
+    { key: "trip-cancellation", label: "Trip cancellation", icon: "plane", group: "Travel", alwaysVisible: true },
+    { key: "luggage", label: "Luggage", icon: "luggage", group: "Travel", alwaysVisible: true },
+    { key: "delayed-luggage", label: "Delayed luggage", icon: "clock-3", group: "Travel", alwaysVisible: true },
+    { key: "search-rescue", label: "Search & rescue", icon: "crosshair", group: "Travel", alwaysVisible: true },
+    { key: "personal-liability", label: "Personal liability", icon: "user-round", group: "Liability", alwaysVisible: true },
+    { key: "home-contents", label: "Home contents", icon: "house", group: "Home", alwaysVisible: true },
+    { key: "rental-car-excess", label: "Rental car excess", icon: "car", group: "Travel", alwaysVisible: true, gapSource: "Not covered by Alpenschutz; check Mastercard Gold" },
+    { key: "travel-medical", label: "Travel medical", icon: "heart-pulse", group: "Travel" },
+    { key: "roadside-assistance", label: "Roadside assistance", icon: "wrench", group: "Travel" },
+    { key: "legal-protection", label: "Legal protection", icon: "scale", group: "Liability" },
+    { key: "accident", label: "Accident", icon: "triangle-alert", group: "Home" }
   ];
 
   const uploadedCoveragePatterns = [
@@ -159,6 +159,7 @@
     Health: ["travel-medical"]
   };
   let termSourcesByRisk = new Map();
+  let coverageByRiskByKey = new Map();
 
   function normalizeProductName(value) {
     return value.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -273,6 +274,7 @@
         policies: policies.filter(policy => policy.coverages.some(coverage => coverage.risk === risk.key))
       }))
       .filter(risk => risk.alwaysVisible || risk.policies.length > 0);
+    coverageByRiskByKey = new Map(coverageByRisk.map(risk => [risk.key, risk]));
     const overlaps = coverageByRisk.filter(risk => risk.policies.length > 1);
     const gaps = coverageByRisk.filter(risk => risk.policies.length === 0);
     const overlappingPolicyIds = new Set(overlaps.flatMap(risk => risk.policies.map(policy => policy.id)));
@@ -283,6 +285,80 @@
       risk.key,
       findLibrarySources(risk, terms)
     ]));
+
+    const coverageGroups = document.querySelector("[data-coverage-groups]");
+    if (coverageGroups) {
+      const groups = ["Travel", "Home", "Liability"].map(group => {
+        const groupRisks = coverageByRisk.filter(risk => risk.group === group);
+        if (!groupRisks.length) return null;
+
+        const section = document.createElement("section");
+        section.className = "coverage-group";
+        const heading = document.createElement("div");
+        heading.className = "coverage-group-heading";
+        const title = document.createElement("h2");
+        title.textContent = group;
+        const count = document.createElement("span");
+        count.textContent = `${groupRisks.length} ${groupRisks.length === 1 ? "risk" : "risks"}`;
+        heading.append(title, count);
+        const grid = document.createElement("div");
+        grid.className = "coverage-tile-grid";
+
+        groupRisks.forEach(risk => {
+          const status = risk.policies.length > 1 ? "overlap" : risk.policies.length === 1 ? "covered" : "gap";
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = `coverage-tile status-${status}`;
+          tile.dataset.risk = risk.key;
+          tile.dataset.status = status;
+          tile.dataset.savedSources = JSON.stringify(risk.policies.filter(policy => policy.isSaved).map(policy => ({
+            provider: policy.provider,
+            type: policy.type
+          })));
+          tile.setAttribute("aria-label", `${risk.label}: ${status === "overlap" ? "Overlap" : status === "covered" ? "Covered" : "Gap"}`);
+
+          const icon = document.createElement("i");
+          icon.className = "coverage-tile-icon";
+          icon.dataset.lucide = risk.icon;
+          icon.setAttribute("aria-hidden", "true");
+          const name = document.createElement("strong");
+          name.className = "coverage-tile-name";
+          name.textContent = risk.label;
+          const badge = document.createElement("span");
+          badge.className = `badge ${status}`;
+          badge.textContent = status === "overlap" ? "Overlap" : status === "covered" ? "Covered" : "Gap";
+          const providers = document.createElement("div");
+          providers.className = "provider-chips";
+          risk.policies.forEach(policy => {
+            const chip = document.createElement("span");
+            chip.className = "provider-chip";
+            chip.textContent = policy.provider;
+            providers.append(chip);
+          });
+          if (!risk.policies.length) {
+            const chip = document.createElement("span");
+            chip.className = "provider-chip provider-chip-empty";
+            chip.textContent = "No matching cover";
+            providers.append(chip);
+          }
+
+          const limits = document.createElement("span");
+          limits.className = "coverage-tile-limits";
+          limits.textContent = risk.policies.length
+            ? risk.policies.map(policy => {
+              const benefit = policy.coverages.find(coverage => coverage.risk === risk.key);
+              return `${policy.provider}: ${benefit?.limit || "Limit to verify"}`;
+            }).join(" · ")
+            : "No matching cover found";
+          tile.append(icon, name, badge, providers, limits);
+          grid.append(tile);
+        });
+
+        section.append(heading, grid);
+        return section;
+      }).filter(Boolean);
+      coverageGroups.replaceChildren(...groups);
+    }
 
     document.querySelectorAll("#dashboard-coverage-rows, #coverage-rows").forEach(tableBody => {
       const visibleRisks = tableBody.id === "dashboard-coverage-rows"
@@ -409,9 +485,10 @@
   const title = document.querySelector("[data-clause-title]");
   const confidence = document.querySelector("[data-clause-confidence]");
   const sources = document.querySelector("[data-clause-sources]");
+  const limits = document.querySelector("[data-clause-limits]");
   const clauseAction = document.querySelector("[data-clause-action]");
 
-  if (!panel || !overlay || !letterModal || !closeButton || !title || !confidence || !sources || !clauseAction) {
+  if (!panel || !overlay || !letterModal || !closeButton || !title || !confidence || !sources || !limits || !clauseAction) {
     console.error("Coverage clause panel is missing required elements.");
     return;
   }
@@ -438,22 +515,48 @@
     }
 
     const savedSources = JSON.parse(trigger.dataset.savedSources || "[]");
+    const riskData = coverageByRiskByKey.get(risk);
     previouslyFocused = trigger;
     title.textContent = detail?.title || riskDefinition.label;
     const confidenceLabel = savedSources.length ? "Needs review" : detail?.confidence || "Needs review";
     confidence.textContent = confidenceLabel;
     confidence.className = `confidence confidence-${confidenceLabel.toLowerCase().replace(/\s+/g, "-")}`;
-    clauseAction.hidden = risk !== "trip-cancellation" && risk !== "luggage";
+    const status = trigger.dataset.status || (riskData?.policies.length > 1 ? "overlap" : riskData?.policies.length ? "covered" : "gap");
+    clauseAction.hidden = status === "covered";
+    clauseAction.textContent = status === "overlap" ? "Help me cancel" : "Check cover";
+    if (status === "overlap") {
+      clauseAction.dataset.openLetter = "";
+      clauseAction.dataset.clauseAction = "cancel";
+    } else {
+      delete clauseAction.dataset.openLetter;
+      clauseAction.dataset.clauseAction = "check";
+    }
+
+    const limitCards = (riskData?.policies || []).map(policy => {
+      const card = document.createElement("div");
+      card.className = "clause-limit-card";
+      const provider = document.createElement("strong");
+      provider.textContent = policy.provider;
+      const benefit = policy.coverages.find(coverage => coverage.risk === risk);
+      const amount = document.createElement("span");
+      amount.textContent = benefit?.limit || "Limit to verify";
+      card.append(provider, amount);
+      return card;
+    });
+    limits.replaceChildren(...limitCards);
 
     const panelSources = [
-      ...(detail?.sources || []),
+      ...(detail?.sources || []).map(source => ({
+        ...source,
+        document: `Demo clause summary · ${source.document} · edition not supplied in demo data`
+      })),
       ...savedSources.map(source => ({
         document: `${source.provider} — saved ${source.type}`,
-        text: `Your saved policy details list ${riskDefinition.label} as covered. The benefit limit and policy conditions have not been independently verified.`
+        text: `“Your saved policy details list ${riskDefinition.label} as covered.” The benefit limit and policy conditions have not been independently verified.`
       })),
       ...(termSourcesByRisk.get(risk) || []).map(source => ({
-        document: `${source.product}, edition ${source.edition}`,
-        text: `${source.provider} public terms · ${source.status.label}`,
+        document: `${source.provider} · ${source.product}, edition ${source.edition}`,
+        text: `${source.status.label}. Open the terms document to review the official wording.`,
         pdf_url: source.pdf_url
       }))
     ];
@@ -463,7 +566,7 @@
       const documentName = document.createElement("strong");
       documentName.textContent = source.document;
       const clauseText = document.createElement("p");
-      clauseText.textContent = source.text;
+      clauseText.textContent = `“${source.text}”`;
       card.append(documentName, clauseText);
       if (source.pdf_url) {
         const link = document.createElement("a");
@@ -481,6 +584,7 @@
     panel.hidden = false;
     overlay.hidden = false;
     document.body.classList.add("clause-open");
+    window.lucide?.createIcons();
     closeButton.focus();
   }
 
@@ -488,6 +592,14 @@
     if (!(event.target instanceof Element)) return;
     const trigger = event.target.closest("[data-risk]");
     if (trigger) openPanel(trigger.dataset.risk, trigger);
+  });
+
+  clauseAction.addEventListener("click", () => {
+    if (clauseAction.dataset.clauseAction === "check") {
+      window.location.href = "ask.html";
+    } else if (clauseAction.dataset.clauseAction === "cancel") {
+      openLetter(clauseAction);
+    }
   });
 
   void window.SicherliTerms.load()

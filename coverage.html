@@ -32,20 +32,13 @@
     <main>
       <header class="topbar"><span>My insurance / <strong>Coverage map</strong></span><div class="topbar-actions"><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
       <div class="welcome"><div><div class="eyebrow">YOUR COVER, IN ONE PLACE</div><h1>Coverage map</h1><p class="subtitle">Coverage is shown from the demo policies and the details you saved in this browser.</p></div></div>
-      <article class="card panel">
-        <div class="heading"><div><h2>Coverage by risk</h2></div></div>
-        <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
-        <p class="terms-map-status" data-terms-map-status role="status" hidden></p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>RISK</th><th>WHO MAY COVER IT</th><th>STATUS</th><th>BENEFIT LIMIT</th></tr></thead>
-          <tbody id="coverage-rows"></tbody>
-        </table></div>
-      </article>
+      <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
+      <p class="terms-map-status" data-terms-map-status role="status" hidden></p>
+      <div class="coverage-groups" data-coverage-groups></div>
       <article class="card panel" style="margin-top:14px">
         <strong data-potential-saving-prefix="Possible saving: " data-potential-saving-suffix=" / year">Possible saving: CHF 159 / year</strong>
-        <p class="subtitle">Includes annual premiums for policies with overlapping cover. Check Mastercard Gold's terms before changing your cover.</p>
+        <p class="subtitle">Includes annual premiums for policies with overlapping cover.</p>
         <p><a class="button secondary" href="ask.html">Ask Sicherli about your cover <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
-        <button class="button secondary small" type="button" data-open-letter>Help me cancel</button>
       </article>
     </main>
   </div>
@@ -62,8 +55,16 @@
     <div class="eyebrow">COVERAGE DETAIL</div>
     <h2 id="clause-title" data-clause-title></h2>
     <div class="confidence" data-clause-confidence></div>
-    <div class="clause-sources" data-clause-sources></div>
-    <button class="button clause-action" type="button" data-clause-action data-open-letter hidden>Help me cancel</button>
+    <section class="clause-limits-section" aria-labelledby="clause-limits-title">
+      <h3 id="clause-limits-title">Limits per provider</h3>
+      <div class="clause-limits" data-clause-limits></div>
+    </section>
+    <section class="clause-sources-section" aria-labelledby="clause-sources-title">
+      <h3 id="clause-sources-title">Source clauses</h3>
+      <p class="clause-source-context">Demo summaries are illustrative, not verbatim policy wording.</p>
+      <div class="clause-sources" data-clause-sources></div>
+    </section>
+    <button class="button clause-action" type="button" data-clause-action hidden>Help me cancel</button>
   </aside>
   <div class="backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
     <div class="modal">
