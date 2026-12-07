@@ -285,7 +285,10 @@
     ]));
 
     document.querySelectorAll("#dashboard-coverage-rows, #coverage-rows").forEach(tableBody => {
-      const rows = coverageByRisk.map(risk => {
+      const visibleRisks = tableBody.id === "dashboard-coverage-rows"
+        ? coverageByRisk.slice(0, 3)
+        : coverageByRisk;
+      const rows = visibleRisks.map(risk => {
         const row = document.createElement("tr");
         const status = risk.policies.length > 1 ? "overlap" : risk.policies.length === 1 ? "covered" : "gap";
         row.dataset.status = status;
@@ -329,6 +332,7 @@
         statusCell.append(badge);
 
         const limitCell = document.createElement("td");
+        if (tableBody.id === "dashboard-coverage-rows") limitCell.className = "dashboard-limit";
         const limits = [...new Set(risk.policies.flatMap(policy =>
           policy.coverages.filter(coverage => coverage.risk === risk.key).map(coverage => coverage.limit)
         ))];

@@ -308,10 +308,33 @@
       <header class="topbar"><span>My insurance / <strong id="breadcrumb">Dashboard</strong></span><div class="topbar-actions"><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
 
       <section id="dashboard" class="view active">
-        <div class="welcome">
-          <div><div class="eyebrow">YOUR COVER, MADE CLEAR</div><h1><span data-time-greeting>Good morning</span>, <span data-auth-username></span></h1><p>Here's the simple picture of what you're covered for.</p></div>
-          <button class="button" data-open-add><i data-lucide="plus" aria-hidden="true"></i>Add a policy</button>
-        </div>
+        <article class="card dashboard-hero">
+          <div class="dashboard-hero-heading">
+            <div>
+              <div class="eyebrow"><span data-time-greeting>Good morning</span>, <span data-auth-username></span></div>
+              <h1>Sicherli found CHF 1,159 for you</h1>
+              <p>Your cover, potential savings and benefits at a glance.</p>
+            </div>
+            <button class="button secondary" type="button" data-open-add><i data-lucide="plus" aria-hidden="true"></i>Add a policy</button>
+          </div>
+          <div class="hero-tiles">
+            <a class="hero-tile hero-tile-overlap" href="coverage.html">
+              <span class="hero-tile-icon"><i data-lucide="copy" aria-hidden="true"></i></span>
+              <strong data-potential-saving-prefix="Save " data-potential-saving-suffix=" / year">Save CHF 159 / year</strong>
+              <span>Potential overlap</span>
+            </a>
+            <a class="hero-tile hero-tile-claim" href="claims.html">
+              <span class="hero-tile-icon"><i data-lucide="luggage" aria-hidden="true"></i></span>
+              <strong>Claim up to CHF 1,000</strong>
+              <span>Delayed luggage benefit</span>
+            </a>
+            <a class="hero-tile hero-tile-gap" href="coverage.html">
+              <span class="hero-tile-icon"><i data-lucide="triangle-alert" aria-hidden="true"></i></span>
+              <strong>1 gap to check</strong>
+              <span>Ski trip rescue cover</span>
+            </a>
+          </div>
+        </article>
         <article class="card dashboard-alert" role="note">
           <div class="alert-icon" aria-hidden="true"><i data-lucide="triangle-alert"></i></div>
           <div class="dashboard-alert-copy"><strong>Ski trip in January: rescue cover check</strong><p>Alpenschutz lists search &amp; rescue cover up to CHF 20,000. Check the policy conditions for your trip.</p></div>
@@ -323,34 +346,18 @@
           <article class="card stat"><div class="stat-label">Potential yearly saving <span class="stat-icon green"><i data-lucide="trending-up" aria-hidden="true"></i></span></div><div class="stat-value" id="potential-saving-stat">CHF 159</div><div class="stat-note" id="potential-saving-note">Alpenschutz annual premium</div></article>
           <article class="card stat"><div class="stat-label">Coverage gaps to check <span class="stat-icon red"><i data-lucide="triangle-alert" aria-hidden="true"></i></span></div><div class="stat-value" id="coverage-gap-count">1 item</div><div class="stat-note">A quick check could help</div></article>
         </div>
-        <article class="card value-summary">
-          <h2>Your value at a glance</h2>
-          <div class="value-summary-items">
-            <div><strong id="potential-saving-summary" data-potential-saving-prefix="Saved ">Saved CHF 159</strong><span>Potential annual saving</span></div>
-            <div><strong>Found CHF 1,000</strong><span>Possible delayed-luggage benefit</span></div>
-            <div><strong>Sicherli costs CHF 59 / year</strong><span>Demo subscription price</span></div>
+        <article class="card panel dashboard-preview">
+          <div class="panel-heading">
+            <div><h2>Coverage at a glance</h2><p>Three key risks across your demo policies.</p></div>
+            <a class="button secondary" href="coverage.html">See full map <i data-lucide="arrow-right" aria-hidden="true"></i></a>
           </div>
+          <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
+          <p class="terms-map-status" data-terms-map-status role="status" hidden></p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>RISK</th><th>WHO COVERS IT</th><th>STATUS</th><th>LIMIT</th></tr></thead>
+            <tbody id="dashboard-coverage-rows"></tbody>
+          </table></div>
         </article>
-        <div class="columns">
-          <article class="card panel">
-            <div class="panel-heading"><div><h2>Your coverage at a glance</h2><p>Know who covers what — and where to take a closer look.</p></div><a class="button secondary" href="coverage.html">Full map <i data-lucide="arrow-right" aria-hidden="true"></i></a></div>
-            <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
-            <p class="terms-map-status" data-terms-map-status role="status" hidden></p>
-            <div class="table-wrap"><table>
-              <thead><tr><th>RISK</th><th>WHO COVERS IT</th><th>STATUS</th><th class="annual">LIMIT</th></tr></thead>
-              <tbody id="dashboard-coverage-rows"></tbody>
-            </table></div>
-          </article>
-          <article class="card panel">
-            <div class="panel-heading"><div><h2>Worth a second look</h2><p>Questions to explore, not automatic changes.</p></div></div>
-            <div class="risk-list" id="overlap-list"></div>
-            <div class="callout"><strong data-potential-saving-prefix="Potential saving: " data-potential-saving-suffix=" / year">Potential saving: CHF 159 / year</strong><p>Includes annual premiums for policies with overlapping cover.</p><a class="button secondary" href="ask.html">Ask about your cover <i data-lucide="arrow-right" aria-hidden="true"></i></a><button class="button secondary small" type="button" data-open-letter>Help me cancel</button></div>
-          </article>
-        </div>
-        <div class="bottom">
-          <article class="card panel"><div class="progress complete" id="policy-progress">3/3</div><div><strong>Your policies are ready to review</strong><p>Demo policies plus the details you saved in this browser.</p></div><a class="button secondary small" href="policies.html">View policies</a></article>
-          <article class="card panel"><div class="stat-icon orange"><i data-lucide="sparkles" aria-hidden="true"></i></div><div><strong>A useful travel reminder</strong><p>Card benefits may depend on which card paid for the trip.</p></div></article>
-        </div>
       </section>
 
       <section id="coverage" class="view">
