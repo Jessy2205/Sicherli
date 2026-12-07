@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F7FB">
+  <title>Sicherli — Add a policy</title>
+  <link rel="stylesheet" href="pages.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="onboarding.js" defer></script>
+</head>
+<body data-auth-required class="auth-pending">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5.5c0 4.7-3.1 8.3-8 9.5-4.9-1.2-8-4.8-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-word">sicher<span>li</span></div></div>
+      <div class="nav-label">YOUR OVERVIEW</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Dashboard</span></a>
+        <a href="coverage.html"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage map</span></a>
+        <a href="policies.html"><i data-lucide="files" aria-hidden="true"></i><span>My policies</span></a>
+        <a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a>
+        <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
+        <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask Sicherli</span></a>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
+    </aside>
+    <main>
+      <header class="topbar"><span>My insurance / <strong>Add a policy</strong></span><div class="topbar-actions"><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
+      <div class="welcome onboarding-welcome"><div><div class="eyebrow">PICK AND SNAP</div><h1>Add your cover</h1><p class="subtitle">A quick guided demo with Anna's sample travel policy.</p></div></div>
+      <section class="card panel onboarding-card" aria-label="Guided policy setup">
+        <ol class="onboarding-progress" aria-label="Setup progress">
+          <li class="active" data-progress-step="1" aria-current="step"><span>1</span><small>Pick</small></li>
+          <li data-progress-step="2"><span>2</span><small>Snap</small></li>
+          <li data-progress-step="3"><span>3</span><small>Ready</small></li>
+        </ol>
+        <section class="onboarding-step" data-step="1" aria-labelledby="pick-title">
+          <div class="step-heading"><span class="step-number">STEP 1</span><h2 id="pick-title">Pick your cards</h2><p>Choose the cards you use. You can select more than one.</p></div>
+          <div class="card-choice-grid">
+            <button class="card-choice selected" type="button" data-card-choice aria-pressed="true">
+              <span class="card-thumbnail mastercard"><span class="card-chip"></span><span class="card-wordmark">mastercard</span><span class="card-tier">GOLD</span></span>
+              <span class="card-choice-copy"><strong>Mastercard Gold</strong><small>Travel benefits included</small></span><span class="choice-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+            <button class="card-choice" type="button" data-card-choice aria-pressed="false">
+              <span class="card-thumbnail visa"><span class="card-chip"></span><span class="card-wordmark">VISA</span><span class="card-tier">CLASSIC</span></span>
+              <span class="card-choice-copy"><strong>Visa Classic</strong><small>Everyday card</small></span><span class="choice-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+            <button class="card-choice" type="button" data-card-choice aria-pressed="false">
+              <span class="card-thumbnail amex"><span class="card-chip"></span><span class="card-wordmark">AMEX</span><span class="card-tier">GOLD</span></span>
+              <span class="card-choice-copy"><strong>Amex Gold</strong><small>Travel and purchase benefits</small></span><span class="choice-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+            <button class="card-choice" type="button" data-card-choice aria-pressed="false">
+              <span class="card-thumbnail revolut"><span class="card-chip"></span><span class="card-wordmark">revolut</span><span class="card-tier">PREMIUM</span></span>
+              <span class="card-choice-copy"><strong>Revolut Premium</strong><small>Travel benefits included</small></span><span class="choice-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+          </div>
+          <p class="onboarding-note"><i data-lucide="lock-keyhole" aria-hidden="true"></i>No card numbers needed.</p>
+          <div class="step-actions"><a class="button secondary" href="policies.html">Add policy details instead</a><button class="button" type="button" data-next-step="2">Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+        </section>
+        <section class="onboarding-step" data-step="2" aria-labelledby="snap-title" hidden>
+          <div class="step-heading"><span class="step-number">STEP 2</span><h2 id="snap-title">Snap one page</h2><p>Take a sample photo to see how Sicherli makes policy details easier to scan.</p></div>
+          <div class="camera-frame">
+            <div class="camera-top"><span><i data-lucide="scan-line" aria-hidden="true"></i> DOCUMENT SCANNER</span><span>DEMO SAMPLE</span></div>
+            <div class="sample-policy-page">
+              <div class="sample-policy-brand"><span class="sample-brand-mark">A</span><span>Alpenschutz<small>Reiseversicherung</small></span></div>
+              <div class="sample-line sample-line-short"></div><div class="sample-line"></div>
+              <div class="sample-policy-title">Jahresschutz Plus</div>
+              <div class="sample-policy-row"><span>Reiseannullierung</span><strong>CHF 10,000</strong></div>
+              <div class="sample-policy-row"><span>Gepäck</span><strong>CHF 1,000</strong></div>
+              <div class="sample-policy-row"><span>Verspätetes Gepäck</span><strong>CHF 500</strong></div>
+              <div class="sample-policy-row"><span>Such- &amp; Rettungskosten</span><strong>CHF 20,000</strong></div>
+              <div class="sample-line sample-line-short"></div>
+              <span class="sample-policy-stamp">SAMPLE</span>
+            </div>
+            <div class="scan-overlay" data-scan-overlay hidden><span class="scan-line"></span></div>
+          </div>
+          <p class="scan-status" data-scan-status role="status" aria-live="polite">This is a fictional sample page. No camera or file is used.</p>
+          <article class="card scan-result" data-scan-result hidden>
+            <div class="scan-result-heading"><span class="result-icon"><i data-lucide="file-check-2" aria-hidden="true"></i></span><div><h3>Alpenschutz Travel</h3><p>10 fields read · 1 to check</p></div><span class="badge overlap">Review 1 field</span></div>
+            <dl class="scan-fields">
+              <div><dt>Provider</dt><dd>Alpenschutz</dd></div>
+              <div><dt>Product</dt><dd>Jahresschutz Plus</dd></div>
+              <div><dt>Type</dt><dd>Travel insurance</dd></div>
+              <div><dt>Annual premium</dt><dd>CHF 159 / year</dd></div>
+              <div><dt>Trip cancellation</dt><dd>CHF 10,000</dd></div>
+              <div><dt>Luggage</dt><dd>CHF 1,000</dd></div>
+              <div><dt>Delayed luggage</dt><dd>CHF 500</dd></div>
+              <div><dt>Search &amp; rescue</dt><dd>CHF 20,000</dd></div>
+              <div><dt>Rental-car excess</dt><dd>Not covered</dd></div>
+              <div class="needs-check"><dt>Renewal date</dt><dd>Needs a check</dd></div>
+            </dl>
+          </article>
+          <div class="step-actions"><button class="button secondary" type="button" data-next-step="1">Back</button><button class="button" type="button" data-take-photo>Take photo <i data-lucide="camera" aria-hidden="true"></i></button><button class="button" type="button" data-next-step="3" hidden>Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+        </section>
+        <section class="onboarding-step" data-step="3" aria-labelledby="ready-title" hidden>
+          <div class="ready-state">
+            <span class="ready-icon"><i data-lucide="party-popper" aria-hidden="true"></i></span>
+            <span class="step-number">STEP 3</span>
+            <h2 id="ready-title">Your picture is ready</h2>
+            <p>Anna's sample policies and the details you reviewed are ready to explore.</p>
+            <a class="button" href="index.html">Go to dashboard <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <nav class="mobile-tabs" aria-label="Primary navigation">
+    <a href="index.html"><i data-lucide="house" aria-hidden="true"></i><span>Home</span></a>
+    <a href="coverage.html"><i data-lucide="shield-check" aria-hidden="true"></i><span>Coverage</span></a>
+    <a class="active" href="policies.html" aria-current="page"><i data-lucide="files" aria-hidden="true"></i><span>Policies</span></a>
+    <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
+    <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask</span></a>
+  </nav>
+</body>
+</html>
