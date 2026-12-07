@@ -1,4 +1,4 @@
-const CACHE_NAME = "sicherli-pwa-v1";
+const CACHE_NAME = "sicherli-pwa-v2";
 const APP_SHELL = [
   "index.html",
   "coverage.html",
@@ -11,6 +11,7 @@ const APP_SHELL = [
   "notifications.html",
   "manifest.json",
   "pages.css",
+  "app-shell.css",
   "auth.js",
   "terms.js",
   "coverage.js",
@@ -41,9 +42,13 @@ self.addEventListener("install", event => {
     await cache.addAll(APP_SHELL.map(path => new URL(path, self.registration.scope)));
 
     for (const [source, destination] of REMOTE_ASSETS) {
-      const response = await fetch(source, { mode: "cors" });
-      if (!response.ok) throw new Error(`Could not cache offline dependency: ${source} (${response.status}).`);
-      await cache.put(new URL(destination, self.registration.scope), response);
+      try {
+        const response = await fetch(source, { mode: "cors" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        await cache.put(new URL(destination, self.registration.scope), response);
+      } catch (error) {
+        console.warn(`Could not cache optional offline dependency ${source}:`, error);
+      }
     }
 
     await self.skipWaiting();

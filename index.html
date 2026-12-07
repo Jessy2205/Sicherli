@@ -276,6 +276,7 @@
     .auth-pending { visibility: hidden; }
   </style>
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="app-shell.css">
   <script src="auth.js" defer></script>
   <script src="terms.js" defer></script>
   <script src="coverage.js" defer></script>
@@ -342,6 +343,26 @@
             </a>
           </div>
         </article>
+        <div class="m-only">
+          <nav class="quick-actions" aria-label="Quick actions">
+            <a class="quick-action" href="onboarding.html"><span class="qa-icon"><i data-lucide="camera" aria-hidden="true"></i></span>Snap a policy</a>
+            <a class="quick-action" href="onboarding.html"><span class="qa-icon"><i data-lucide="credit-card" aria-hidden="true"></i></span>Add a card</a>
+            <a class="quick-action" href="claims.html"><span class="qa-icon"><i data-lucide="receipt" aria-hidden="true"></i></span>File a claim</a>
+            <a class="quick-action" href="ask.html"><span class="qa-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span>Ask Sicherli</a>
+          </nav>
+          <div class="m-section-head"><h2>For you</h2><a href="notifications.html">See all</a></div>
+          <div class="foryou">
+            <a href="coverage.html"><span class="fy-icon fy-orange"><i data-lucide="copy" aria-hidden="true"></i></span><span><strong>Save CHF 159 / year</strong><small>Alpenschutz and Mastercard Gold cover the same trip risks</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
+            <a href="claims.html"><span class="fy-icon fy-green"><i data-lucide="luggage" aria-hidden="true"></i></span><span><strong>Claim up to CHF 1,000</strong><small>Delayed luggage, Zurich–Lisbon: your card pays</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
+            <a href="coverage.html"><span class="fy-icon fy-red"><i data-lucide="mountain-snow" aria-hidden="true"></i></span><span><strong>Ski trip in January</strong><small>Check your search &amp; rescue cover before you go</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
+          </div>
+          <div class="m-section-head"><h2>Your wallet</h2><a href="policies.html">All policies</a></div>
+          <div class="wallet" aria-label="Your policies and cards">
+            <a class="wallet-card wc-teal" href="policies.html"><span class="wc-top">ALPENSCHUTZ <i data-lucide="plane" aria-hidden="true"></i></span><span><strong>Travel insurance</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000</small></span><span class="wc-foot"><span>CHF 159 / year</span><span class="wc-tag">Overlap</span></span></a>
+            <a class="wallet-card wc-gold" href="policies.html"><span class="wc-top">MASTERCARD <i data-lucide="credit-card" aria-hidden="true"></i></span><span><strong>Gold card benefits</strong><small>Cancellation CHF 20,000 · Luggage CHF 5,000</small></span><span class="wc-foot"><span>Included with card</span><span class="wc-tag">Claim open</span></span></a>
+            <a class="wallet-card wc-navy" href="policies.html"><span class="wc-top">AXA <i data-lucide="house" aria-hidden="true"></i></span><span><strong>Household &amp; liability</strong><small>Contents CHF 80,000 · Liability CHF 5 m</small></span><span class="wc-foot"><span>CHF 320 / year</span><span class="wc-tag">Covered</span></span></a>
+          </div>
+        </div>
         <article class="card dashboard-alert" role="note">
           <div class="alert-icon" aria-hidden="true"><i data-lucide="triangle-alert"></i></div>
           <div class="dashboard-alert-copy"><strong>Ski trip in January: rescue cover check</strong><p>Alpenschutz lists search &amp; rescue cover up to CHF 20,000. Check the policy conditions for your trip.</p></div>

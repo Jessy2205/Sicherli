@@ -8,7 +8,7 @@
     return;
   }
 
-  const formatter = new Intl.NumberFormat("en-CH");
+  const formatter = new Intl.NumberFormat("en-US");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     counter.textContent = formatter.format(target);
     return;
