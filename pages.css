@@ -1,3 +1,9 @@
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-400.ttf") format("truetype"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/inter-500.ttf") format("truetype"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter-600.ttf") format("truetype"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/inter-700.ttf") format("truetype"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/inter-800.ttf") format("truetype"); }
+
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #22336B;
@@ -606,7 +612,7 @@ td { padding: 14px 10px; font-size: 14px; }
   .step-actions { flex-direction: column-reverse; }
 }
 
-.app > main { min-width: 0; }
+.app > main { min-width: 0; animation: screen-enter .3s ease both; }
 .topbar > span, .topbar-actions, .welcome > div, .policy-copy, .dashboard-alert-copy, .term-card-header h2 { min-width: 0; }
 .term-card-header h2 { overflow-wrap: normal; word-break: normal; hyphens: none; }
 .card { animation: card-fade-in .28s ease both; }
@@ -622,6 +628,52 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 3px;
 }
 .mobile-tabs a:focus-visible { outline-offset: -2px; }
+.app { position: relative; }
+.notification-button { position: relative; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; color: #66738A; text-decoration: none; transition: background-color .18s ease, color .18s ease; }
+.notification-button:hover, .notification-button:focus-visible { color: var(--blue); background: #EDF3FF; }
+.notification-button svg, .notification-button .lucide { width: 20px; height: 20px; }
+.notification-badge { position: absolute; top: 0; right: 0; display: grid; min-width: 17px; height: 17px; place-items: center; padding: 0 4px; border: 2px solid #fff; border-radius: 999px; color: #fff; background: #C0392B; font-size: 10px; font-weight: 750; line-height: 1; }
+.mobile-fab { display: none; }
+.notification-list { display: grid; gap: 10px; }
+.notification-item { position: relative; display: grid; min-width: 0; grid-template-columns: 42px minmax(0, 1fr) 16px; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; color: var(--navy); background: #fff; box-shadow: var(--card-shadow); text-decoration: none; transition: transform .16s ease, background-color .16s ease; }
+.notification-item:active, .hero-tile:active, .coverage-tile:active { transform: scale(.98); background-color: #F3F6FC; }
+.mobile-fab:active, .button:active { transform: scale(.98); background-color: #2458B9; }
+.notification-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; color: var(--blue); background: #EDF3FF; }
+.notification-icon.success { color: var(--green); background: #EAF5EE; }
+.notification-icon.warning { color: var(--orange); background: #FFF2E5; }
+.notification-item strong { display: block; font-size: 15px; line-height: 1.4; }
+.notification-item small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+.notification-chevron { color: #8792A5; font-size: 24px; }
+.claim-status-card { margin-top: 14px; }
+.claim-status-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.claim-status-title h2 { margin: 0; }
+.claim-paid { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border: 1px solid #D4E9DC; border-radius: 12px; color: var(--green); background: #F1FAF5; }
+.claim-paid strong { font-size: 17px; }
+.claim-paid small { display: block; color: #526B5D; font-size: 12px; }
+.claim-paid-icon { position: relative; display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: var(--green); animation: paid-pop .45s ease-out both; }
+.claim-paid-icon::after { position: absolute; inset: -3px; border-radius: 50%; background: radial-gradient(circle, #2E7D4F22 0 2px, transparent 3px) 0 0 / 11px 11px; content: ""; animation: paid-confetti .8s ease-out both; }
+.claim-status-timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; }
+.claim-status-timeline li { position: relative; display: grid; justify-items: center; gap: 6px; color: var(--muted); font-size: 12px; text-align: center; }
+.claim-status-timeline li:not(:last-child)::after { position: absolute; top: 10px; left: calc(50% + 15px); width: calc(100% - 30px); height: 2px; background: #A8D4B8; content: ""; }
+.claim-status-dot { z-index: 1; width: 20px; height: 20px; border: 2px solid #A8D4B8; border-radius: 50%; background: #EAF5EE; }
+.claim-status-timeline li:last-child .claim-status-dot { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 4px #2E7D4F18; }
+.trip-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.trip-form .field:first-child { grid-column: 1 / -1; }
+.trip-checklist { display: grid; gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+.trip-check-item { display: grid; min-width: 0; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.trip-check-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; }
+.trip-check-item.covered .trip-check-icon { color: var(--green); background: #EAF5EE; }
+.trip-check-item.overlap .trip-check-icon { color: var(--orange); background: #FFF2E5; }
+.trip-check-item.gap .trip-check-icon { color: var(--red); background: #FDEDEC; }
+.trip-check-item small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+.trip-check-badge { font-size: 12px; font-weight: 700; }
+.page-enter { animation: screen-enter .3s ease both; }
+.hero-value-line { margin-top: 8px !important; color: #E1E9FF !important; font-size: 14px !important; font-weight: 600; }
+.hero-tile, .coverage-tile { position: relative; }
+.hero-tile { padding-right: 42px; }
+.hero-tile::after, .coverage-tile::after { position: absolute; right: 15px; top: 50%; color: currentColor; content: "›"; font-size: 26px; font-weight: 400; line-height: 1; transform: translateY(-50%); }
+.hero-tile:active { background-color: #FFFFFF30; transform: scale(.98); }
+.coverage-tile:active { transform: scale(.98); }
 .policy-file-field { position: relative; }
 .policy-file-input {
   position: absolute;
@@ -669,3 +721,37 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     transition-duration: .01ms !important;
   }
 }
+
+@media (max-width: 767px) {
+  .app { display: block; }
+  .sidebar { min-height: calc(60px + env(safe-area-inset-top)); padding-top: calc(12px + env(safe-area-inset-top)); }
+  main { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
+  .topbar { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 16px; z-index: 5; margin: 0; }
+  .topbar > span { display: none; }
+  .topbar-actions { gap: 5px; }
+  .mobile-tabs { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .demo-pill { min-height: 26px; padding: 3px 9px; font-size: 11px; }
+  .demo-pill { font-size: 0; }
+  .demo-pill::before { content: "Demo"; font-size: 11px; }
+  .mobile-fab { position: fixed; right: 18px; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 19; display: grid; width: 56px; height: 56px; place-items: center; border: 0; border-radius: 50%; color: #fff; background: var(--blue); box-shadow: 0 8px 22px #22336B40; text-decoration: none; transition: transform .16s ease, background-color .16s ease; }
+  .mobile-fab svg, .mobile-fab .lucide { width: 25px; height: 25px; }
+  .dashboard-hero .button.secondary { display: none; }
+  .hero-tile::after { right: 12px; }
+  .coverage-tile::after { right: 14px; }
+  .page-enter { animation-name: screen-enter-mobile; }
+  .app > main { animation-name: screen-enter-mobile; }
+  .mobile-tabs a:active { transform: scale(.98); background-color: #F3F6FC; }
+}
+
+@media (max-width: 560px) {
+  .trip-form { grid-template-columns: 1fr; }
+  .trip-form .field:first-child { grid-column: auto; }
+  .trip-check-item { grid-template-columns: 36px minmax(0, 1fr); }
+  .trip-check-badge { grid-column: 2; }
+  .claim-status-timeline li { font-size: 11px; }
+}
+
+@keyframes screen-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes screen-enter-mobile { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes paid-pop { from { opacity: 0; transform: scale(.65); } 70% { transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes paid-confetti { from { opacity: 1; transform: scale(.5); } to { opacity: 0; transform: scale(1.7); } }

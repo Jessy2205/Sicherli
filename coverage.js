@@ -499,6 +499,7 @@
   renderCoverageData(savedPolicies, []);
 
   let previouslyFocused = null;
+  let sheetDragStart = null;
 
   function closePanel() {
     panel.hidden = true;
@@ -589,6 +590,17 @@
     window.lucide?.createIcons();
     closeButton.focus();
   }
+
+  panel.addEventListener("pointerdown", event => {
+    if (!window.matchMedia("(max-width: 767px)").matches || event.clientY - panel.getBoundingClientRect().top > 40) return;
+    sheetDragStart = event.clientY;
+    panel.setPointerCapture(event.pointerId);
+  });
+  panel.addEventListener("pointerup", event => {
+    if (sheetDragStart !== null && event.clientY - sheetDragStart > 72) closePanel();
+    sheetDragStart = null;
+  });
+  panel.addEventListener("pointercancel", () => { sheetDragStart = null; });
 
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element)) return;

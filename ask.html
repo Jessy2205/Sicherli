@@ -2,12 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#22336B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Sicherli — Ask Sicherli</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
   <link rel="stylesheet" href="pages.css">
-  <script src="https://unpkg.com/lucide@0.468.0" defer></script>
+  <script src="vendor/lucide-0.468.0.min.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="icons.js" defer></script>
+  <script src="pwa.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -28,7 +34,7 @@
       <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>
     <main>
-      <header class="topbar"><span>My insurance / <strong>Ask Sicherli</strong></span><div class="topbar-actions"><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
+      <header class="topbar"><span>My insurance / <strong>Ask Sicherli</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
       <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p class="subtitle">Explore a real-life question and see what details to verify.</p></div></div>
       <div class="card chat">
         <div class="chat-heading"><div class="brand-mark" aria-hidden="true"><i data-lucide="sparkles"></i></div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>

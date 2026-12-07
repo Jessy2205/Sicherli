@@ -2,12 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#22336B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Sicherli — Claims</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
   <link rel="stylesheet" href="pages.css">
-  <script src="https://unpkg.com/lucide@0.468.0" defer></script>
+  <script src="vendor/lucide-0.468.0.min.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="icons.js" defer></script>
+  <script src="pwa.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -28,7 +34,7 @@
       <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>
     <main>
-      <header class="topbar"><span>My insurance / <strong>Claims</strong></span><div class="topbar-actions"><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
+      <header class="topbar"><span>My insurance / <strong>Claims</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
       <div class="welcome"><div><div class="eyebrow">SUPPORT WHEN YOU NEED IT</div><h1>Claims</h1><p class="subtitle">See what you may need and prepare a sample claim.</p></div></div>
       <article class="card panel claim-card">
         <div class="heading"><div><h2>Delayed luggage</h2><p>Example claim · Mastercard Gold</p></div></div>
@@ -55,6 +61,15 @@
           <div><strong>Claim prepared – we handle it with your mandate</strong><span>Demo only — no claim is sent and no mandate is created.</span></div>
         </div>
         <p class="claim-note">Coverage limits and eligibility depend on your card terms and trip conditions. Keep your original documents and verify the requirements with the provider.</p>
+      </article>
+      <article class="card panel claim-status-card" aria-labelledby="paid-claim-title">
+        <div class="claim-status-title"><div><h2 id="paid-claim-title">Recent claim</h2><p class="subtitle">Delayed luggage · Zurich–Lisbon · Demo status</p></div><span class="badge covered">Paid</span></div>
+        <ol class="claim-status-timeline" aria-label="Claim status: submitted, in review, paid">
+          <li><span class="claim-status-dot"></span><strong>Submitted</strong></li>
+          <li><span class="claim-status-dot"></span><strong>In review</strong></li>
+          <li><span class="claim-status-dot"></span><strong>Paid</strong></li>
+        </ol>
+        <div class="claim-paid"><span class="claim-paid-icon"><i data-lucide="check" aria-hidden="true"></i></span><div><strong>Paid CHF 840</strong><small>Illustrative demo claim · no payment was made</small></div></div>
       </article>
     </main>
   </div>
