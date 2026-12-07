@@ -117,6 +117,15 @@
     <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
     <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask</span></a>
   </nav>
+  <dialog class="policy-delete-dialog" id="policy-delete-dialog" aria-labelledby="delete-policy-title" aria-describedby="delete-policy-message">
+    <h2 id="delete-policy-title">Delete policy?</h2>
+    <p id="delete-policy-message">Are you sure you want to delete this policy? This action cannot be undone.</p>
+    <p class="policy-delete-error" id="delete-policy-error" role="alert" hidden></p>
+    <div class="policy-delete-actions">
+      <button class="button secondary" id="cancel-policy-delete" type="button">Cancel</button>
+      <button class="button policy-delete-confirm" id="confirm-policy-delete" type="button">Delete policy</button>
+    </div>
+  </dialog>
   <script src="vendor/pdf.min.js"></script>
   <script src="vendor/tesseract.min.js"></script>
   <script>
@@ -128,10 +137,17 @@
     const recognizedText = document.getElementById("recognized-text");
     const policyList = document.getElementById("policy-list");
     const policyCount = document.getElementById("policy-count");
+    const deletePolicyDialog = document.getElementById("policy-delete-dialog");
+    const deletePolicyMessage = document.getElementById("delete-policy-message");
+    const deletePolicyError = document.getElementById("delete-policy-error");
+    const cancelPolicyDelete = document.getElementById("cancel-policy-delete");
+    const confirmPolicyDelete = document.getElementById("confirm-policy-delete");
     const policyUsername = sessionStorage.getItem("sicherli-session-v1") || "";
     const storageKey = `sicherli-local-policies-v1-${encodeURIComponent(policyUsername.toLowerCase())}`;
     const maxFileSize = 20 * 1024 * 1024;
     const maxPages = 80;
+    let pendingDeletePolicy = null;
+    let pendingDeleteRow = null;
 
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
@@ -293,7 +309,7 @@
 
     function renderPolicy(policy) {
       const row = document.createElement("div");
-      row.className = "policy";
+      row.className = "policy user-added-policy";
       const mark = document.createElement("i");
       mark.className = "provider";
       mark.textContent = policy.provider.slice(0, 3).toUpperCase();
@@ -310,7 +326,20 @@
       price.textContent = policy.premium !== null && policy.premium !== ""
         ? `CHF ${Number(policy.premium).toLocaleString("en-CH")} / yr`
         : "Premium not added";
-      row.append(mark, details, price);
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "policy-delete-button";
+      deleteButton.type = "button";
+      deleteButton.textContent = "×";
+      deleteButton.setAttribute("aria-label", `Delete ${policy.provider} ${policy.type}`);
+      deleteButton.addEventListener("click", () => {
+        pendingDeletePolicy = policy;
+        pendingDeleteRow = row;
+        deletePolicyMessage.textContent = `Are you sure you want to delete ${policy.provider} — ${policy.type}? This action cannot be undone.`;
+        deletePolicyError.hidden = true;
+        deletePolicyError.textContent = "";
+        deletePolicyDialog.showModal();
+      });
+      row.append(mark, details, price, deleteButton);
       policyList.append(row);
     }
 
@@ -338,6 +367,37 @@
     const savedPolicies = readSavedPolicies();
     savedPolicies.forEach(renderPolicy);
     policyCount.textContent = `${3 + savedPolicies.length} policies and cards`;
+
+    cancelPolicyDelete.addEventListener("click", () => deletePolicyDialog.close());
+    deletePolicyDialog.addEventListener("close", () => {
+      pendingDeletePolicy = null;
+      pendingDeleteRow = null;
+    });
+    confirmPolicyDelete.addEventListener("click", () => {
+      const policyIndex = savedPolicies.indexOf(pendingDeletePolicy);
+      if (policyIndex < 0 || !pendingDeleteRow) {
+        console.error("Could not find the policy selected for deletion.");
+        deletePolicyError.textContent = "This policy could not be found. Close this message and try again.";
+        deletePolicyError.hidden = false;
+        return;
+      }
+
+      const updatedPolicies = savedPolicies.filter((_, index) => index !== policyIndex);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(updatedPolicies));
+      } catch (error) {
+        console.error("Could not delete saved policy details from this browser:", error);
+        deletePolicyError.textContent = "Could not delete this policy from this browser. Check available storage and try again.";
+        deletePolicyError.hidden = false;
+        return;
+      }
+
+      savedPolicies.splice(policyIndex, 1);
+      pendingDeleteRow.remove();
+      policyCount.textContent = `${3 + savedPolicies.length} policies and cards`;
+      setStatus("Policy deleted.", "success");
+      deletePolicyDialog.close();
+    });
 
     pdfInput.addEventListener("change", async () => {
       reviewForm.hidden = true;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "sicherli-pwa-v7";
+const CACHE_NAME = "sicherli-pwa-v9";
 const APP_SHELL = [
   "index.html",
   "coverage.html",
@@ -47,7 +47,12 @@ const REMOTE_ASSETS = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL.map(path => new URL(path, self.registration.scope)));
+    for (const path of APP_SHELL) {
+      const request = new URL(path, self.registration.scope);
+      const response = await fetch(request, { cache: "reload" });
+      if (!response.ok) throw new Error(`Could not cache app asset ${path}: HTTP ${response.status}`);
+      await cache.put(request, response);
+    }
 
     for (const [source, destination] of REMOTE_ASSETS) {
       try {

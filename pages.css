@@ -189,6 +189,18 @@ tbody tr:last-child td { border-bottom: 0; }
 .recognized-text { margin: 0 0 12px; color: #51677f; font-size: 11px; }
 .recognized-text summary { cursor: pointer; font-weight: 650; }
 .recognized-text pre { max-height: 220px; overflow: auto; margin: 8px 0 0; padding: 10px; border-radius: 8px; background: #F8FAFD; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.policy-list .policy.user-added-policy { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.policy-list .policy.user-added-policy .price { grid-column: 2 / -1; }
+.policy-delete-button { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 12px; color: #647990; background: transparent; font: inherit; font-size: 27px; line-height: 1; cursor: pointer; }
+.policy-delete-button:hover, .policy-delete-button:focus-visible { color: #a32121; background: #fff1f0; }
+.policy-delete-dialog { width: min(420px, calc(100vw - 32px)); max-width: calc(100vw - 32px); margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: 18px; color: var(--navy); background: #fff; box-shadow: 0 15px 55px #10274430; }
+.policy-delete-dialog::backdrop { background: #12284780; }
+.policy-delete-dialog h2 { margin: 0 0 8px; font-size: 18px; }
+.policy-delete-dialog p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.policy-delete-dialog .policy-delete-error { margin-top: 12px; color: var(--red); }
+.policy-delete-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.policy-delete-confirm { background: #b42318; }
+.policy-delete-confirm:hover { background: #901c13; }
 .review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
 .review-grid .full { grid-column: 1 / -1; }
 .upload-section .button { margin-top: 2px; }
