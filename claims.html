@@ -37,15 +37,22 @@
           <span class="claim-route">Delayed baggage on your trip</span>
         </div>
         <p class="claim-benefit">Your Mastercard Gold covers up to CHF 1,000</p>
+        <ol class="claim-timeline" id="claim-timeline" aria-label="Claim preparation timeline">
+          <li class="complete"><span class="timeline-marker"><i data-lucide="plane" aria-hidden="true"></i></span><span class="timeline-copy"><strong>Flight delayed</strong><small>Zurich–Lisbon</small></span></li>
+          <li class="complete"><span class="timeline-marker"><i data-lucide="file-check-2" aria-hidden="true"></i></span><span class="timeline-copy"><strong>Report filed</strong><small>Property Irregularity Report</small></span></li>
+          <li class="current"><span class="timeline-marker"><i data-lucide="files" aria-hidden="true"></i></span><span class="timeline-copy"><strong>Documents</strong><small>Gather your proof and receipts</small></span></li>
+          <li class="upcoming" data-claim-sent-step><span class="timeline-marker"><i data-lucide="send" aria-hidden="true"></i></span><span class="timeline-copy"><strong>Claim sent</strong><small data-claim-step-note>Ready after your review</small></span></li>
+        </ol>
         <h3>Checklist</h3>
         <ul class="claim-checklist">
           <li><label><input type="checkbox"> Boarding pass</label></li>
           <li><label><input type="checkbox"> Property Irregularity Report (PIR)</label></li>
           <li><label><input type="checkbox"> Receipts for essential purchases</label></li>
         </ul>
-        <button class="button" type="button" id="file-claim">File claim</button>
+        <button class="button" type="button" id="file-claim">File it for me <i data-lucide="arrow-right" aria-hidden="true"></i></button>
         <div class="claim-success" id="claim-success" role="status" aria-live="polite" hidden>
-          <strong>Claim prepared – we'll handle it for a 15–20% success fee</strong>
+          <span class="claim-success-icon"><i data-lucide="circle-check" aria-hidden="true"></i></span>
+          <div><strong>Claim prepared – we handle it with your mandate</strong><span>Demo only — no claim is sent and no mandate is created.</span></div>
         </div>
         <p class="claim-note">Coverage limits and eligibility depend on your card terms and trip conditions. Keep your original documents and verify the requirements with the provider.</p>
       </article>
@@ -61,11 +68,17 @@
   <script>
     const fileClaimButton = document.getElementById("file-claim");
     const claimSuccess = document.getElementById("claim-success");
+    const claimSentStep = document.querySelector("[data-claim-sent-step]");
+    const claimStepNote = document.querySelector("[data-claim-step-note]");
 
     fileClaimButton.addEventListener("click", () => {
       claimSuccess.hidden = false;
       fileClaimButton.disabled = true;
       fileClaimButton.textContent = "Claim prepared";
+      claimSentStep.classList.remove("upcoming");
+      claimSentStep.classList.add("demo-complete");
+      claimStepNote.textContent = "Demo prepared · not actually sent";
+      window.lucide?.createIcons();
     });
   </script>
 </body>

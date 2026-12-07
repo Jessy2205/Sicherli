@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "mastercard-gold-demo",
+    "provider": "Mastercard",
+    "product": "Mastercard Gold",
+    "type": "Credit card",
+    "edition": "Demo edition",
+    "last_checked": "2026-12-07",
+    "status": "Verified",
+    "hash": null,
+    "demo": true,
+    "covers": ["trip-cancellation", "luggage", "delayed-luggage"]
+  },
+  {
+    "id": "alpenschutz-travel-demo",
+    "provider": "Alpenschutz",
+    "product": "Alpenschutz Travel Jahresschutz Plus",
+    "type": "Travel",
+    "edition": "Demo edition",
+    "last_checked": "2026-12-07",
+    "status": "New edition – in review",
+    "hash": null,
+    "demo": true,
+    "covers": ["trip-cancellation", "luggage", "delayed-luggage", "search-rescue"]
+  },
+  {
+    "id": "axa-household-demo",
+    "provider": "AXA",
+    "product": "AXA Household & Liability",
+    "type": "Household",
+    "edition": "Demo edition",
+    "last_checked": "2026-12-07",
+    "status": "Verified",
+    "hash": null,
+    "demo": true,
+    "covers": ["home-contents", "personal-liability"]
+  },
+  {
+    "id": "northstar-travel-demo",
+    "provider": "Northstar Demo",
+    "product": "Northstar Travel Cover",
+    "type": "Travel",
+    "edition": "Demo edition",
+    "last_checked": "2026-12-07",
+    "status": "New edition – in review",
+    "hash": null,
+    "demo": true,
+    "covers": ["trip-cancellation", "travel-medical"]
+  },
+  {
+    "id": "luma-household-demo",
+    "provider": "Luma Demo",
+    "product": "Luma Household Protect",
+    "type": "Household",
+    "edition": "Demo edition",
+    "last_checked": "2026-12-07",
+    "status": "Verified",
+    "hash": null,
+    "demo": true,
+    "covers": ["home-contents"]
+  },
+  {
+    "id": "cardia-premium-demo",
+    "provider": "Cardia Demo",
+    "product": "Cardia Premium Benefits",
+    "type": "Credit card",
+    "edition": "Demo edition",
+    "last_checked": "2026-12-07",
+    "status": "New edition – in review",
+    "hash": null,
+    "demo": true,
+    "covers": ["luggage", "rental-car-excess"]
+  }
+]

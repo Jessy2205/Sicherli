@@ -69,11 +69,18 @@
 
       const actions = document.createElement("div");
       actions.className = "term-actions";
-      actions.append(
-        createLink(term.pdf_url, "Open PDF"),
-        createLink(term.source_url, "Official source", true)
-      );
-      card.append(header, provider, details, actions);
+      if (term.pdf_url) actions.append(createLink(term.pdf_url, "Open PDF"));
+      if (term.source_url) actions.append(createLink(term.source_url, "Official source", true));
+      const demoNote = document.createElement("p");
+      demoNote.className = "term-document-note";
+      demoNote.textContent = term.demo
+        ? "Demo record · illustrative only"
+        : !term.pdf_url && !term.source_url
+          ? "No provider document attached"
+          : "";
+      card.append(header, provider, details);
+      if (demoNote.textContent) card.append(demoNote);
+      if (actions.childElementCount) card.append(actions);
       return card;
     });
     list.replaceChildren(...cards);

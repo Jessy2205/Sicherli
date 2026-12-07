@@ -392,13 +392,15 @@
           : risk.gapSource || "No matching cover found"));
         const librarySources = termSourcesByRisk.get(risk.key) || [];
         librarySources.forEach(term => {
-          const link = document.createElement("a");
-          link.className = "term-source-link";
-          link.href = term.pdf_url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = `Source: ${term.product}, edition ${term.edition}`;
-          sourceCell.append(document.createElement("br"), link);
+          const source = term.pdf_url ? document.createElement("a") : document.createElement("span");
+          source.className = term.pdf_url ? "term-source-link" : "term-source-note";
+          source.textContent = `Source: ${term.product}, edition ${term.edition}${term.pdf_url ? "" : " · PDF not attached"}`;
+          if (term.pdf_url) {
+            source.href = term.pdf_url;
+            source.target = "_blank";
+            source.rel = "noopener noreferrer";
+          }
+          sourceCell.append(document.createElement("br"), source);
         });
 
         const statusCell = document.createElement("td");

@@ -29,6 +29,7 @@
   ]);
 
   function resolvePdfPath(value) {
+    if (value === undefined || value === null || value === "") return null;
     if (typeof value !== "string" || !value.trim()) {
       throw new Error("Every terms document needs a PDF path.");
     }
@@ -46,6 +47,7 @@
   }
 
   function resolveSourceUrl(value) {
+    if (value === undefined || value === null || value === "") return null;
     if (typeof value !== "string" || !value.trim()) {
       throw new Error("Every terms document needs an official source URL.");
     }
@@ -102,6 +104,9 @@
       if (!type) {
         throw new Error(`Document ${index + 1} has an unsupported type.`);
       }
+      if (document.demo !== undefined && typeof document.demo !== "boolean") {
+        throw new Error(`Document ${index + 1}: demo must be true or false.`);
+      }
       return {
         provider: document.provider.trim(),
         product: document.product.trim(),
@@ -111,7 +116,8 @@
         status: resolveStatus(document.status),
         pdf_url: resolvePdfPath(document.pdf || document.file),
         source_url: resolveSourceUrl(document.source_url),
-        covers: resolveCoveredRisks(document.covers ?? document.risks, index)
+        covers: resolveCoveredRisks(document.covers ?? document.risks, index),
+        demo: document.demo === true
       };
     });
   }

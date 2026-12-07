@@ -224,6 +224,9 @@ def main() -> None:
 
     latest_by_source: dict[str, int] = {}
     for index, entry in enumerate(entries):
+        if entry.get("source_url") is None or entry.get("source_url") == "":
+            print(f"Skipping source check for {safe_product(entry)}: no source_url is attached.")
+            continue
         try:
             source_url = validate_source_url(entry.get("source_url"))
         except ValueError as error:

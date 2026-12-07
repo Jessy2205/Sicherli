@@ -104,7 +104,12 @@ tbody tr:last-child td { border-bottom: 0; }
 .claim-checklist label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
 .claim-checklist input { width: 15px; height: 15px; accent-color: var(--blue); }
 .claim-success { margin-top: 14px; padding: 14px; border: 1px solid #dcebe4; border-radius: 9px; color: #176444; background: #f1faf5; font-size: 11px; line-height: 1.6; }
+.claim-success { display: flex; align-items: flex-start; gap: 12px; }
+.claim-success[hidden] { display: none; }
 .claim-success strong { display: block; margin-bottom: 4px; }
+.claim-success span { display: block; }
+.claim-success-icon { display: grid !important; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: var(--green); background: #DDF0E4; }
+.claim-success-icon svg, .claim-success-icon .lucide { width: 21px; height: 21px; }
 .claim-note { margin: 14px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .coverage-groups { display: grid; gap: 24px; }
 .coverage-group-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -134,6 +139,20 @@ tbody tr:last-child td { border-bottom: 0; }
 .clause-source { border-radius: 14px; }
 .clause-action { width: 100%; margin-top: 22px; }
 .clause-action[hidden] { display: none; }
+.claim-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 24px; padding: 0; list-style: none; }
+.claim-timeline li { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 9px; padding: 0 8px; text-align: center; }
+.claim-timeline li:not(:last-child)::after { position: absolute; top: 21px; left: calc(50% + 24px); width: calc(100% - 40px); height: 2px; background: #E1E6EF; content: ""; }
+.claim-timeline li.complete:not(:last-child)::after { background: #74B68F; }
+.timeline-marker { z-index: 1; display: grid; width: 44px; height: 44px; place-items: center; border: 2px solid #DCE3EF; border-radius: 50%; color: #8792A5; background: #fff; }
+.timeline-marker svg, .timeline-marker .lucide { width: 20px; height: 20px; }
+.claim-timeline li.complete .timeline-marker { border-color: #A8D4B8; color: var(--green); background: #EAF5EE; }
+.claim-timeline li.current .timeline-marker { border-color: var(--blue); color: var(--blue); background: #EDF3FF; box-shadow: 0 0 0 4px #2D66D014; }
+.claim-timeline li.demo-complete .timeline-marker { border-color: #EAC69F; color: #B86B1D; background: #FFF4E8; }
+.timeline-copy { display: grid; gap: 3px; }
+.timeline-copy strong { color: var(--navy); font-size: 14px; }
+.timeline-copy small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.claim-checklist { margin-top: 0; }
+.term-document-note { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 @keyframes clause-slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
 
 @media (max-width: 767px) {
@@ -203,6 +222,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .term-actions .button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .term-source-link { display: inline-block; margin-top: 4px; color: var(--blue); font-size: 8px; text-decoration: none; white-space: normal; }
 .term-source-link:hover { text-decoration: underline; }
+.term-source-note { display: inline-block; margin-top: 4px; color: var(--muted); font-size: 12px; white-space: normal; }
 .terms-empty { grid-column: 1 / -1; margin: 6px 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 .terms-note { margin: 14px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .terms-map-status { margin: 0 0 10px; color: var(--red); font-size: 9px; line-height: 1.5; }
@@ -577,5 +597,10 @@ td { padding: 14px 10px; font-size: 14px; }
   .scan-result-heading { flex-wrap: wrap; }
   .scan-result-heading .badge { margin-left: 56px; }
   .scan-fields { grid-template-columns: 1fr; }
+  .claim-timeline { grid-template-columns: 1fr; gap: 14px; }
+  .claim-timeline li { display: grid; grid-template-columns: 44px minmax(0, 1fr); justify-items: start; gap: 0 12px; padding: 0; text-align: left; }
+  .claim-timeline li:not(:last-child)::after { top: 42px; left: 21px; width: 2px; height: calc(100% - 18px); }
+  .timeline-marker { grid-row: span 2; }
+  .timeline-copy strong, .timeline-copy small { grid-column: 2; }
   .step-actions { flex-direction: column-reverse; }
 }
