@@ -36,8 +36,8 @@
       <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>
     <main>
-      <header class="topbar"><span>My insurance / <strong>Add a policy</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
-      <div class="welcome onboarding-welcome"><div><div class="eyebrow">PICK AND SNAP</div><h1>Add your cover</h1><p class="subtitle">A quick guided demo with Anna's sample travel policy.</p></div></div>
+      <header class="topbar"><span>My insurance / <strong>Add a policy</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
+      <div class="welcome onboarding-welcome"><div><div class="eyebrow">PICK AND SNAP</div><h1>Add your cover</h1><p class="subtitle">Add a policy in under a minute.</p></div></div>
       <section class="card panel onboarding-card" aria-label="Guided policy setup">
         <ol class="onboarding-progress" aria-label="Setup progress">
           <li class="active" data-progress-step="1" aria-current="step"><span>1</span><small>Pick</small></li>
@@ -68,9 +68,9 @@
           <div class="step-actions"><a class="button secondary" href="policies.html">Add policy details instead</a><button class="button" type="button" data-next-step="2">Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
         </section>
         <section class="onboarding-step" data-step="2" aria-labelledby="snap-title" hidden>
-          <div class="step-heading"><span class="step-number">STEP 2</span><h2 id="snap-title">Snap one page</h2><p>Take a sample photo to see how Sicherli makes policy details easier to scan.</p></div>
+          <div class="step-heading"><span class="step-number">STEP 2</span><h2 id="snap-title">Snap one page</h2><p>Snap the first page. Sicherli reads the key details.</p></div>
           <div class="camera-frame">
-            <div class="camera-top"><span><i data-lucide="scan-line" aria-hidden="true"></i> DOCUMENT SCANNER</span><span>DEMO SAMPLE</span></div>
+            <div class="camera-top"><span><i data-lucide="scan-line" aria-hidden="true"></i> DOCUMENT SCANNER</span><span>AUTO-DETECT</span></div>
             <div class="sample-policy-page">
               <div class="sample-policy-brand"><span class="sample-brand-mark">A</span><span>Alpenschutz<small>Reiseversicherung</small></span></div>
               <div class="sample-line sample-line-short"></div><div class="sample-line"></div>
@@ -80,11 +80,11 @@
               <div class="sample-policy-row"><span>Verspätetes Gepäck</span><strong>CHF 500</strong></div>
               <div class="sample-policy-row"><span>Such- &amp; Rettungskosten</span><strong>CHF 20,000</strong></div>
               <div class="sample-line sample-line-short"></div>
-              <span class="sample-policy-stamp">SAMPLE</span>
+              
             </div>
             <div class="scan-overlay" data-scan-overlay hidden><span class="scan-line"></span></div>
           </div>
-          <p class="scan-status" data-scan-status role="status" aria-live="polite">This is a fictional sample page. No camera or file is used.</p>
+          <p class="scan-status" data-scan-status role="status" aria-live="polite">Hold the page flat and tap the shutter.</p>
           <article class="card scan-result" data-scan-result hidden>
             <div class="scan-result-heading"><span class="result-icon"><i data-lucide="file-check-2" aria-hidden="true"></i></span><div><h3>Alpenschutz Travel</h3><p>10 fields read · 1 to check</p></div><span class="badge overlap">Review 1 field</span></div>
             <dl class="scan-fields">
@@ -107,7 +107,7 @@
             <span class="ready-icon"><i data-lucide="party-popper" aria-hidden="true"></i></span>
             <span class="step-number">STEP 3</span>
             <h2 id="ready-title">Your picture is ready</h2>
-            <p>Anna's sample policies and the details you reviewed are ready to explore.</p>
+            <p>Your policies are ready: 1 overlap and 1 gap found.</p>
             <a class="button" href="index.html">Go to dashboard <i data-lucide="arrow-right" aria-hidden="true"></i></a>
           </div>
         </section>

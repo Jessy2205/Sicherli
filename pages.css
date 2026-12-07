@@ -493,8 +493,10 @@ td { padding: 14px 10px; font-size: 14px; }
 .dashboard-hero .eyebrow { color: #DCE7FF; }
 .dashboard-hero h1 { margin: 8px 0; color: #fff; font-size: 32px; }
 .dashboard-hero p { margin: 0; color: #E1E9FF; }
-.dashboard-hero .button.secondary { flex: 0 0 auto; border-color: #FFFFFF55; color: var(--navy); background: #fff; }
-.dashboard-hero .button.secondary:hover { background: #F0F4FF; }
+.dashboard-hero .hero-primary-action { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-color: #fff; color: var(--navy); background: #fff; box-shadow: 0 8px 20px #15285A26; }
+.dashboard-hero .hero-primary-action:hover { border-color: #fff; background: #F0F4FF; }
+.dashboard-hero .hero-primary-action svg { width: 17px; height: 17px; transition: transform .18s ease; }
+.dashboard-hero .hero-primary-action:hover svg { transform: translateX(3px); }
 .hero-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .hero-tile { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; border: 1px solid #FFFFFF30; border-radius: 14px; color: #fff; background: #FFFFFF12; text-decoration: none; transition: background-color .18s ease, transform .18s ease; }
 .hero-tile:hover { color: #fff; background: #FFFFFF22; transform: translateY(-2px); }
@@ -514,6 +516,7 @@ td { padding: 14px 10px; font-size: 14px; }
 @media (max-width: 767px) {
   .dashboard-hero { padding: 20px; }
   .dashboard-hero-heading { flex-direction: column; }
+  .dashboard-hero .hero-primary-action { width: 100%; min-height: 48px; border-radius: 12px; }
 }
 
 @media (max-width: 560px) {
@@ -661,11 +664,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .notification-button:hover, .notification-button:focus-visible { color: var(--blue); background: #EDF3FF; }
 .notification-button svg, .notification-button .lucide { width: 20px; height: 20px; }
 .notification-badge { position: absolute; top: 0; right: 0; display: grid; min-width: 17px; height: 17px; place-items: center; padding: 0 4px; border: 2px solid #fff; border-radius: 999px; color: #fff; background: #C0392B; font-size: 10px; font-weight: 750; line-height: 1; }
-.mobile-fab { display: none; }
 .notification-list { display: grid; gap: 10px; }
 .notification-item { position: relative; display: grid; min-width: 0; grid-template-columns: 42px minmax(0, 1fr) 16px; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; color: var(--navy); background: #fff; box-shadow: var(--card-shadow); text-decoration: none; transition: transform .16s ease, background-color .16s ease; }
 .notification-item:active, .hero-tile:active, .coverage-tile:active { transform: scale(.98); background-color: #F3F6FC; }
-.mobile-fab:active, .button:active { transform: scale(.98); background-color: #2458B9; }
+.button:active { transform: scale(.98); background-color: #2458B9; }
 .notification-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; color: var(--blue); background: #EDF3FF; }
 .notification-icon.success { color: var(--green); background: #EAF5EE; }
 .notification-icon.warning { color: var(--orange); background: #FFF2E5; }
@@ -761,9 +763,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .demo-pill { min-height: 26px; padding: 3px 9px; font-size: 11px; }
   .demo-pill { font-size: 0; }
   .demo-pill::before { content: "Demo"; font-size: 11px; }
-  .mobile-fab { position: fixed; right: 18px; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 19; display: grid; width: 56px; height: 56px; place-items: center; border: 0; border-radius: 50%; color: #fff; background: var(--blue); box-shadow: 0 8px 22px #22336B40; text-decoration: none; transition: transform .16s ease, background-color .16s ease; }
-  .mobile-fab svg, .mobile-fab .lucide { width: 25px; height: 25px; }
-  .dashboard-hero .button.secondary { display: none; }
   .hero-tile::after { right: 12px; }
   .coverage-tile::after { right: 14px; }
   .page-enter { animation-name: screen-enter-mobile; }

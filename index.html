@@ -277,12 +277,14 @@
   </style>
   <link rel="stylesheet" href="pages.css">
   <link rel="stylesheet" href="app-shell.css">
+  <link rel="stylesheet" href="demo-flow.css">
   <script src="auth.js" defer></script>
   <script src="terms.js" defer></script>
   <script src="coverage.js" defer></script>
   <script src="icons.js" defer></script>
   <script src="app.js" defer></script>
   <script src="pwa.js" defer></script>
+  <script src="demo-flow.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -312,7 +314,7 @@
     </aside>
 
     <main>
-      <header class="topbar"><span>My insurance / <strong id="breadcrumb">Dashboard</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
+      <header class="topbar"><span>My insurance / <strong id="breadcrumb">Dashboard</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
 
       <section id="dashboard" class="view active">
         <article class="card dashboard-hero">
@@ -321,12 +323,15 @@
               <div class="eyebrow"><span data-time-greeting>Good morning</span>, <span data-auth-username></span></div>
               <h1>Sicherli found CHF <span data-count-up="1159">0</span> for you</h1>
               <p>Your cover, potential savings and benefits at a glance.</p>
-              <p class="hero-value-line">CHF 159 / year saved + CHF 1,000 claim</p>
+              <p class="hero-value-line">CHF 159 / year to save · CHF 1,000 to claim</p>
             </div>
-            <a class="button secondary" href="onboarding.html"><i data-lucide="plus" aria-hidden="true"></i>Add a policy</a>
+            <a class="button hero-primary-action" href="coverage.html">
+              <span>Review risks</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
           <div class="hero-tiles">
-            <a class="hero-tile hero-tile-overlap" href="coverage.html">
+            <a class="hero-tile hero-tile-overlap" data-flow="overlap" href="coverage.html">
               <span class="hero-tile-icon"><i data-lucide="copy" aria-hidden="true"></i></span>
               <strong data-potential-saving-prefix="Save " data-potential-saving-suffix=" / year">Save CHF 159 / year</strong>
               <span>Potential overlap</span>
@@ -344,6 +349,12 @@
           </div>
         </article>
         <div class="m-only">
+          <div class="m-section-head"><h2>Your wallet</h2><a href="policies.html">All policies</a></div>
+          <div class="wallet" aria-label="Your policies and cards">
+            <a class="wallet-card wc-teal" data-flow="overlap" href="policies.html"><span class="wc-top">ALPENSCHUTZ <i data-lucide="plane" aria-hidden="true"></i></span><span><strong>Travel insurance</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000</small></span><span class="wc-foot"><span>CHF 159 / year</span><span class="wc-tag">Overlap</span></span></a>
+            <a class="wallet-card wc-gold" href="policies.html"><span class="wc-top">MASTERCARD <i data-lucide="credit-card" aria-hidden="true"></i></span><span><strong>Gold card benefits</strong><small>Cancellation CHF 20,000 · Luggage CHF 5,000</small></span><span class="wc-foot"><span>Included with card</span><span class="wc-tag">Claim open</span></span></a>
+            <a class="wallet-card wc-navy" href="policies.html"><span class="wc-top">AXA <i data-lucide="house" aria-hidden="true"></i></span><span><strong>Household &amp; liability</strong><small>Contents CHF 80,000 · Liability CHF 5 m</small></span><span class="wc-foot"><span>CHF 320 / year</span><span class="wc-tag">Covered</span></span></a>
+          </div>
           <nav class="quick-actions" aria-label="Quick actions">
             <a class="quick-action" href="onboarding.html"><span class="qa-icon"><i data-lucide="camera" aria-hidden="true"></i></span>Snap a policy</a>
             <a class="quick-action" href="onboarding.html"><span class="qa-icon"><i data-lucide="credit-card" aria-hidden="true"></i></span>Add a card</a>
@@ -352,15 +363,9 @@
           </nav>
           <div class="m-section-head"><h2>For you</h2><a href="notifications.html">See all</a></div>
           <div class="foryou">
-            <a href="coverage.html"><span class="fy-icon fy-orange"><i data-lucide="copy" aria-hidden="true"></i></span><span><strong>Save CHF 159 / year</strong><small>Alpenschutz and Mastercard Gold cover the same trip risks</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
-            <a href="claims.html"><span class="fy-icon fy-green"><i data-lucide="luggage" aria-hidden="true"></i></span><span><strong>Claim up to CHF 1,000</strong><small>Delayed luggage, Zurich–Lisbon: your card pays</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
-            <a href="coverage.html"><span class="fy-icon fy-red"><i data-lucide="mountain-snow" aria-hidden="true"></i></span><span><strong>Ski trip in January</strong><small>Check your search &amp; rescue cover before you go</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
-          </div>
-          <div class="m-section-head"><h2>Your wallet</h2><a href="policies.html">All policies</a></div>
-          <div class="wallet" aria-label="Your policies and cards">
-            <a class="wallet-card wc-teal" href="policies.html"><span class="wc-top">ALPENSCHUTZ <i data-lucide="plane" aria-hidden="true"></i></span><span><strong>Travel insurance</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000</small></span><span class="wc-foot"><span>CHF 159 / year</span><span class="wc-tag">Overlap</span></span></a>
-            <a class="wallet-card wc-gold" href="policies.html"><span class="wc-top">MASTERCARD <i data-lucide="credit-card" aria-hidden="true"></i></span><span><strong>Gold card benefits</strong><small>Cancellation CHF 20,000 · Luggage CHF 5,000</small></span><span class="wc-foot"><span>Included with card</span><span class="wc-tag">Claim open</span></span></a>
-            <a class="wallet-card wc-navy" href="policies.html"><span class="wc-top">AXA <i data-lucide="house" aria-hidden="true"></i></span><span><strong>Household &amp; liability</strong><small>Contents CHF 80,000 · Liability CHF 5 m</small></span><span class="wc-foot"><span>CHF 320 / year</span><span class="wc-tag">Covered</span></span></a>
+            <a class="fy-item" data-flow="overlap" href="coverage.html"><span class="fy-icon fy-orange"><i data-lucide="copy" aria-hidden="true"></i></span><span><strong>Save CHF 159 / year</strong><small>Alpenschutz + Mastercard cover the same trips</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
+            <a href="claims.html"><span class="fy-icon fy-green"><i data-lucide="luggage" aria-hidden="true"></i></span><span><strong>Claim up to CHF 1,000</strong><small>Delayed luggage · your card pays</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
+            <a href="coverage.html"><span class="fy-icon fy-red"><i data-lucide="mountain-snow" aria-hidden="true"></i></span><span><strong>Ski trip in January</strong><small>Check rescue cover before you go</small></span><span class="fy-chev"><i data-lucide="chevron-right" aria-hidden="true"></i></span></a>
           </div>
         </div>
         <article class="card dashboard-alert" role="note">
@@ -376,7 +381,7 @@
         </div>
         <article class="card panel dashboard-preview">
           <div class="panel-heading">
-            <div><h2>Coverage at a glance</h2><p>Three key risks across your demo policies.</p></div>
+            <div><h2>Coverage at a glance</h2><p>Three key risks across your policies.</p></div>
             <a class="button secondary" href="coverage.html">See full map <i data-lucide="arrow-right" aria-hidden="true"></i></a>
           </div>
           <p class="policy-data-status" data-policy-data-status role="status" hidden></p>
@@ -389,7 +394,7 @@
       </section>
 
       <section id="coverage" class="view">
-        <div class="welcome"><div><div class="eyebrow">YOUR COVER, IN ONE PLACE</div><h1>Coverage map</h1><p>Coverage is shown from the demo policies and the details you saved in this browser.</p></div><a class="button" href="onboarding.html"><i data-lucide="plus" aria-hidden="true"></i>Add a policy</a></div>
+        <div class="welcome"><div><div class="eyebrow">YOUR COVER, IN ONE PLACE</div><h1>Coverage map</h1><p>All your policies and cards, mapped by risk.</p></div><a class="button" href="onboarding.html"><i data-lucide="plus" aria-hidden="true"></i>Add a policy</a></div>
         <div class="filters"><button class="filter active" data-filter="all">All risks</button><button class="filter" data-filter="overlap">Possible overlaps</button><button class="filter" data-filter="gap">Needs a check</button><button class="filter" data-filter="covered">Covered</button></div>
         <article class="card panel">
           <div class="panel-heading"><div><h2>Coverage by risk</h2></div></div>
@@ -409,23 +414,23 @@
       <section id="policies" class="view">
         <div class="welcome"><div><div class="eyebrow">YOUR POLICIES &amp; CARDS</div><h1>My policies</h1><p>Your cover, collected in one simple place.</p></div><a class="button" href="onboarding.html"><i data-lucide="plus" aria-hidden="true"></i>Add a policy</a></div>
         <article class="card panel">
-          <div class="panel-heading"><div><h2>Your cover collection</h2><p id="policy-summary">3 policies and cards · demo plus your saved details</p></div></div>
+          <div class="panel-heading"><div><h2>Your cover collection</h2><p id="policy-summary">3 policies and cards</p></div></div>
           <div class="policy-list" id="policy-list">
             <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; liability insurance</strong><small>Home contents CHF 80,000 · Personal liability CHF 5,000,000</small></div><span class="price">CHF 320 / yr</span></div>
-            <div class="policy"><i class="provider">ALP</i><div class="policy-copy"><strong>Alpenschutz Reiseversicherung Jahresschutz Plus</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000 · Delayed luggage CHF 500 · Search &amp; rescue CHF 20,000 · Rental car excess not covered</small></div><span class="price">CHF 159 / yr</span></div>
+            <div class="policy"><i class="provider">ALP</i><div class="policy-copy"><strong>Alpenschutz Travel Plus</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000 · Delayed luggage CHF 500 · Search &amp; rescue CHF 20,000 · Rental car excess not covered</small></div><span class="price">CHF 159 / yr</span></div>
             <div class="policy"><i class="provider">MC</i><div class="policy-copy"><strong>Mastercard Gold</strong><small>Trip cancellation CHF 20,000 · Luggage CHF 5,000 · Delayed luggage CHF 1,000</small></div><span class="price">Included with card</span></div>
           </div>
         </article>
         <div class="bottom">
-          <article class="card panel"><div><strong>Have a document?</strong><p>Add a PDF or photo. Document analysis isn't enabled in this prototype.</p></div><button class="button secondary small" data-open-add>Add a document</button></article>
+          <article class="card panel"><div><strong>Have a document?</strong><p>Add a PDF or photo and Sicherli reads it for you.</p></div><button class="button secondary small" data-open-add>Add a document</button></article>
           <article class="card panel"><div><strong>Before changing your cover</strong><p>Check notice periods, renewal dates, limits and exclusions with your insurer.</p></div></article>
         </div>
       </section>
 
       <section id="chat" class="view">
-        <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p>Explore a real-life question and see what details to verify.</p></div></div>
+        <div class="welcome"><div><div class="eyebrow">PLAIN-LANGUAGE ANSWERS</div><h1>Ask Sicherli</h1><p>Ask anything about your cover. Answers come from your policies.</p></div></div>
         <div class="card chat">
-          <div class="chat-heading"><div class="brand-mark"><i data-lucide="sparkles" aria-hidden="true"></i></div><div><strong>Your coverage assistant</strong><small>Sample answers based on the demo policies</small></div></div>
+          <div class="chat-heading"><div class="brand-mark"><i data-lucide="sparkles" aria-hidden="true"></i></div><div><strong>Your coverage assistant</strong><small>Answers from your own policies</small></div></div>
           <div class="messages" id="messages"><div class="message">Hi <span data-auth-username></span>! Ask about a trip, rental car or your home contents. I'll point out conditions to verify.</div><div class="suggestions"><button class="suggestion">I'm renting a car in Italy. Am I covered?</button><button class="suggestion">Am I covered for a cancelled trip?</button><button class="suggestion">Is my luggage already insured?</button><button class="suggestion">My luggage was delayed. What does my policy cover?</button><button class="suggestion">Does my insurance cover search and rescue?</button></div></div>
           <form class="chat-form" id="chat-form"><input id="question" aria-label="Ask a coverage question" placeholder="e.g. I'm renting a car in Italy. Am I covered?"><button class="button">Ask <i data-lucide="arrow-right" aria-hidden="true"></i></button></form>
         </div>
@@ -439,7 +444,6 @@
     <a href="claims.html"><i data-lucide="receipt" aria-hidden="true"></i><span>Claims</span></a>
     <a href="ask.html"><i data-lucide="message-circle" aria-hidden="true"></i><span>Ask</span></a>
   </nav>
-  <a class="mobile-fab" href="onboarding.html" aria-label="Add a policy"><i data-lucide="plus" aria-hidden="true"></i></a>
 
   <div class="clause-overlay" data-clause-overlay hidden></div>
   <aside class="clause-panel" data-clause-panel role="dialog" aria-modal="true" aria-labelledby="clause-title" hidden>
@@ -454,7 +458,7 @@
 
   <div class="backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
     <form class="modal" id="add-form">
-      <div class="modal-heading"><div><h2 id="add-title">Add a policy or card</h2><p>Details are kept in this page only. Uploaded documents are not analysed.</p></div><button class="close" type="button" data-close aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button></div>
+      <div class="modal-heading"><div><h2 id="add-title">Add a policy or card</h2><p>Add the basics now; the document can follow later.</p></div><button class="close" type="button" data-close aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button></div>
       <div class="field"><label for="provider">Insurer or card provider</label><input id="provider" name="provider" required placeholder="e.g. Swisscard, AXA, CSS"></div>
       <div class="field"><label for="cover-type">Type of cover</label><select id="cover-type" name="type" required><option value="">Choose a type</option><option>Household insurance</option><option>Personal liability</option><option>Travel insurance</option><option>Health insurance</option><option>Credit card benefits</option><option>Roadside assistance</option><option>Other</option></select></div>
       <div class="field"><label for="premium">Annual premium in CHF (optional)</label><input id="premium" name="premium" type="number" min="0" step="1" placeholder="e.g. 240"></div>
@@ -478,12 +482,12 @@ Kundenservice
 
 [Ort], [Datum]
 
-Betreff: Kündigung der Alpenschutz Reiseversicherung Jahresschutz Plus
+Betreff: Kündigung der Alpenschutz Travel Plus
 Policennummer: [Policennummer]
 
 Sehr geehrte Damen und Herren
 
-Hiermit kündige ich meine Alpenschutz Reiseversicherung Jahresschutz Plus unter Einhaltung der vertraglichen Kündigungsfrist von drei Monaten auf den nächstmöglichen vertraglich zulässigen Termin. Bitte bestätigen Sie mir schriftlich den Kündigungstermin.
+Hiermit kündige ich meine Alpenschutz Travel Plus unter Einhaltung der vertraglichen Kündigungsfrist von drei Monaten auf den nächstmöglichen vertraglich zulässigen Termin. Bitte bestätigen Sie mir schriftlich den Kündigungstermin.
 
 Freundliche Grüsse
 
@@ -554,7 +558,7 @@ Anna [Nachname]</textarea></div>
       document.getElementById("policy-summary").textContent = `${count} policies and cards · demo plus your saved details`;
       form.reset();
       closeModal(form);
-      showToast("Added to this demo overview. The file was not uploaded or analysed.");
+      showToast("Added to your overview.");
     });
 
     document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
@@ -581,26 +585,26 @@ Anna [Nachname]</textarea></div>
       let answer;
       let source;
       if (/car|rental|italy/.test(normalized)) {
-        answer = "The Alpenschutz Reiseversicherung Jahresschutz Plus does not cover rental-car excess. Check the Mastercard Gold terms separately before renting.";
-        source = "Demo source: Alpenschutz policy; Mastercard Gold card terms need verification.";
+        answer = "The Alpenschutz Travel Plus does not cover rental-car excess. Check the Mastercard Gold terms separately before renting.";
+        source = "Source: Alpenschutz policy; Mastercard Gold card terms need verification.";
       } else if (/delayed luggage|delayed baggage|luggage delay|delay/.test(normalized)) {
-        answer = "The Alpenschutz Reiseversicherung Jahresschutz Plus lists delayed-luggage cover up to CHF 500. Check the policy conditions and keep your receipts.";
-        source = "Demo source: Alpenschutz Reiseversicherung Jahresschutz Plus.";
+        answer = "The Alpenschutz Travel Plus lists delayed-luggage cover up to CHF 500. Check the policy conditions and keep your receipts.";
+        source = "Source: Alpenschutz Travel Plus.";
       } else if (/rescue|search|mountain/.test(normalized)) {
-        answer = "The Alpenschutz Reiseversicherung Jahresschutz Plus lists search-and-rescue cover up to CHF 20,000. Check the policy conditions for your trip.";
-        source = "Demo source: Alpenschutz Reiseversicherung Jahresschutz Plus.";
+        answer = "The Alpenschutz Travel Plus lists search-and-rescue cover up to CHF 20,000. Check the policy conditions for your trip.";
+        source = "Source: Alpenschutz Travel Plus.";
       } else if (/luggage|bag|belong/.test(normalized)) {
         answer = "Both Alpenschutz and Mastercard Gold are listed with luggage cover. Alpenschutz covers up to CHF 1,000; Mastercard Gold lists up to CHF 5,000. The possible saving from cancelling Alpenschutz is CHF 159 per year, subject to checking the card terms.";
-        source = "Demo sources: Alpenschutz and Mastercard Gold; sample data only.";
+        source = "Sources: Alpenschutz and Mastercard Gold.";
       } else if (/cancel|trip|travel/.test(normalized)) {
         answer = "Both Alpenschutz and Mastercard Gold are listed with trip-cancellation cover. Alpenschutz covers up to CHF 10,000; Mastercard Gold lists up to CHF 20,000. The possible saving from cancelling Alpenschutz is CHF 159 per year, subject to checking the card terms.";
-        source = "Demo sources: Alpenschutz and Mastercard Gold; sample data only.";
+        source = "Sources: Alpenschutz and Mastercard Gold.";
       } else if (/home|contents|house/.test(normalized)) {
-        answer = "Anna's AXA demo lists home contents up to CHF 80,000 and personal liability up to CHF 5,000,000. Check the actual policy for exclusions and conditions.";
-        source = "Demo source: AXA household and liability insurance.";
+        answer = "Your AXA policy lists home contents up to CHF 80,000 and personal liability up to CHF 5,000,000. Check the actual policy for exclusions and conditions.";
+        source = "Source: AXA household and liability insurance.";
       } else {
-        answer = "I can explore the sample cover in this demo. Try asking about trip cancellation, luggage, delayed luggage, search and rescue, rental-car excess or AXA household and liability cover. Check your exact policy wording and circumstances.";
-        source = "No policy clause was searched in this demo.";
+        answer = "I can answer questions about your cover. Try asking about trip cancellation, luggage, delayed luggage, search and rescue, rental-car excess or AXA household and liability cover. Check your exact policy wording and circumstances.";
+        source = "General answer.";
       }
       const message = addMessage(answer, false);
       const sourceNote = document.createElement("small");

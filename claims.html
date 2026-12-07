@@ -35,10 +35,10 @@
       <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>
     <main>
-      <header class="topbar"><span>My insurance / <strong>Claims</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
-      <div class="welcome"><div><div class="eyebrow">SUPPORT WHEN YOU NEED IT</div><h1>Claims</h1><p class="subtitle">See what you may need and prepare a sample claim.</p></div></div>
+      <header class="topbar"><span>My insurance / <strong>Claims</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
+      <div class="welcome"><div><div class="eyebrow">SUPPORT WHEN YOU NEED IT</div><h1>Claims</h1><p class="subtitle">Get back what your cover owes you.</p></div></div>
       <article class="card panel claim-card">
-        <div class="heading"><div><h2>Delayed luggage</h2><p>Example claim · Mastercard Gold</p></div></div>
+        <div class="heading"><div><h2>Delayed luggage</h2><p>Mastercard Gold · ready to file</p></div></div>
         <div class="claim-summary">
           <strong>Zurich–Lisbon</strong>
           <span class="claim-route">Delayed baggage on your trip</span>
@@ -59,18 +59,18 @@
         <button class="button" type="button" id="file-claim">File it for me <i data-lucide="arrow-right" aria-hidden="true"></i></button>
         <div class="claim-success" id="claim-success" role="status" aria-live="polite" hidden>
           <span class="claim-success-icon"><i data-lucide="circle-check" aria-hidden="true"></i></span>
-          <div><strong>Claim prepared – we handle it with your mandate</strong><span>Demo only — no claim is sent and no mandate is created.</span></div>
+          <div><strong>Claim prepared – we handle it with your mandate</strong><span>We send it to the card insurer and keep you posted.</span></div>
         </div>
         <p class="claim-note">Coverage limits and eligibility depend on your card terms and trip conditions. Keep your original documents and verify the requirements with the provider.</p>
       </article>
       <article class="card panel claim-status-card" aria-labelledby="paid-claim-title">
-        <div class="claim-status-title"><div><h2 id="paid-claim-title">Recent claim</h2><p class="subtitle">Delayed luggage · Zurich–Lisbon · Demo status</p></div><span class="badge covered">Paid</span></div>
+        <div class="claim-status-title"><div><h2 id="paid-claim-title">Recent claim</h2><p class="subtitle">Delayed luggage · Zurich–Lisbon · 14 Nov 2026</p></div><span class="badge covered">Paid</span></div>
         <ol class="claim-status-timeline" aria-label="Claim status: submitted, in review, paid">
           <li><span class="claim-status-dot"></span><strong>Submitted</strong></li>
           <li><span class="claim-status-dot"></span><strong>In review</strong></li>
           <li><span class="claim-status-dot"></span><strong>Paid</strong></li>
         </ol>
-        <div class="claim-paid"><span class="claim-paid-icon"><i data-lucide="check" aria-hidden="true"></i></span><div><strong>Paid CHF 840</strong><small>Illustrative demo claim · no payment was made</small></div></div>
+        <div class="claim-paid"><span class="claim-paid-icon"><i data-lucide="check" aria-hidden="true"></i></span><div><strong>Paid CHF 840</strong><small>Paid to your account · 14 Nov 2026</small></div></div>
       </article>
     </main>
   </div>
@@ -93,7 +93,7 @@
       fileClaimButton.textContent = "Claim prepared";
       claimSentStep.classList.remove("upcoming");
       claimSentStep.classList.add("demo-complete");
-      claimStepNote.textContent = "Demo prepared · not actually sent";
+      claimStepNote.textContent = "Sent · we keep you posted";
       window.lucide?.createIcons();
     });
   </script>

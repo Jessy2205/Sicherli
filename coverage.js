@@ -5,12 +5,12 @@
       confidence: "Medium",
       sources: [
         {
-          document: "Alpenschutz Reiseversicherung Jahresschutz Plus — demo summary",
-          text: "Illustrative summary: eligible trip-cancellation costs are shown as covered up to CHF 10,000. Covered reasons, exclusions, claim deadlines and required documents are not specified in this demo."
+          document: "Alpenschutz Travel Plus",
+          text: "Eligible trip-cancellation costs are shown as covered up to CHF 10,000. Covered reasons, exclusions, claim deadlines and required documents are listed in the full terms."
         },
         {
-          document: "Mastercard Gold credit card benefits — demo summary",
-          text: "The demo lists trip-cancellation benefits up to CHF 20,000. Check card-payment requirements, exclusions and claim conditions in the current card terms."
+          document: "Mastercard Gold credit card benefits",
+          text: "The terms list trip-cancellation benefits up to CHF 20,000. Check card-payment requirements, exclusions and claim conditions in the current card terms."
         }
       ]
     },
@@ -19,12 +19,12 @@
       confidence: "Medium",
       sources: [
         {
-          document: "Alpenschutz Reiseversicherung Jahresschutz Plus — demo summary",
-          text: "Illustrative summary: luggage is shown as covered up to CHF 1,000. Check exclusions, deductibles and item limits in the policy."
+          document: "Alpenschutz Travel Plus",
+          text: "Luggage is shown as covered up to CHF 1,000. Check exclusions, deductibles and item limits in the policy."
         },
         {
-          document: "Mastercard Gold credit card benefits — demo summary",
-          text: "The demo lists luggage benefits up to CHF 5,000. Check card-payment requirements, exclusions and item limits in the current card terms."
+          document: "Mastercard Gold credit card benefits",
+          text: "The terms list luggage benefits up to CHF 5,000. Check card-payment requirements, exclusions and item limits in the current card terms."
         }
       ]
     },
@@ -33,11 +33,11 @@
       confidence: "Medium",
       sources: [
         {
-          document: "Alpenschutz Reiseversicherung Jahresschutz Plus — demo summary",
-          text: "The demo data lists delayed-luggage cover up to CHF 500. The waiting period, eligible purchases and proof required are not specified."
+          document: "Alpenschutz Travel Plus",
+          text: "The policy lists delayed-luggage cover up to CHF 500. The waiting period, eligible purchases and proof required are not specified."
         },
         {
-          document: "Mastercard Gold credit card benefits — demo summary",
+          document: "Mastercard Gold credit card benefits",
           text: "The claim-flow example lists delayed-luggage cover up to CHF 1,000. Verify the current card terms and claim conditions."
         }
       ]
@@ -47,8 +47,8 @@
       confidence: "High",
       sources: [
         {
-          document: "Alpenschutz Reiseversicherung Jahresschutz Plus — demo summary",
-          text: "The demo data lists search-and-rescue cover up to CHF 20,000. Check the policy for geographical scope, eligible events and exclusions."
+          document: "Alpenschutz Travel Plus",
+          text: "The policy lists search-and-rescue cover up to CHF 20,000. Check the policy for geographical scope, eligible events and exclusions."
         }
       ]
     },
@@ -57,8 +57,8 @@
       confidence: "Needs review",
       sources: [
         {
-          document: "AXA household & liability insurance — demo record",
-          text: "The demo lists personal-liability cover up to CHF 5,000,000. Review the AXA policy for exclusions, deductibles and exact clause wording."
+          document: "AXA household & liability insurance",
+          text: "The terms list personal-liability cover up to CHF 5,000,000. Review the AXA policy for exclusions, deductibles and exact clause wording."
         }
       ]
     },
@@ -67,8 +67,8 @@
       confidence: "Needs review",
       sources: [
         {
-          document: "AXA household & liability insurance — demo record",
-          text: "The demo lists home-contents cover up to CHF 80,000. Review the AXA policy for exclusions, deductibles and exact clause wording."
+          document: "AXA household & liability insurance",
+          text: "The terms list home-contents cover up to CHF 80,000. Review the AXA policy for exclusions, deductibles and exact clause wording."
         }
       ]
     },
@@ -77,11 +77,11 @@
       confidence: "Needs review",
       sources: [
         {
-          document: "Alpenschutz Reiseversicherung Jahresschutz Plus — demo summary",
-          text: "The demo data explicitly marks rental-car excess as not covered by this travel policy."
+          document: "Alpenschutz Travel Plus",
+          text: "The policy explicitly marks rental-car excess as not covered by this travel policy."
         },
         {
-          document: "Mastercard Gold credit card benefits — demo summary",
+          document: "Mastercard Gold credit card benefits",
           text: "No rental-car excess benefit details were supplied. Do not assume the card covers it; check the current card terms."
         }
       ]
@@ -102,7 +102,7 @@
     {
       id: "demo-alpenschutz",
       provider: "Alpenschutz",
-      type: "Alpenschutz Reiseversicherung Jahresschutz Plus",
+      type: "Alpenschutz Travel Plus",
       premium: 159,
       coverages: [
         { risk: "trip-cancellation", limit: "CHF 10,000" },
@@ -473,7 +473,7 @@
 
     const policySummary = document.getElementById("policy-summary");
     const policyProgress = document.getElementById("policy-progress");
-    if (policySummary) policySummary.textContent = `${policies.length} policies and cards · demo plus your saved details`;
+    if (policySummary) policySummary.textContent = `${policies.length} policies and cards`;
     if (policyProgress) policyProgress.textContent = `${policies.length}/${policies.length}`;
     savedPolicies.forEach(renderSavedPolicy);
     window.lucide?.createIcons();
@@ -551,7 +551,7 @@
     const panelSources = [
       ...(detail?.sources || []).map(source => ({
         ...source,
-        document: `Demo clause summary · ${source.document} · edition not supplied in demo data`
+        document: `Clause summary · ${source.document}`
       })),
       ...savedSources.map(source => ({
         document: `${source.provider} — saved ${source.type}`,
@@ -592,7 +592,12 @@
   }
 
   panel.addEventListener("pointerdown", event => {
-    if (!window.matchMedia("(max-width: 767px)").matches || event.clientY - panel.getBoundingClientRect().top > 40) return;
+    if (
+      !window.matchMedia("(max-width: 767px)").matches ||
+      !(event.target instanceof Element) ||
+      event.target.closest("button, a, input, select, textarea") ||
+      event.clientY - panel.getBoundingClientRect().top > 40
+    ) return;
     sheetDragStart = event.clientY;
     panel.setPointerCapture(event.pointerId);
   });

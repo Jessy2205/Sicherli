@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
   <link rel="stylesheet" href="pages.css">
   <link rel="stylesheet" href="app-shell.css">
+  <link rel="stylesheet" href="policy-cards.css">
+  <script src="policy-cards.js" defer></script>
   <script src="vendor/lucide-0.468.0.min.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="icons.js" defer></script>
@@ -35,21 +37,21 @@
       <div class="profile"><div class="avatar" data-auth-initials></div><div class="profile-details"><span data-auth-username></span><small>Personal account</small></div><a class="logout-button logout-profile" href="login.html" data-logout title="Log out" aria-label="Log out"><i data-lucide="log-out" aria-hidden="true"></i></a></div>
     </aside>
     <main>
-      <header class="topbar"><span>My insurance / <strong>My policies</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><span class="demo-pill">Demo data</span><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
+      <header class="topbar"><span>My insurance / <strong>My policies</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
       <div class="welcome"><div><div class="eyebrow">YOUR POLICIES &amp; CARDS</div><h1>My policies</h1><p class="subtitle">Your cover, collected in one simple place.</p></div></div>
 
       <section class="card panel upload-section" aria-labelledby="upload-title">
-        <div class="heading"><div><h2 id="upload-title">Add a policy</h2><p>Read a text-based PDF on this device; nothing is uploaded.</p></div><a class="button secondary" href="onboarding.html">Guided setup</a></div>
-        <p class="local-note">PDF text is extracted locally; nothing is uploaded. Photos require manual entry.</p>
+        <div class="heading"><div><h2 id="upload-title">Add a policy</h2><p>Upload a PDF and review what Sicherli found.</p></div><a class="button secondary" href="onboarding.html">Guided setup</a></div>
+        
         <div class="field policy-file-field">
           <input class="policy-file-input" id="policy-pdf" type="file" accept=".pdf,application/pdf,image/*" capture="environment" aria-describedby="policy-file-hint">
           <label class="policy-drop-zone" for="policy-pdf">
             <i data-lucide="camera" aria-hidden="true"></i>
             <strong>Tap to snap or upload a policy</strong>
-            <small id="policy-file-hint">PDF text extracts locally · Photos need manual entry · 20 MB max</small>
+            <small id="policy-file-hint">PDF or photo · up to 20 MB</small>
           </label>
         </div>
-        <div id="upload-status" class="upload-status" role="status" aria-live="polite">Choose a PDF to read it in your browser.</div>
+        <div id="upload-status" class="upload-status" role="status" aria-live="polite">Sicherli reads cover, limits and renewal date.</div>
         <form id="review-form" hidden>
           <h3>Review the suggested details</h3>
           <div class="review-grid">
@@ -71,16 +73,16 @@
             <div class="field"><label for="renewal">Renewal date (optional)</label><input id="renewal" name="renewal" type="date"></div>
             <div class="field full"><label for="cover-summary">Coverage keywords found (review and edit)</label><textarea id="cover-summary" name="coverage" rows="3" maxlength="500"></textarea></div>
           </div>
-          <p class="local-note">Check every field against your document. Keyword matches do not confirm that a risk is covered.</p>
+          <p class="local-note">Check the details against your document before saving.</p>
           <button class="button" type="submit">Add reviewed policy</button>
         </form>
       </section>
 
       <article class="card panel" style="margin-top:14px">
-        <div class="heading"><div><h2>Your cover collection</h2><p><span id="policy-count">3 sample policies and cards</span> · Your confirmed additions are saved in this browser only.</p></div></div>
+        <div class="heading"><div><h2>Your cover collection</h2><p><span id="policy-count">3 policies and cards</span></p><small class="policy-note-local">Policies you add stay on this device.</small></div></div>
         <div class="policy-list" id="policy-list">
           <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; liability insurance</strong><small>Home contents CHF 80,000 · Personal liability CHF 5,000,000</small></div><span class="price">CHF 320 / yr</span></div>
-          <div class="policy"><i class="provider">ALP</i><div class="policy-copy"><strong>Alpenschutz Reiseversicherung Jahresschutz Plus</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000 · Delayed luggage CHF 500 · Search &amp; rescue CHF 20,000 · Rental car excess not covered</small></div><span class="price">CHF 159 / yr</span></div>
+          <div class="policy"><i class="provider">ALP</i><div class="policy-copy"><strong>Alpenschutz Travel Plus</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000 · Delayed luggage CHF 500 · Search &amp; rescue CHF 20,000 · Rental car excess not covered</small></div><span class="price">CHF 159 / yr</span></div>
           <div class="policy"><i class="provider">MC</i><div class="policy-copy"><strong>Mastercard Gold</strong><small>Trip cancellation CHF 20,000 · Luggage CHF 5,000 · Delayed luggage CHF 1,000</small></div><span class="price">Included with card</span></div>
         </div>
       </article>
