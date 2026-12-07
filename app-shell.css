@@ -85,3 +85,16 @@
 @media (prefers-reduced-motion: reduce) { .wallet-card, .foryou a, .quick-action, .notification-item, .policy-list .policy { animation: none; } }
 @media (max-width: 767px) { .dashboard-hero { padding: 20px 20px 22px; } .dashboard-hero .dashboard-hero-heading { margin: 0; } .dashboard-hero .hero-value-line { margin-bottom: 0; } }
 @media (max-width: 767px) { .dashboard-hero { min-height: 0 !important; } }
+
+/* UX pass: contrast, simple headers, back button */
+:root { --muted: #5A6A84; }
+@media (max-width: 767px) {
+  .welcome { margin-bottom: 16px; }
+  .welcome .eyebrow, .welcome .subtitle, .welcome > div > p { display: none !important; }
+  .welcome h1 { margin: 4px 0 0; font-size: 32px; }
+  .m-back { display: grid; width: 40px; height: 40px; flex: 0 0 auto; margin-right: 4px; place-items: center; border-radius: 50%; color: #22336B; background: #F1F4FA; text-decoration: none; }
+  .m-back svg { width: 22px; height: 22px; }
+  .sidebar.has-back .brand-mark { display: none; }
+  .policy-copy small, .heading p, .subtitle { color: #5A6A84; }
+}
+@media (min-width: 768px) { .m-back { display: none; } }

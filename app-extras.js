@@ -163,7 +163,24 @@
     paint();
   }
 
+  /* ---------- Back button on pages outside the tab bar ---------- */
+  function backButton() {
+    if (document.querySelector(".mobile-tabs a.active") || document.querySelector(".m-back")) return;
+    const bar = document.querySelector(".sidebar");
+    const brand = bar && bar.querySelector(".brand");
+    if (!brand || /login\.html$/.test(location.pathname)) return;
+    const a = document.createElement("a");
+    a.className = "m-back"; a.href = "index.html"; a.setAttribute("aria-label", "Back");
+    a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`;
+    a.addEventListener("click", e => {
+      if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    bar.classList.add("has-back");
+    brand.before(a);
+  }
+
   function init() {
+    backButton();
     wireDetails();
     renderScore();
     renderActivity();

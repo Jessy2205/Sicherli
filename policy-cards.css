@@ -1,34 +1,41 @@
-/* Sicherli – policy wallet cards (policies.html) */
-.policy-list { display: grid; gap: 12px; }
+/* Sicherli – compact policy wallet cards (policies.html) */
+.policy-list { display: grid; gap: 10px; }
 .policy-list .policy {
-  position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 10px;
-  align-items: center; padding: 16px; border: 1px solid #E6EBF3; border-radius: 18px;
-  background: #fff; box-shadow: 0 6px 18px rgba(20,40,80,.06); overflow: hidden;
+  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px;
+  align-items: center; padding: 14px 14px 14px 16px; border: 1px solid #E6EBF3; border-radius: 18px;
+  background: #fff; box-shadow: 0 4px 14px rgba(20,40,80,.05); overflow: hidden;
 }
 .policy-list .policy:last-child { border-bottom: 1px solid #E6EBF3; }
-.policy-list .policy::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--pc, #3B6FD8); }
+.policy-list .policy::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--pc, #3B6FD8); }
+.policy-list .policy.is-tappable { cursor: pointer; }
+.policy-list .policy.is-tappable::after { content: ""; position: absolute; right: 16px; bottom: 20px; width: 8px; height: 8px; border-top: 2px solid #A3AEC0; border-right: 2px solid #A3AEC0; transform: rotate(45deg); }
 .policy-list .provider {
   width: 44px; height: 44px; border-radius: 14px; font-style: normal; font-size: 12px; letter-spacing: .02em;
   color: #fff; background: var(--pc, #3B6FD8);
 }
 .policy-list .policy-copy { min-width: 0; }
-.policy-list .policy-copy strong { font-size: 15px; line-height: 1.3; color: var(--navy, #14244B); }
-.policy-list .pc-meta { display: block; margin-top: 2px; font-size: 12px; color: #6B7A93; }
+.policy-list .policy-copy strong { display: block; font-size: 15.5px; line-height: 1.25; color: #1C2B4A; }
+.policy-list .pc-meta { display: block; margin-top: 2px; font-size: 13px; color: #5E6E86; }
 .policy-list .policy-copy > small { display: none; }
-.policy-list .price {
-  grid-column: 1 / -1; justify-self: start; order: 3; padding: 5px 10px; border-radius: 999px;
-  background: #F1F4FA; color: #24375F; font-size: 12px; font-weight: 700;
-}
-.policy-list .price.is-included { background: #E7F6EE; color: #17794A; }
-.pc-chips { grid-column: 1 / -1; order: 4; display: flex; flex-wrap: wrap; gap: 6px; }
-.pc-chip { display: inline-flex; gap: 4px; padding: 5px 9px; border-radius: 10px; background: #F6F8FC; border: 1px solid #E8EDF5; font-size: 12px; color: #4A5A78; line-height: 1.25; }
+.policy-list .price { align-self: start; margin-top: 2px; color: #1C2B4A; font-size: 14px; font-weight: 750; white-space: nowrap; }
+.policy-list .price.is-included { color: #17794A; font-size: 13px; }
+.pc-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-right: 22px; }
+.pc-status { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 700; }
+.s-ok { color: #17794A; background: #E7F6EE; }
+.s-warn { color: #A85F0B; background: #FFF1DD; }
+.s-info { color: #5B3DB8; background: #F1ECFD; }
+.s-new { color: #2D66D0; background: #EAF0FD; }
+.pc-chip { display: inline-flex; gap: 4px; padding: 4px 9px; border-radius: 10px; background: #F4F6FB; font-size: 12.5px; color: #4A5A78; line-height: 1.3; }
 .pc-chip b { color: #1E2F55; font-weight: 700; }
-.pc-chip.is-gap { background: #FFF1F0; border-color: #FBD5D1; color: #B4372B; }
+.pc-chip.is-gap { color: #B4372B; background: #FFF1F0; }
 .pc-chip.is-gap::before { content: "✕"; font-weight: 700; }
+.pc-more { color: #2D66D0; font-weight: 700; background: transparent; padding-left: 2px; }
 .policy.t-household { --pc: #3B6FD8; }
 .policy.t-travel    { --pc: #0F9D8A; }
 .policy.t-card      { --pc: #7B4FD6; }
 .policy.t-health    { --pc: #D9534F; }
 .policy.t-car       { --pc: #E08A1E; }
-.policy-note-local { display: block; margin-top: 4px; font-size: 11px; color: #8A97AD; }
+.policy-list .policy-delete-button { position: absolute; top: 10px; right: 10px; display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 50%; color: #8A97AD; background: #F4F6FB; font-size: 18px; line-height: 1; }
+.policy-list .user-added-policy .price { margin-right: 34px; }
+.policy-list .policy[hidden] { display: none; }
 @media (min-width: 900px) { .policy-list { grid-template-columns: repeat(2, minmax(0,1fr)); } }

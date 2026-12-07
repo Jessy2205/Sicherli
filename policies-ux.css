@@ -1,0 +1,49 @@
+/* Sicherli – policies page: summary, filter, add button, collapsible upload */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.welcome { align-items: center !important; }
+.add-btn { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 99px; color: #fff; background: #22336B; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px #22336B33; transition: transform .14s ease; }
+.add-btn svg { width: 20px; height: 20px; }
+.add-btn:active { transform: scale(.94); }
+
+.pol-summary { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1px; margin-bottom: 14px; overflow: hidden; border-radius: 20px; background: #E6EBF3; box-shadow: 0 4px 16px #22336B0D; }
+.pol-summary > div { padding: 14px 14px 13px; background: #fff; }
+.pol-summary small { display: block; color: #5E6E86; font-size: 12.5px; font-weight: 600; }
+.pol-summary strong { display: block; margin-top: 3px; color: #1C2B4A; font-size: 19px; letter-spacing: -.3px; line-height: 1.15; }
+.pol-summary strong em { font-style: normal; font-size: 13px; font-weight: 600; color: #5E6E86; }
+.pol-summary .ps-total { color: #fff; background: linear-gradient(140deg, #22336B, #3A5BA8); }
+.pol-summary .ps-total small { color: rgba(255,255,255,.8); }
+.pol-summary .ps-total strong { color: #fff; font-size: 22px; }
+.pol-summary .ps-total strong em { color: rgba(255,255,255,.8); }
+.pol-summary .ps-warn strong { color: #A85F0B; }
+.pol-summary .ps-ok strong { color: #17794A; }
+
+.seg { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border-radius: 14px; background: #E9EDF5; }
+.seg button { flex: 1; min-height: 38px; border: 0; border-radius: 10px; color: #4A5A78; background: transparent; font-size: 14px; font-weight: 650; transition: background-color .18s, color .18s, box-shadow .18s; }
+.seg button.active { color: #1C2B4A; background: #fff; box-shadow: 0 2px 8px rgba(20,40,80,.1); }
+.seg .seg-count { margin-left: 4px; color: #8A97AD; font-weight: 600; }
+
+.pol-collection { display: block; }
+.pol-empty { padding: 28px 16px; border: 1px dashed #D5DDEA; border-radius: 18px; color: #5E6E86; text-align: center; font-size: 14px; }
+
+.upload-section { position: relative; margin-bottom: 14px; animation: rise .3s ease both; }
+.upload-section.is-collapsed { display: none !important; }
+.upload-close { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 50%; color: #5A6A86; background: #F1F4FA; }
+.upload-close svg { width: 18px; height: 18px; }
+
+.add-options { display: grid; gap: 10px; margin-top: 6px; }
+.add-opt { display: grid; grid-template-columns: 48px 1fr 18px; align-items: center; gap: 14px; padding: 14px; border: 1px solid #E6EBF3; border-radius: 18px; color: #1C2B4A; background: #fff; text-align: left; text-decoration: none; font: inherit; transition: transform .12s ease, background-color .15s; }
+.add-opt:active { transform: scale(.98); background: #F6F8FC; }
+.add-opt .ao-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 15px; }
+.add-opt .ao-icon svg { width: 23px; height: 23px; }
+.add-opt strong { display: block; font-size: 15.5px; }
+.add-opt small { display: block; margin-top: 2px; color: #5E6E86; font-size: 13px; }
+.add-opt > svg { width: 18px; height: 18px; color: #A3AEC0; }
+.ao-blue { color: #2D66D0; background: #EAF0FD; } .ao-teal { color: #0F7F70; background: #E2F5F1; } .ao-violet { color: #6B43C9; background: #F1ECFD; }
+
+@media (max-width: 767px) {
+  .pol-summary { grid-template-columns: 1fr 1fr; }
+  .pol-summary .ps-total { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; }
+}
+.welcome:has(.add-btn) { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; text-align: left !important; }
+.welcome:has(.add-btn) > div { flex: 1; min-width: 0; }
+.welcome:has(.add-btn) h1 { text-align: left !important; }

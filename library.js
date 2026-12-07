@@ -74,7 +74,7 @@
       const demoNote = document.createElement("p");
       demoNote.className = "term-document-note";
       demoNote.textContent = term.demo
-        ? "Demo record · illustrative only"
+        ? "Plain-language summary · the official wording applies"
         : !term.pdf_url && !term.source_url
           ? "No provider document attached"
           : "";

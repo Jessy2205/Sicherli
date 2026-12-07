@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="demo-flow.css">
   <link rel="stylesheet" href="app-extras.css">
   <link rel="stylesheet" href="policy-cards.css">
+  <link rel="stylesheet" href="policies-ux.css">
   <script src="policy-cards.js" defer></script>
   <script src="vendor/lucide-0.468.0.min.js" defer></script>
   <script src="auth.js" defer></script>
@@ -21,6 +22,7 @@
   <script src="pwa.js" defer></script>
   <script src="demo-flow.js" defer></script>
   <script src="app-extras.js" defer></script>
+  <script src="policies-ux.js" defer></script>
 </head>
 <body data-auth-required class="auth-pending">
   <div class="app">
@@ -42,10 +44,12 @@
     </aside>
     <main>
       <header class="topbar"><span>My insurance / <strong>My policies</strong></span><div class="topbar-actions"><a class="notification-button" href="notifications.html" aria-label="Notifications, 2 unread"><i data-lucide="bell" aria-hidden="true"></i><span class="notification-badge">2</span></a><details class="mobile-profile-menu"><summary aria-label="Open account menu"><span class="avatar" data-auth-initials></span></summary><div class="profile-dropdown"><div class="profile-menu-name" data-auth-username></div><a href="library.html"><i data-lucide="book-open" aria-hidden="true"></i><span>Terms library</span></a><a href="login.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Log out</span></a></div></details></div></header>
-      <div class="welcome"><div><div class="eyebrow">YOUR POLICIES &amp; CARDS</div><h1>My policies</h1><p class="subtitle">Your cover, collected in one simple place.</p></div></div>
+      <div class="welcome"><div><div class="eyebrow">YOUR POLICIES &amp; CARDS</div><h1>Policies</h1><p class="subtitle">Your cover, collected in one simple place.</p></div><button class="add-btn" type="button" data-add-open aria-label="Add a policy or card"><i data-lucide="plus" aria-hidden="true"></i><span>Add</span></button></div>
+      <section class="pol-summary" data-pol-summary aria-label="Summary"></section>
+      <div class="seg" role="tablist" aria-label="Filter policies" data-pol-filter><button type="button" role="tab" class="active" aria-selected="true" data-f="all">All</button><button type="button" role="tab" aria-selected="false" data-f="insurance">Insurance</button><button type="button" role="tab" aria-selected="false" data-f="card">Cards</button></div>
 
-      <section class="card panel upload-section" aria-labelledby="upload-title">
-        <div class="heading"><div><h2 id="upload-title">Add a policy</h2>        <p>Upload a PDF or photo and review what Sicherli found.</p></div><a class="button secondary" href="onboarding.html">Guided setup</a></div>
+      <section class="card panel upload-section is-collapsed" aria-labelledby="upload-title" data-upload-section>
+        <div class="heading"><div><h2 id="upload-title">Add a policy</h2>        <p>Upload a PDF or photo and review what Sicherli found.</p></div><button class="upload-close" type="button" data-upload-close aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button></div>
         
         <div class="field policy-file-field">
           <input class="policy-file-input" id="policy-pdf" type="file" accept=".pdf,application/pdf,image/*" capture="environment" aria-describedby="policy-file-hint">
@@ -96,17 +100,13 @@
         </form>
       </section>
 
-      <article class="card panel" style="margin-top:14px">
-        <div class="heading"><div><h2>Your cover collection</h2><p><span id="policy-count">3 policies and cards</span></p><small class="policy-note-local">Policies you add stay on this device.</small></div></div>
+      <article class="pol-collection">
+        <span class="visually-hidden" id="policy-count">3 policies and cards</span>
         <div class="policy-list" id="policy-list">
-          <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>Household &amp; liability insurance</strong><small>Home contents CHF 80,000 · Personal liability CHF 5,000,000</small></div><span class="price">CHF 320 / yr</span></div>
+          <div class="policy"><i class="provider">AXA</i><div class="policy-copy"><strong>AXA Household &amp; Liability</strong><small>Home contents CHF 80,000 · Personal liability CHF 5,000,000</small></div><span class="price">CHF 320 / yr</span></div>
           <div class="policy"><i class="provider">ALP</i><div class="policy-copy"><strong>Alpenschutz Travel Plus</strong><small>Cancellation CHF 10,000 · Luggage CHF 1,000 · Delayed luggage CHF 500 · Search &amp; rescue CHF 20,000 · Rental car excess not covered</small></div><span class="price">CHF 159 / yr</span></div>
           <div class="policy"><i class="provider">MC</i><div class="policy-copy"><strong>Mastercard Gold</strong><small>Trip cancellation CHF 20,000 · Luggage CHF 5,000 · Delayed luggage CHF 1,000</small></div><span class="price">Included with card</span></div>
         </div>
-      </article>
-      <article class="card panel" style="margin-top:14px">
-        <strong>Before changing your cover</strong>
-        <p class="subtitle">Check renewal dates, notice periods, limits and exclusions with your insurer before making changes.</p>
       </article>
     </main>
   </div>
