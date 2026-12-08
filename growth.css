@@ -1,0 +1,46 @@
+/* Sicherli – fee from savings, referral, household */
+.fee-bars { padding: 14px; border: 1px solid #E6EBF3; border-radius: 18px; }
+.fee-row { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 14px; color: #4A5A78; }
+.fee-row b { color: #1C2B4A; }
+.fee-bar { height: 12px; margin-bottom: 14px; overflow: hidden; border-radius: 99px; background: #F1F4FA; }
+.fee-bar:last-child { margin-bottom: 0; }
+.fee-bar i { display: block; height: 100%; border-radius: 99px; animation: grow .9s cubic-bezier(.2,.8,.3,1) both; transform-origin: left; }
+.fb-found { background: linear-gradient(90deg, #17794A, #22A267); }
+.fb-fee { background: #22336B; animation-delay: .25s !important; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.fee-keep { display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px; padding: 14px 16px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #17794A, #22A267); }
+.fee-keep span { font-size: 14px; opacity: .9; }
+.fee-keep strong { font-size: 26px; letter-spacing: -.5px; }
+.plus-chip { display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 6px; color: #1C2B4A; background: #5BE3A5; font-size: 10px; font-weight: 800; letter-spacing: .08em; vertical-align: 1px; }
+
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.share-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; border: 0; border-radius: 20px; text-align: left; font: inherit; transition: transform .14s ease; animation: rise .45s cubic-bezier(.2,.8,.3,1) both; }
+.share-tile:active { transform: scale(.97); }
+.share-tile svg { width: 26px; height: 26px; margin-bottom: 8px; }
+.share-tile strong { font-size: 15px; color: #1C2B4A; }
+.share-tile small { font-size: 12.5px; color: #4A5A78; }
+.st-violet { background: #F1ECFD; } .st-violet svg { color: #6B43C9; }
+.st-blue { background: #EAF0FD; } .st-blue svg { color: #2D66D0; }
+
+.ref-code { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 2px dashed #CDBDF3; border-radius: 18px; background: #FAF8FF; }
+.ref-code small { display: block; color: #6B7A93; font-size: 12.5px; }
+.ref-code strong { font-size: 26px; letter-spacing: .12em; color: #1C2B4A; }
+.ref-copy { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-radius: 12px; color: #fff; background: #6B43C9; font-size: 14px; font-weight: 700; }
+.ref-copy svg { width: 16px; height: 16px; }
+.ref-progress { margin-top: 12px; padding: 14px; border-radius: 18px; background: #F6F8FC; }
+.ref-row { display: flex; justify-content: space-between; font-size: 14px; }
+.ref-row span { color: #6B7A93; font-weight: 700; }
+.ref-avs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 10px 0 8px; }
+.ref-av { display: grid; aspect-ratio: 1; place-items: center; border-radius: 50%; color: #fff; background: #6B43C9; font-size: 13px; font-weight: 800; }
+.ref-av.empty { border: 2px dashed #CBD3E1; background: transparent; }
+.ref-progress small { color: #5A6A84; font-size: 13px; }
+
+.hh-pair { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 14px; }
+.hh-av { display: grid; width: 56px; height: 56px; place-items: center; border-radius: 50%; color: #22336B; background: #E8EEFC; font-size: 20px; font-weight: 800; }
+.hh-av.empty { border: 2px dashed #B8C4DA; color: #8A97AD; background: transparent; }
+.hh-plus { color: #8A97AD; font-size: 22px; font-weight: 700; }
+.hh-form label { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; color: #1C2B4A; }
+.hh-form input { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #D5DDEA; border-radius: 14px; font: inherit; font-size: 16px; }
+.hh-form input:focus { outline: 2px solid #9DB8EE; border-color: #2D66D0; }
+.hh-err { margin: 6px 0 0; color: #B4372B; font-size: 13px; }
+.hh-form .sheet-btn { width: 100%; margin-top: 12px; }

@@ -114,10 +114,13 @@
           <li>${icon("credit-card")} Mastercard Gold keeps your trips covered</li>
           <li>${icon("calendar")} We remind you to check rescue cover before skiing</li>
         </ul>
-        <div class="sheet-actions"><button class="sheet-btn green" type="button" data-finish>Back to home</button></div>
+        <div class="sheet-actions"><button class="sheet-btn green" type="button" data-finish>Continue</button></div>
       </div>`);
     confetti();
-    sheet.querySelector("[data-finish]").addEventListener("click", () => { close(); window.scrollTo({ top: 0, behavior: "smooth" }); applySaved(true); document.dispatchEvent(new CustomEvent("sicherli:saved")); });
+    const finish = () => { close(); window.scrollTo({ top: 0, behavior: "smooth" }); applySaved(true); document.dispatchEvent(new CustomEvent("sicherli:saved")); };
+    sheet.querySelector("[data-finish]").addEventListener("click", () => {
+      if (window.SicherliGrowth) window.SicherliGrowth.fee(finish); else finish();
+    });
   }
 
   function confetti() {
@@ -169,6 +172,7 @@
 
   function resetDemo() {
     setSaved(false);
+    try { localStorage.removeItem("sicherli-plus"); } catch {}
     location.href = location.pathname;
   }
 
