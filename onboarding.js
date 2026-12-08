@@ -46,7 +46,7 @@
     window.setTimeout(() => {
       scanOverlay.hidden = true;
       scanResult.hidden = false;
-      scanStatus.textContent = "Sample scan complete. Review the one field that needs checking.";
+      scanStatus.textContent = "Scan complete. Check the one field marked below.";
       takePhoto.hidden = true;
       stepTwoContinue.hidden = false;
       window.lucide?.createIcons();
