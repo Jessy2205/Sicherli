@@ -394,7 +394,7 @@
         librarySources.forEach(term => {
           const source = term.pdf_url ? document.createElement("a") : document.createElement("span");
           source.className = term.pdf_url ? "term-source-link" : "term-source-note";
-          source.textContent = `Source: ${term.product}, edition ${term.edition}${term.pdf_url ? "" : " · PDF not attached"}`;
+          source.textContent = `Source: ${term.product}, edition ${term.edition}`;
           if (term.pdf_url) {
             source.href = term.pdf_url;
             source.target = "_blank";
