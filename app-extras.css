@@ -88,3 +88,8 @@
 .chat .suggestion:active { transform: scale(.95); }
 .chat-form input { min-height: 46px; border-radius: 14px; font-size: 15px; }
 .chat-form .button { min-height: 46px; border-radius: 14px; }
+
+/* onboarding: snap or upload */
+.upload-alt { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 12px; padding: 12px 14px; border: 1.5px dashed #B9C6DE; border-radius: 14px; color: #2D66D0; background: #F5F8FE; font-size: 14px; text-decoration: none; }
+.upload-alt svg { width: 18px; height: 18px; }
+.upload-alt b { font-weight: 700; }

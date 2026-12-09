@@ -78,7 +78,7 @@
     if (review) new MutationObserver(() => { if (!review.hidden) openUpload(); }).observe(review, { attributes: true, attributeFilter: ["hidden"] });
     document.addEventListener("sicherli:policies-changed", () => { renderSummary(); applyFilter(); });
     // wait one tick so policy-cards.js has tagged the rows
-    setTimeout(() => { renderSummary(); applyFilter(); paint(); }, 0);
+    setTimeout(() => { renderSummary(); applyFilter(); paint(); if (location.hash === "#upload") openUpload(); }, 0);
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();
