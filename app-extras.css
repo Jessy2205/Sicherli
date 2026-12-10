@@ -115,7 +115,7 @@
 .pdfdoc [data-f].hl.low { background: rgba(224, 138, 30, .18); box-shadow: 0 0 0 1.5px #E08A1E; }
 .pdfdoc [data-f].hl::after { content: attr(data-label); position: absolute; right: -2px; top: -11px; padding: 1px 5px; border-radius: 4px; color: #fff; background: #E5484D; font-size: 7.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; animation: tagin .25s ease both; z-index: 2; }
 .pdfdoc [data-f].hl.low::after { background: #E08A1E; }
-@keyframes tagin { from { opacity: 0; transform: translateY(3px); } }
+@keyframes tagin { from { opacity: 0; } }
 .camera-frame.flash::after { inset: 0; width: auto; height: auto; border: 0; background: #fff; opacity: .9; }
 .scan-fields [data-r].pending { opacity: 0; transform: translateY(6px); }
 .scan-fields [data-r].filled { opacity: 1; transform: none; transition: opacity .3s ease, transform .3s ease; }
@@ -159,3 +159,12 @@
 .claim-steps li:not(.on) b { color: #8A97AD; }
 .later-tag { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto 8px !important; padding: 5px 12px; border-radius: 99px; color: #5A6A84; background: #EEF2F8; font-size: 13px !important; font-weight: 700; }
 .later-tag svg { width: 15px; height: 15px; }
+/* onboarding: real PDF rendered with pdf.js */
+.pdf-live { position: relative; width: min(390px, 100%); aspect-ratio: 595 / 842; overflow: visible; border: 1px solid #E8EAF0; border-radius: 4px; background: #fff; box-shadow: 0 12px 30px #22336B26; }
+.pdf-live canvas { display: block; width: 100%; height: 100%; }
+.pdf-box { position: absolute; border-radius: 3px; transition: background-color .25s ease, box-shadow .25s ease; }
+.pdf-box.hl { background: rgba(229, 72, 77, .16); box-shadow: 0 0 0 1.5px #E5484D; }
+.pdf-box.hl.low { background: rgba(224, 138, 30, .2); box-shadow: 0 0 0 1.5px #E08A1E; }
+.pdf-box.hl::after { content: attr(data-label); position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); padding: 1px 5px; border-radius: 4px; color: #fff; background: #E5484D; font-size: 7.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; animation: tagin .25s ease both; z-index: 2; }
+.pdf-box.hl.low::after { background: #E08A1E; }
+button.upload-alt { width: 100%; font: inherit; cursor: pointer; }
