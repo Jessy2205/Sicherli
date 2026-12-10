@@ -10,6 +10,7 @@
   const frame = document.querySelector(".camera-frame");
   const samplePage = frame.querySelector(".pdfdoc");
   const uploadBtn = document.querySelector("[data-upload-pdf]");
+  const snapButtons = document.querySelector("[data-snap-buttons]");
   const pdfInput = document.querySelector("[data-pdf-input]");
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -62,7 +63,7 @@
       await wait(220);
     }
     scanStatus.textContent = "Scan complete. Check the one field marked below.";
-    takePhoto.hidden = true;
+    if (snapButtons) snapButtons.hidden = true; else takePhoto.hidden = true;
     stepTwoContinue.hidden = false;
   }
 
@@ -79,7 +80,7 @@
 
   // Path 1: photo (shows the built-in sample page)
   takePhoto.addEventListener("click", async () => {
-    takePhoto.disabled = true;
+    takePhoto.disabled = true; if (uploadBtn) uploadBtn.disabled = true;
     await scanIntro("Reading your policy…");
     await readFields([...samplePage.querySelectorAll("[data-f]")]);
   });
@@ -144,7 +145,7 @@
   pdfInput?.addEventListener("change", async () => {
     const file = pdfInput.files && pdfInput.files[0];
     if (!file) return;
-    takePhoto.disabled = true;
+    takePhoto.disabled = true; if (uploadBtn) uploadBtn.disabled = true;
     scanStatus.textContent = `Opening ${file.name}…`;
     let fields = [];
     try { fields = await renderPdf(file); } catch (e) { fields = []; }

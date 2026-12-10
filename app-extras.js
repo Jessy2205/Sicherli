@@ -98,7 +98,6 @@
   function openScore() {
     const v = scoreValue();
     const items = [
-      ["ok", "Home & liability covered", "AXA · up to CHF 5 m", ""],
       ["ok", "Trips covered", "Mastercard Gold · up to CHF 20,000", ""],
       saved() ? ["ok", "No double cover", "Alpenschutz cancelled · CHF 159 / yr saved", "+8"]
               : ["warn", "Paying twice for travel", "Alpenschutz + Mastercard Gold", "−8"],
@@ -119,9 +118,8 @@
 
   /* ---------- 8. Activity feed ---------- */
   const ACTIVITY = [
-    ["camera", "blue", "Policy added", "Alpenschutz Travel Plus · snapped", "", "2 Nov"],
-    ["credit-card", "gold", "Card linked", "Mastercard Gold benefits found", "", "28 Oct"],
-    ["house", "navy", "Policy added", "AXA household & liability", "", "20 Oct"]
+    ["file-check-2", "blue", "Policy added", "Alpenschutz Travel Plus · PDF read", "", "Today"],
+    ["credit-card", "gold", "Card added", "Mastercard Gold benefits found", "", "Today"]
   ];
   function renderActivity() {
     const anchor = document.querySelector(".m-only .foryou");

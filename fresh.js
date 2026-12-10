@@ -31,8 +31,8 @@
       <p class="fresh-hello">Welcome, Anna</p>
       <div class="fresh-hero">
         <h1>Let's find the money in your insurance</h1>
-        <p>Add a policy or a card. Sicherli checks for double cover, gaps and claims you are owed.</p>
-        <button type="button" class="fresh-add" data-fresh-add>${icon("plus")} Add your first policy</button>
+        <p>Pick your cards and add one insurance policy. Sicherli checks for double cover, gaps and claims you are owed.</p>
+        <a class="fresh-add" href="onboarding.html" data-fresh-add>${icon("arrow-right")} Get started</a>
       </div>
       <div class="m-section-head"><h2>How it works</h2></div>
       <ol class="fresh-steps">
@@ -43,7 +43,6 @@
       </ol>
       <p class="trust-badge">${icon("lock-keyhole")}<span>No card numbers, no bank logins</span></p>`;
     main.prepend(box);
-    box.querySelector("[data-fresh-add]").addEventListener("click", openAdd);
     window.lucide && window.lucide.createIcons();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();

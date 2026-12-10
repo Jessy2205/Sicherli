@@ -48,7 +48,7 @@
           <li data-progress-step="3"><span>3</span><small>Ready</small></li>
         </ol>
         <section class="onboarding-step" data-step="1" aria-labelledby="pick-title">
-          <div class="step-heading"><span class="step-number">STEP 1</span><h2 id="pick-title">Pick your cards</h2><p>Choose the cards you use. You can select more than one.</p></div>
+          <div class="step-heading"><span class="step-number">STEP 1</span><h2 id="pick-title">Pick your cards</h2><p>Choose the cards you own, or just continue if you have none. No card numbers needed.</p></div>
           <div class="card-choice-grid">
             <button class="card-choice" type="button" data-card-choice aria-pressed="false">
               <span class="card-thumbnail mastercard"><span class="card-chip"></span><span class="card-wordmark">mastercard</span><span class="card-tier">GOLD</span></span>
@@ -71,7 +71,7 @@
           <div class="step-actions"><a class="button secondary" href="policies.html">Add policy details instead</a><button class="button" type="button" data-next-step="2">Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
         </section>
         <section class="onboarding-step" data-step="2" aria-labelledby="snap-title" hidden>
-          <div class="step-heading"><span class="step-number">STEP 2</span><h2 id="snap-title">Snap one page</h2><p>Snap the first page. Sicherli reads the key details.</p></div>
+          <div class="step-heading"><span class="step-number">STEP 2</span><h2 id="snap-title">Add an insurance policy</h2><p>Snap the first page or upload the PDF. Sicherli reads it for you.</p></div>
           <div class="camera-frame">
             <div class="camera-top"><span><i data-lucide="scan-line" aria-hidden="true"></i> DOCUMENT SCANNER</span><span>AUTO-DETECT</span></div>
             <div class="sample-policy-page pdfdoc">
@@ -96,8 +96,8 @@
             </div>
             <div class="scan-overlay" data-scan-overlay hidden><span class="scan-line"></span></div>
           </div>
-          <p class="scan-status" data-scan-status role="status" aria-live="polite">Hold the page flat and tap the shutter.</p>
-          <button class="upload-alt" type="button" data-upload-pdf><i data-lucide="files" aria-hidden="true"></i><span>Have a PDF? <b>Upload it instead</b></span></button>
+          <p class="scan-status" data-scan-status role="status" aria-live="polite">Take a photo of the first page, or upload the PDF.</p>
+          <div class="snap-buttons" data-snap-buttons><button class="button" type="button" data-take-photo><i data-lucide="camera" aria-hidden="true"></i> Take photo</button><button class="button snap-upload" type="button" data-upload-pdf><i data-lucide="files" aria-hidden="true"></i> Upload PDF</button></div>
           <input type="file" accept="application/pdf,.pdf" data-pdf-input hidden>
           <article class="card scan-result" data-scan-result hidden>
             <div class="scan-result-heading"><span class="result-icon"><i data-lucide="file-check-2" aria-hidden="true"></i></span><div><h3>Alpenschutz Travel</h3><p>10 fields read · 1 to check</p></div><span class="badge overlap">Review 1 field</span></div>
@@ -114,7 +114,7 @@
               <div class="needs-check" data-r="renewal"><dt>Renewal date · please confirm</dt><dd><input class="check-input" type="text" value="31.03.2027" aria-label="Renewal date"></dd></div>
             </dl>
           </article>
-          <div class="step-actions"><button class="button secondary" type="button" data-next-step="1">Back</button><button class="button" type="button" data-take-photo>Take photo <i data-lucide="camera" aria-hidden="true"></i></button><button class="button" type="button" data-next-step="3" hidden>Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+          <div class="step-actions"><button class="button secondary" type="button" data-next-step="1">Back</button><button class="button" type="button" data-next-step="3" hidden>Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
         </section>
         <section class="onboarding-step" data-step="3" aria-labelledby="ready-title" hidden>
           <div class="ready-state">
