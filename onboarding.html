@@ -49,7 +49,7 @@
         <section class="onboarding-step" data-step="1" aria-labelledby="pick-title">
           <div class="step-heading"><span class="step-number">STEP 1</span><h2 id="pick-title">Pick your cards</h2><p>Choose the cards you use. You can select more than one.</p></div>
           <div class="card-choice-grid">
-            <button class="card-choice selected" type="button" data-card-choice aria-pressed="true">
+            <button class="card-choice" type="button" data-card-choice aria-pressed="false">
               <span class="card-thumbnail mastercard"><span class="card-chip"></span><span class="card-wordmark">mastercard</span><span class="card-tier">GOLD</span></span>
               <span class="card-choice-copy"><strong>Mastercard Gold</strong><small>Travel benefits included</small></span><span class="choice-check"><i data-lucide="check" aria-hidden="true"></i></span>
             </button>
@@ -73,16 +73,25 @@
           <div class="step-heading"><span class="step-number">STEP 2</span><h2 id="snap-title">Snap one page</h2><p>Snap the first page. Sicherli reads the key details.</p></div>
           <div class="camera-frame">
             <div class="camera-top"><span><i data-lucide="scan-line" aria-hidden="true"></i> DOCUMENT SCANNER</span><span>AUTO-DETECT</span></div>
-            <div class="sample-policy-page">
-              <div class="sample-policy-brand"><span class="sample-brand-mark">A</span><span>Alpenschutz<small>Reiseversicherung</small></span></div>
-              <div class="sample-line sample-line-short"></div><div class="sample-line"></div>
-              <div class="sample-policy-title">Jahresschutz Plus</div>
-              <div class="sample-policy-row"><span>Reiseannullierung</span><strong>CHF 10,000</strong></div>
-              <div class="sample-policy-row"><span>Gepäck</span><strong>CHF 1,000</strong></div>
-              <div class="sample-policy-row"><span>Verspätetes Gepäck</span><strong>CHF 500</strong></div>
-              <div class="sample-policy-row"><span>Such- &amp; Rettungskosten</span><strong>CHF 20,000</strong></div>
-              <div class="sample-line sample-line-short"></div>
-              
+            <div class="sample-policy-page pdfdoc">
+              <div class="pdf-head"><span data-f="provider" data-label="Provider"><span class="sample-brand-mark">A</span><b>Alpenschutz</b> Versicherungen AG</span><span class="pdf-doc-type">Policenübersicht</span></div>
+              <div class="pdf-meta">
+                <div><span>Versicherungsnehmerin</span><b>Anna Muster, 8001 Zürich</b></div>
+                <div><span>Policen-Nr.</span><b>ALP-TP-48213</b></div>
+                <div><span>Produkt</span><b data-f="product" data-label="Product">Travel Plus</b></div>
+                <div><span>Sparte</span><b data-f="type" data-label="Type">Reiseversicherung</b></div>
+                <div><span>Jahresprämie</span><b data-f="premium" data-label="Premium">CHF 159.00</b></div>
+                <div><span>Vertragsablauf</span><b data-f="renewal" data-label="Renewal" data-low="1">31.03.2027</b></div>
+              </div>
+              <div class="pdf-table">
+                <div class="pdf-th"><span>Leistung</span><span>Versicherungssumme</span></div>
+                <div data-f="cancel" data-label="Trip cancellation"><span>Annullierungskosten</span><b>CHF 10'000</b></div>
+                <div data-f="luggage" data-label="Luggage"><span>Reisegepäck</span><b>CHF 1'000</b></div>
+                <div data-f="delay" data-label="Delayed luggage"><span>Verspätetes Gepäck</span><b>CHF 500</b></div>
+                <div data-f="rescue" data-label="Search &amp; rescue"><span>Such- und Rettungskosten</span><b>CHF 20'000</b></div>
+                <div data-f="rental" data-label="Rental-car excess"><span>Selbstbehalt Mietfahrzeug</span><b>nicht versichert</b></div>
+              </div>
+              <div class="pdf-foot"><span>Es gelten die AVB Ausgabe 2026.</span><span>Seite 1 von 4</span></div>
             </div>
             <div class="scan-overlay" data-scan-overlay hidden><span class="scan-line"></span></div>
           </div>
@@ -91,16 +100,16 @@
           <article class="card scan-result" data-scan-result hidden>
             <div class="scan-result-heading"><span class="result-icon"><i data-lucide="file-check-2" aria-hidden="true"></i></span><div><h3>Alpenschutz Travel</h3><p>10 fields read · 1 to check</p></div><span class="badge overlap">Review 1 field</span></div>
             <dl class="scan-fields">
-              <div><dt>Provider</dt><dd>Alpenschutz</dd></div>
-              <div><dt>Product</dt><dd>Travel Plus</dd></div>
-              <div><dt>Type</dt><dd>Travel insurance</dd></div>
-              <div><dt>Annual premium</dt><dd>CHF 159 / year</dd></div>
-              <div><dt>Trip cancellation</dt><dd>CHF 10,000</dd></div>
-              <div><dt>Luggage</dt><dd>CHF 1,000</dd></div>
-              <div><dt>Delayed luggage</dt><dd>CHF 500</dd></div>
-              <div><dt>Search &amp; rescue</dt><dd>CHF 20,000</dd></div>
-              <div><dt>Rental-car excess</dt><dd>Not covered</dd></div>
-              <div class="needs-check"><dt>Renewal date · please confirm</dt><dd><input class="check-input" type="text" value="31.03.2027" aria-label="Renewal date"></dd></div>
+              <div data-r="provider"><dt>Provider</dt><dd>Alpenschutz</dd></div>
+              <div data-r="product"><dt>Product</dt><dd>Travel Plus</dd></div>
+              <div data-r="type"><dt>Type</dt><dd>Travel insurance</dd></div>
+              <div data-r="premium"><dt>Annual premium</dt><dd>CHF 159 / year</dd></div>
+              <div data-r="cancel"><dt>Trip cancellation</dt><dd>CHF 10,000</dd></div>
+              <div data-r="luggage"><dt>Luggage</dt><dd>CHF 1,000</dd></div>
+              <div data-r="delay"><dt>Delayed luggage</dt><dd>CHF 500</dd></div>
+              <div data-r="rescue"><dt>Search &amp; rescue</dt><dd>CHF 20,000</dd></div>
+              <div data-r="rental"><dt>Rental-car excess</dt><dd>Not covered</dd></div>
+              <div class="needs-check" data-r="renewal"><dt>Renewal date · please confirm</dt><dd><input class="check-input" type="text" value="31.03.2027" aria-label="Renewal date"></dd></div>
             </dl>
           </article>
           <div class="step-actions"><button class="button secondary" type="button" data-next-step="1">Back</button><button class="button" type="button" data-take-photo>Take photo <i data-lucide="camera" aria-hidden="true"></i></button><button class="button" type="button" data-next-step="3" hidden>Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>

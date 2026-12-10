@@ -114,13 +114,11 @@
           <li>${icon("credit-card")} Mastercard Gold keeps your trips covered</li>
           <li>${icon("calendar")} We remind you to check rescue cover before skiing</li>
         </ul>
-        <div class="sheet-actions"><button class="sheet-btn green" type="button" data-finish>Continue</button></div>
+        <div class="sheet-actions"><button class="sheet-btn green" type="button" data-finish>Back to home</button></div>
       </div>`);
     confetti();
     const finish = () => { close(); window.scrollTo({ top: 0, behavior: "smooth" }); applySaved(true); document.dispatchEvent(new CustomEvent("sicherli:saved")); };
-    sheet.querySelector("[data-finish]").addEventListener("click", () => {
-      if (window.SicherliGrowth) window.SicherliGrowth.fee(finish); else finish();
-    });
+    sheet.querySelector("[data-finish]").addEventListener("click", finish);
   }
 
   function confetti() {
@@ -161,18 +159,114 @@
     }
     const tag = document.querySelector('.wallet-card[data-flow="overlap"] .wc-tag');
     if (tag) { tag.textContent = "Ends 31 Mar"; tag.closest(".wallet-card").classList.add("wc-ending"); }
-    const line = document.querySelector(".dashboard-hero .hero-value-line");
-    if (line) { line.textContent = "✓ CHF 159 / yr saved · CHF 1,000 to claim"; line.classList.toggle("saved", true); }
+    heroLine();
     paint();
     if (animate) toast("CHF 159 a year saved");
   }
 
-  window.SicherliSheet = { open, close, render, icon, toast, isSaved };
-  window.SicherliFlow = { compare: stepCompare };
+  function heroLine() {
+    const line = document.querySelector(".dashboard-hero .hero-value-line");
+    if (!line) return;
+    const a = isSaved() ? "✓ CHF 159 / yr saved" : "CHF 159 / year to save";
+    const b = isClaimed() ? "✓ CHF 840 paid out" : "CHF 1,000 to claim";
+    line.textContent = a + " · " + b;
+    line.classList.toggle("saved", isSaved() || isClaimed());
+  }
+
+  /* ---------- Claim: checklist → filed → paid out → pricing ---------- */
+  const CKEY = "sicherli-claimed";
+  const isClaimed = () => { try { return localStorage.getItem(CKEY) === "1"; } catch { return false; } };
+
+  function claimStart() {
+    open(`
+      <span class="sheet-kicker" style="color:#17794A;background:#E7F6EE">${icon("badge-check")} Claim found</span>
+      <h2>Your card owes you up to CHF 1,000</h2>
+      <p class="sheet-lead">Your luggage was 6 hours late on your flight Zurich–Lisbon. Mastercard Gold pays for the essentials you had to buy.</p>
+      <ul class="done-list claim-list">
+        <li>${icon("circle-check")} <span><b>Boarding pass</b><small>added</small></span></li>
+        <li>${icon("circle-check")} <span><b>Baggage delay report (PIR)</b><small>added</small></span></li>
+        <li>${icon("circle-check")} <span><b>Receipts</b><small>clothes and toiletries · CHF 840</small></span></li>
+      </ul>
+      <div class="claim-amount"><span>Claim amount</span><strong>CHF 840</strong></div>
+      <div class="sheet-actions">
+        <button class="sheet-btn green" type="button" data-claim-file>${icon("send")} File it for me</button>
+        <button class="sheet-btn ghost" type="button" data-claim-later>Not now</button>
+      </div>`);
+    sheet.querySelector("[data-claim-later]").addEventListener("click", close);
+    const btn = sheet.querySelector("[data-claim-file]");
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Filing with Mastercard insurance…`;
+      setTimeout(claimFiled, 1400);
+    });
+  }
+
+  function claimFiled() {
+    buzz([12, 60, 18]);
+    render(`
+      <div class="done">
+        <div class="done-check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
+        <h2>Claim filed</h2>
+        <p>Sicherli sent your claim and all documents to the Mastercard Gold insurer.</p>
+        <ol class="claim-steps">
+          <li class="on"><b>Filed</b><small>today</small></li>
+          <li><b>Insurer review</b><small>about 10 days</small></li>
+          <li><b>Payout</b><small>to your account</small></li>
+        </ol>
+        <div class="sheet-actions"><button class="sheet-btn green" type="button" data-claim-next>Continue</button></div>
+      </div>`);
+    sheet.querySelector("[data-claim-next]").addEventListener("click", claimPaid);
+  }
+
+  function claimPaid() {
+    try { localStorage.setItem(CKEY, "1"); } catch {}
+    buzz([12, 60, 18]);
+    render(`
+      <div class="done">
+        <p class="later-tag">${icon("calendar")} 2 weeks later</p>
+        <div class="done-check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
+        <h2>Claim paid out</h2>
+        <div class="done-amount">+ CHF 840</div>
+        <p>paid by the Mastercard Gold insurer to Anna's account.</p>
+        <ol class="claim-steps">
+          <li class="on"><b>Filed</b><small>27 Nov</small></li>
+          <li class="on"><b>Approved</b><small>8 Dec</small></li>
+          <li class="on"><b>Paid out</b><small>today</small></li>
+        </ol>
+        <div class="sheet-actions"><button class="sheet-btn green" type="button" data-claim-done>Continue</button></div>
+      </div>`);
+    confetti();
+    const finish = () => {
+      close(); window.scrollTo({ top: 0, behavior: "smooth" });
+      applyClaimed(true);
+      document.dispatchEvent(new CustomEvent("sicherli:claimed"));
+    };
+    sheet.querySelector("[data-claim-done]").addEventListener("click", () => {
+      if (window.SicherliGrowth) window.SicherliGrowth.fee(finish); else finish();
+    });
+  }
+
+  function applyClaimed(animate) {
+    document.querySelectorAll('[data-flow="claim"].fy-item').forEach(fy => {
+      fy.classList.add("fy-done");
+      const ic = fy.querySelector(".fy-icon");
+      ic.className = "fy-icon fy-green"; ic.innerHTML = icon("circle-check");
+      fy.querySelector("strong").textContent = "CHF 840 paid out";
+      fy.querySelector("small").textContent = "Delayed luggage · Mastercard Gold";
+    });
+    const tag = document.querySelector(".wallet-card.wc-gold .wc-tag");
+    if (tag) tag.textContent = "Claim paid";
+    heroLine();
+    paint();
+    if (animate) { document.querySelectorAll(".toast-pill").forEach(t => t.remove()); toast("CHF 840 paid out"); }
+  }
+
+  window.SicherliSheet = { open, close, render, icon, toast, isSaved, isClaimed };
+  window.SicherliFlow = { compare: stepCompare, claim: claimStart };
 
   function resetDemo() {
     setSaved(false);
-    try { localStorage.removeItem("sicherli-plus"); localStorage.removeItem("sicherli-plan"); } catch {}
+    try { ["sicherli-plus", "sicherli-plan", "sicherli-claimed", "sicherli-onboarded"].forEach(k => localStorage.removeItem(k)); } catch {}
     location.href = location.pathname;
   }
 
@@ -189,8 +283,15 @@
       a.addEventListener("click", e => { e.preventDefault(); resetDemo(); });
       menu.append(a);
     });
+    document.querySelectorAll('[data-flow="claim"]').forEach(el => el.addEventListener("click", e => {
+      if (isClaimed()) return;
+      e.preventDefault();
+      claimStart();
+    }));
     if (isSaved()) applySaved(false);
     else if (location.hash === "#overlap") setTimeout(stepCompare, 450);
+    if (isClaimed()) applyClaimed(false);
+    heroLine();
     paint();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();

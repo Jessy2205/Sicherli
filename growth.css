@@ -62,3 +62,10 @@
 .po-copy small { display: block; margin-top: 3px; color: #5E6E86; font-size: 12.5px; line-height: 1.4; }
 .po-price { font-size: 15px; font-weight: 800; white-space: nowrap; text-align: right; }
 .po-price em { display: block; font-style: normal; font-size: 11.5px; font-weight: 600; color: #6B7A93; }
+.fee-table { margin-bottom: 12px; overflow: hidden; border: 1px solid #E6EBF3; border-radius: 16px; }
+.fee-row2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; font-size: 14px; color: #1C2B4A; }
+.fee-row2 + .fee-row2 { border-top: 1px solid #EEF1F6; }
+.fee-row2 b { color: #17794A; }
+.fee-row2 em { font-style: normal; font-weight: 800; white-space: nowrap; }
+.fee-head { background: #F6F8FC; color: #6B7A93; font-size: 12px; font-weight: 700; }
+.fee-head em { font-weight: 700; }

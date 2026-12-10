@@ -4,6 +4,7 @@
   const icon = n => `<i data-lucide="${n}" aria-hidden="true"></i>`;
   const paint = () => window.lucide && window.lucide.createIcons();
   const saved = () => !!(S() && S().isSaved());
+  const claimed = () => { try { return localStorage.getItem("sicherli-claimed") === "1"; } catch { return false; } };
 
   /* ---------- 6. Policy detail sheets ---------- */
   const POLICIES = {
@@ -74,7 +75,7 @@
   }
 
   /* ---------- 7. Protection score ---------- */
-  function scoreValue() { return saved() ? 82 : 74; }
+  function scoreValue() { return 74 + (saved() ? 8 : 0) + (claimed() ? 8 : 0); }
   function ring(v) {
     const r = 22, c = 2 * Math.PI * r, off = c * (1 - v / 100);
     return `<svg viewBox="0 0 56 56" class="score-ring"><circle cx="28" cy="28" r="${r}" class="sr-bg"/><circle cx="28" cy="28" r="${r}" class="sr-fg" style="stroke-dasharray:${c};stroke-dashoffset:${off}"/></svg><span class="score-num">${v}</span>`;
@@ -90,8 +91,8 @@
       el.addEventListener("click", openScore);
     }
     const v = scoreValue();
-    const todo = saved() ? 2 : 3;
-    el.innerHTML = `<span class="score-wrap">${ring(v)}</span><span class="score-copy"><strong>Protection score</strong><small>${v >= 80 ? "Strong" : "Good"} · ${todo} things to improve</small></span>${icon("chevron-right")}`;
+    const todo = 3 - (saved() ? 1 : 0) - (claimed() ? 1 : 0);
+    el.innerHTML = `<span class="score-wrap">${ring(v)}</span><span class="score-copy"><strong>Protection score</strong><small>${v >= 88 ? "Excellent" : (v >= 80 ? "Strong" : "Good")} · ${todo} ${todo === 1 ? "thing" : "things"} to improve</small></span>${icon("chevron-right")}`;
     paint();
   }
   function openScore() {
@@ -101,21 +102,23 @@
       ["ok", "Trips covered", "Mastercard Gold · up to CHF 20,000", ""],
       saved() ? ["ok", "No double cover", "Alpenschutz cancelled · CHF 159 / yr saved", "+8"]
               : ["warn", "Paying twice for travel", "Alpenschutz + Mastercard Gold", "−8"],
-      ["warn", "Claim not yet filed", "Delayed luggage · up to CHF 1,000", "−8"],
+      claimed() ? ["ok", "Claim paid out", "Delayed luggage · CHF 840", "+8"]
+                : ["warn", "Claim not yet filed", "Delayed luggage · up to CHF 1,000", "−8"],
       ["gap", "Rental-car excess not covered", "Typical excess: CHF 1,000–2,000", "−10"]
     ];
     S().open(`
       <span class="sheet-kicker" style="color:#2D66D0;background:#EAF0FD">${icon("shield-check")} Protection score</span>
-      <div class="score-big">${ring(v)}<div><h2>${v} / 100</h2><p class="sheet-lead" style="margin:0">${v >= 80 ? "Strong cover. Two quick wins left." : "Good cover, but you pay for things twice."}</p></div></div>
+      <div class="score-big">${ring(v)}<div><h2>${v} / 100</h2><p class="sheet-lead" style="margin:0">${v >= 88 ? "Strong cover. One gap left: rental-car excess." : (v >= 80 ? "Strong cover. Two quick wins left." : "Good cover, but you pay for things twice.")}</p></div></div>
       <ul class="score-list">${items.map(([t, a, b, d]) => `<li class="sl-${t}">${icon(t === "ok" ? "circle-check" : "triangle-alert")}<span><strong>${a}</strong><small>${b}</small></span>${d ? `<em>${d}</em>` : ""}</li>`).join("")}</ul>
-      <div class="sheet-actions">${saved() ? `<a class="sheet-btn" href="claims.html">${icon("receipt")} File the luggage claim</a>` : `<button class="sheet-btn" type="button" data-score-fix>${icon("copy")} Fix double cover first</button>`}</div>`);
+      <div class="sheet-actions">${!saved() ? `<button class="sheet-btn" type="button" data-score-fix>${icon("copy")} Fix double cover first</button>` : (!claimed() ? `<button class="sheet-btn" type="button" data-score-claim>${icon("receipt")} File the luggage claim</button>` : `<a class="sheet-btn ghost" href="ask.html">${icon("message-circle")} Ask about the rental-car gap</a>`)}</div>`);
+    const cl = document.querySelector("[data-score-claim]");
+    if (cl) cl.addEventListener("click", () => window.SicherliFlow.claim());
     const f = document.querySelector("[data-score-fix]");
     if (f) f.addEventListener("click", () => window.SicherliFlow.compare());
   }
 
   /* ---------- 8. Activity feed ---------- */
   const ACTIVITY = [
-    ["badge-check", "green", "Claim paid", "Mastercard Gold · delayed luggage", "+ CHF 840", "14 Nov"],
     ["camera", "blue", "Policy added", "Alpenschutz Travel Plus · snapped", "", "2 Nov"],
     ["credit-card", "gold", "Card linked", "Mastercard Gold benefits found", "", "28 Oct"],
     ["house", "navy", "Policy added", "AXA household & liability", "", "20 Oct"]
@@ -132,7 +135,10 @@
       box.className = "activity";
       anchor.after(head, box);
     }
-    const rows = saved() ? [["send", "green", "Cancellation sent", "Alpenschutz Travel Plus", "CHF 159 / yr saved", "Today"], ...ACTIVITY] : ACTIVITY;
+    const rows = [
+      ...(claimed() ? [["badge-check", "green", "Claim paid", "Mastercard Gold · delayed luggage", "+ CHF 840", "Today"]] : []),
+      ...(saved() ? [["send", "green", "Cancellation sent", "Alpenschutz Travel Plus", "CHF 159 / yr saved", "Today"]] : []),
+      ...ACTIVITY];
     box.innerHTML = rows.map(([ic, col, t, s, amt, d]) =>
       `<div class="act-row"><span class="act-icon act-${col}">${icon(ic)}</span><span class="act-copy"><strong>${t}</strong><small>${s}</small></span><span class="act-right">${amt ? `<b>${amt}</b>` : ""}<small>${d}</small></span></div>`).join("");
     paint();
@@ -186,6 +192,7 @@
     renderActivity();
     trust();
     document.addEventListener("sicherli:saved", () => { renderScore(); renderActivity(); });
+    document.addEventListener("sicherli:claimed", () => { renderScore(); renderActivity(); });
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();
