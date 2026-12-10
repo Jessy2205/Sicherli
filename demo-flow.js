@@ -172,7 +172,7 @@
 
   function resetDemo() {
     setSaved(false);
-    try { localStorage.removeItem("sicherli-plus"); } catch {}
+    try { localStorage.removeItem("sicherli-plus"); localStorage.removeItem("sicherli-plan"); } catch {}
     location.href = location.pathname;
   }
 

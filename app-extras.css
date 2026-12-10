@@ -93,3 +93,6 @@
 .upload-alt { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 12px; padding: 12px 14px; border: 1.5px dashed #B9C6DE; border-radius: 14px; color: #2D66D0; background: #F5F8FE; font-size: 14px; text-decoration: none; }
 .upload-alt svg { width: 18px; height: 18px; }
 .upload-alt b { font-weight: 700; }
+.needs-check dt { color: #A85F0B !important; font-weight: 700; }
+.check-input { width: 100%; min-height: 40px; margin-top: 4px; padding: 0 12px; border: 1.5px solid #E08A1E; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; font-weight: 700; color: #1C2B4A; }
+.check-input:focus { outline: 2px solid #F7C98A; }

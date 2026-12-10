@@ -6,60 +6,85 @@
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
   const PLUS = "sicherli-plus";
-  const FOUND = 1159, FEE = 79;
+  
   const isPlus = () => get(PLUS) === "1";
 
-  /* ---------- Fee from savings ---------- */
-  function feeHtml(mode) {
-    const pct = Math.max(4, Math.round(FEE / FOUND * 100));
+  /* ---------- Pricing: free check, pay per result, or Plus ---------- */
+  const PLAN = "sicherli-plan"; // "result" | "plus"
+  const plan = () => get(PLAN) || (isPlus() ? "plus" : null);
+
+  function optionsHtml(sel) {
     return `
-      <span class="sheet-kicker" style="color:#17794A;background:#E7F6EE">${icon("sparkles")} ${mode === "plan" && isPlus() ? "Sicherli Plus · active" : "Fair pricing"}</span>
-      <h2>You only pay when we save you money</h2>
-      <p class="sheet-lead">This year Sicherli found CHF 159 in savings and a CHF 1,000 claim for you.</p>
-      <div class="fee-bars">
-        <div class="fee-row"><span>Found for you</span><b>CHF ${FOUND.toLocaleString("en-US")}</b></div>
-        <div class="fee-bar"><i class="fb-found" style="width:100%"></i></div>
-        <div class="fee-row"><span>Sicherli Plus fee</span><b>CHF ${FEE}</b></div>
-        <div class="fee-bar"><i class="fb-fee" style="width:${pct}%"></i></div>
-      </div>
-      <div class="fee-keep"><span>You keep</span><strong>CHF ${(FOUND - FEE).toLocaleString("en-US")}</strong></div>
-      <ul class="done-list" style="margin-top:14px">
-        <li>${icon("circle-check")} CHF ${FEE} a year, incl. VAT</li>
-        <li>${icon("circle-check")} Charged only after savings are confirmed</li>
-        <li>${icon("circle-check")} No savings, no fee. Cancel anytime</li>
-      </ul>`;
+      <div class="price-opts" role="radiogroup" aria-label="How you pay">
+        <button type="button" class="price-opt ${sel === "result" ? "on" : ""}" data-opt="result" role="radio" aria-checked="${sel === "result"}">
+          <span class="po-radio"></span>
+          <span class="po-copy"><strong>Pay per result</strong><small>CHF 49 for this cancellation, charged only when Alpenschutz confirms. Claims: CHF 29–59, charged only when the insurer pays.</small></span>
+          <span class="po-price">CHF 49<em>once</em></span>
+        </button>
+        <button type="button" class="price-opt ${sel === "plus" ? "on" : ""}" data-opt="plus" role="radio" aria-checked="${sel === "plus"}">
+          <span class="po-radio"></span>
+          <span class="po-copy"><strong>Sicherli Plus</strong><small>Monitoring, renewal alerts, all cancellations and claims included. Fees from the first 12 months are credited.</small></span>
+          <span class="po-price">CHF 79<em>/ year</em></span>
+        </button>
+      </div>`;
+  }
+
+  function feeHtml(mode) {
+    return `
+      <span class="sheet-kicker" style="color:#2D66D0;background:#EAF0FD">${icon("sparkles")} ${mode === "plan" ? "Your plan" : "Fair pricing"}</span>
+      <h2>You only pay when we deliver</h2>
+      <p class="sheet-lead">The check is free. You pay after a result, never upfront.</p>
+      <div class="fee-compare">
+        <div><span>You save</span><strong>CHF 159</strong><small>every year</small></div>
+        <div><span>Sicherli fee</span><strong>CHF 49</strong><small>once, after Alpenschutz confirms</small></div>
+      </div>`;
+  }
+
+  function wireOptions(onPick) {
+    let sel = plan() || "result";
+    document.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => {
+      sel = b.dataset.opt;
+      document.querySelectorAll("[data-opt]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); });
+      const btn = document.querySelector("[data-plan-go]");
+      if (btn) btn.innerHTML = sel === "plus" ? `${icon("sparkles")} Start Sicherli Plus` : `${icon("circle-check")} Pay CHF 49 after confirmation`;
+      paint();
+    }));
+    document.querySelector("[data-plan-go]").addEventListener("click", () => onPick(sel));
+  }
+
+  function choose(sel) {
+    set(PLAN, sel); set(PLUS, sel === "plus" ? "1" : null);
+    renderPlus();
   }
 
   // called by demo-flow.js after the success screen
   function fee(done) {
-    if (isPlus()) { done(); return; }
-    S().render(`${feeHtml("flow")}
+    if (plan()) { done(); return; }
+    S().render(`${feeHtml("flow")}${optionsHtml("result")}
       <div class="sheet-actions">
-        <button class="sheet-btn green" type="button" data-plus-on>${icon("sparkles")} Activate Sicherli Plus</button>
-        <button class="sheet-btn ghost" type="button" data-plus-later>Not now</button>
+        <button class="sheet-btn green" type="button" data-plan-go>${icon("circle-check")} Pay CHF 49 after confirmation</button>
       </div>`);
-    document.querySelector("[data-plus-on]").addEventListener("click", () => {
-      set(PLUS, "1"); done(); renderPlus();
+    paint();
+    wireOptions(sel => {
+      choose(sel); done();
       document.querySelectorAll(".toast-pill").forEach(t => t.remove());
-      S().toast("Sicherli Plus active · CHF 159 a year saved");
+      S().toast(sel === "plus" ? "Sicherli Plus active · CHF 159 a year saved" : "CHF 159 a year saved · CHF 49 due after confirmation");
     });
-    document.querySelector("[data-plus-later]").addEventListener("click", done);
   }
 
   function openPlan() {
-    S().open(`${feeHtml("plan")}
-      <div class="sheet-actions">${isPlus()
-        ? `<button class="sheet-btn ghost" type="button" data-close-sheet>Close</button>`
-        : `<button class="sheet-btn green" type="button" data-plus-on>${icon("sparkles")} Activate Sicherli Plus</button>`}</div>`);
-    const on = document.querySelector("[data-plus-on]");
-    if (on) on.addEventListener("click", () => { set(PLUS, "1"); S().close(); renderPlus(); S().toast("Sicherli Plus is active"); });
-    const c = document.querySelector("[data-close-sheet]");
-    if (c) c.addEventListener("click", () => S().close());
+    const cur = plan() || "result";
+    S().open(`${feeHtml("plan")}${optionsHtml(cur)}
+      <div class="sheet-actions"><button class="sheet-btn green" type="button" data-plan-go>${cur === "plus" ? `${icon("sparkles")} Start Sicherli Plus` : `${icon("circle-check")} Pay CHF 49 after confirmation`}</button></div>`);
+    paint();
+    wireOptions(sel => { choose(sel); S().close(); S().toast(sel === "plus" ? "Sicherli Plus is active" : "Pay per result is active"); });
   }
 
   function renderPlus() {
     const eyebrow = document.querySelector(".dashboard-hero .eyebrow");
-    if (eyebrow && isPlus() && !eyebrow.querySelector(".plus-chip")) {
+    if (!eyebrow) return;
+    const old = eyebrow.querySelector(".plus-chip"); if (old) old.remove();
+    if (isPlus()) {
       const chip = document.createElement("span");
       chip.className = "plus-chip"; chip.textContent = "PLUS";
       eyebrow.append(chip);
