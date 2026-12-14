@@ -5,11 +5,15 @@
     "product": "Mastercard Gold",
     "type": "Credit card",
     "edition": "2026",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "status": "Verified",
     "hash": null,
     "demo": true,
-    "covers": ["trip-cancellation", "luggage", "delayed-luggage"]
+    "covers": [
+      "trip-cancellation",
+      "luggage",
+      "delayed-luggage"
+    ]
   },
   {
     "id": "alpenschutz-travel-demo",
@@ -17,11 +21,16 @@
     "product": "Alpenschutz Travel Jahresschutz Plus",
     "type": "Travel",
     "edition": "2026",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "status": "New edition – in review",
     "hash": null,
     "demo": true,
-    "covers": ["trip-cancellation", "luggage", "delayed-luggage", "search-rescue"]
+    "covers": [
+      "trip-cancellation",
+      "luggage",
+      "delayed-luggage",
+      "search-rescue"
+    ]
   },
   {
     "id": "axa-household-demo",
@@ -29,11 +38,14 @@
     "product": "AXA Household & Liability",
     "type": "Household",
     "edition": "2026",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "status": "Verified",
     "hash": null,
     "demo": true,
-    "covers": ["home-contents", "personal-liability"]
+    "covers": [
+      "home-contents",
+      "personal-liability"
+    ]
   },
   {
     "id": "northstar-travel-demo",
@@ -41,11 +53,14 @@
     "product": "Northstar Travel Cover",
     "type": "Travel",
     "edition": "2026",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "status": "New edition – in review",
     "hash": null,
     "demo": true,
-    "covers": ["trip-cancellation", "travel-medical"]
+    "covers": [
+      "trip-cancellation",
+      "travel-medical"
+    ]
   },
   {
     "id": "luma-household-demo",
@@ -53,11 +68,13 @@
     "product": "Luma Household Protect",
     "type": "Household",
     "edition": "2026",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "status": "Verified",
     "hash": null,
     "demo": true,
-    "covers": ["home-contents"]
+    "covers": [
+      "home-contents"
+    ]
   },
   {
     "id": "cardia-premium-demo",
@@ -65,10 +82,13 @@
     "product": "Cardia Premium Benefits",
     "type": "Credit card",
     "edition": "2026",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "status": "New edition – in review",
     "hash": null,
     "demo": true,
-    "covers": ["luggage", "rental-car-excess"]
+    "covers": [
+      "luggage",
+      "rental-car-excess"
+    ]
   }
 ]
